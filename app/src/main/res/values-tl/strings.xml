@@ -966,6 +966,7 @@
     <string name="settings_shortcuts_macro_iso_date">ISO na petsa</string>
     <string name="settings_shortcuts_macro_time_24h">Oras (24 na oras)</string>
     <string name="settings_shortcuts_macro_battery">Baterya</string>
+    <string name="settings_shortcuts_macro_android_version">Bersyon ng Android</string>
     <string name="settings_shortcuts_macro_new_line_example">Nagsisimula ng bagong linya</string>
     <string name="settings_shortcuts_changes_each_time">Nagbabago bawat beses</string>
     <string name="settings_shortcuts_fixed_case">Fixed na case</string>
@@ -1055,7 +1056,7 @@
     </plurals>
     <string name="settings_macros_add">Magdagdag ng macro</string>
     <string name="settings_macros_edit">I-edit ang macro</string>
-    <string name="settings_macros_reserved_tags" formatted="false">Mga nakareserbang tag: %D %T %d %t %n %w %y %b</string>
+    <string name="settings_macros_reserved_tags" formatted="false">Mga nakareserbang tag: %D %T %d %t %n %w %y %b %V</string>
     <string name="settings_macros_empty_title">Walang custom na macro</string>
     <string name="settings_macros_empty_hint">I-tap ang Magdagdag ng macro para gawin ang una mo</string>
     <string name="settings_macros_delete_title">I-delete ang macro?</string>

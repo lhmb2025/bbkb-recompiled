@@ -959,6 +959,7 @@
     <string name="settings_shortcuts_macro_iso_date">ISO 날짜</string>
     <string name="settings_shortcuts_macro_time_24h">24시간 형식 시간</string>
     <string name="settings_shortcuts_macro_battery">배터리</string>
+    <string name="settings_shortcuts_macro_android_version">Android 버전</string>
     <string name="settings_shortcuts_macro_new_line_example">새 줄 시작</string>
     <string name="settings_shortcuts_changes_each_time">매번 바뀜</string>
     <string name="settings_shortcuts_fixed_case">대소문자 고정</string>
@@ -1040,7 +1041,7 @@
     </plurals>
     <string name="settings_macros_add">매크로 추가</string>
     <string name="settings_macros_edit">매크로 수정</string>
-    <string name="settings_macros_reserved_tags" formatted="false">예약된 태그: %D %T %d %t %n %w %y %b</string>
+    <string name="settings_macros_reserved_tags" formatted="false">예약된 태그: %D %T %d %t %n %w %y %b %V</string>
     <string name="settings_macros_empty_title">사용자 지정 매크로 없음</string>
     <string name="settings_macros_empty_hint">\'매크로 추가\'를 탭하여 첫 매크로를 만드세요</string>
     <string name="settings_macros_delete_title">매크로를 삭제할까요?</string>

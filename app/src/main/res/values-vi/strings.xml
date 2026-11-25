@@ -959,6 +959,7 @@
     <string name="settings_shortcuts_macro_iso_date">Ngày theo ISO</string>
     <string name="settings_shortcuts_macro_time_24h">Giờ dạng 24 giờ</string>
     <string name="settings_shortcuts_macro_battery">Pin</string>
+    <string name="settings_shortcuts_macro_android_version">Phiên bản Android</string>
     <string name="settings_shortcuts_macro_new_line_example">Bắt đầu dòng mới</string>
     <string name="settings_shortcuts_changes_each_time">Thay đổi mỗi lần</string>
     <string name="settings_shortcuts_fixed_case">Giữ nguyên chữ hoa/thường</string>
@@ -1040,7 +1041,7 @@
     </plurals>
     <string name="settings_macros_add">Thêm macro</string>
     <string name="settings_macros_edit">Sửa macro</string>
-    <string name="settings_macros_reserved_tags" formatted="false">Thẻ dành riêng: %D %T %d %t %n %w %y %b</string>
+    <string name="settings_macros_reserved_tags" formatted="false">Thẻ dành riêng: %D %T %d %t %n %w %y %b %V</string>
     <string name="settings_macros_empty_title">Không có macro tùy chỉnh nào</string>
     <string name="settings_macros_empty_hint">Nhấn vào Thêm macro để tạo macro đầu tiên của bạn</string>
     <string name="settings_macros_delete_title">Xóa macro?</string>

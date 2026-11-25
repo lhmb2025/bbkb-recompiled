@@ -25,6 +25,7 @@ import dev.bbkb.ime.personaldictionary.sync.AudContentObserver
 import dev.bbkb.ime.personaldictionary.sync.AudFilterType
 import dev.bbkb.ime.personaldictionary.sync.AudSyncer
 import dev.bbkb.ime.personaldictionary.sync.AudWrapper
+import dev.bbkb.ime.personaldictionary.sync.RetiredDefaultSubstitutions
 import dev.bbkb.ime.personaldictionary.util.CompletionListener
 import dev.bbkb.ime.personaldictionary.util.DataUtil
 import dev.bbkb.ime.personaldictionary.util.LocaleUtil
@@ -92,6 +93,7 @@ class PersonalDictionaryUtil private constructor(
         /** Per-device bookkeeping for the AUD bridge; not a user setting, never shown. */
         private const val SYNC_STATE_PREFS = "personal_dictionary_sync_state"
         private const val KEY_USER_WORDS_PUSHED = "user_words_pushed_to_aud_v1"
+        private const val KEY_RETIRED_DEFAULTS_REMOVED = "retired_defaults_removed_from_aud_v1"
         
         @Volatile
         private var sInstance: PersonalDictionaryUtil? = null
@@ -731,9 +733,43 @@ class PersonalDictionaryUtil private constructor(
             LogUtil.i(TAG, "AUD content observer registered on "
                     + android.provider.UserDictionary.Words.CONTENT_URI)
         }
+        // Before the first sync: AUD is master, so a stale row would be taken in again.
+        removeRetiredDefaultsFromAudOnce()
         // Words added while AUD was unreachable exist only in BASL, and the AUD-is-master sync
         // would delete them. Publish them once before the first sync.
         pushUserWordsToAudOnce()
+    }
+
+    /**
+     * Deletes the AUD copies of retired built-in shortcuts ([RetiredDefaultSubstitutions]) once
+     * per install; the next sync then drops them from BASL too. Not latched on a failed read.
+     */
+    private fun removeRetiredDefaultsFromAudOnce() {
+        val prefs = mContext.getSharedPreferences(SYNC_STATE_PREFS, Context.MODE_PRIVATE)
+        if (prefs.getBoolean(KEY_RETIRED_DEFAULTS_REMOVED, false)) return
+        try {
+            val removed = removeRetiredDefaultsFromAud()
+            if (removed < 0) {
+                LogUtil.w(TAG, "Retired built-in shortcuts not removed from AUD: unreachable; will retry")
+                return
+            }
+            prefs.edit().putBoolean(KEY_RETIRED_DEFAULTS_REMOVED, true).apply()
+            LogUtil.i(TAG, "Removed $removed retired built-in shortcuts from AUD")
+        } catch (e: Exception) {
+            LogUtil.w(TAG, "Removing retired built-in shortcuts from AUD failed: $e")
+        }
+    }
+
+    /** Deletes the AUD rows that are retired built-ins; returns how many, or `-1` if AUD is unreachable. */
+    @VisibleForTesting
+    fun removeRetiredDefaultsFromAud(): Int {
+        val audWords = AudWrapper.getAudWordsWithoutSpacedKeys(mContext) ?: return -1
+        val retired = audWords.filter {
+            it is WordSubstitution && RetiredDefaultSubstitutions.isRetired(it.key, it.word)
+        }
+        if (retired.isEmpty()) return 0
+        if (!AudWrapper.deleteBatch(mContext, retired)) return -1
+        return retired.size
     }
 
     fun unregisterAudContentObserver() {

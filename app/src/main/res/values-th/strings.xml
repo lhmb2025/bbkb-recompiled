@@ -959,6 +959,7 @@
     <string name="settings_shortcuts_macro_iso_date">วันที่แบบ ISO</string>
     <string name="settings_shortcuts_macro_time_24h">เวลาแบบ 24 ชั่วโมง</string>
     <string name="settings_shortcuts_macro_battery">แบตเตอรี่</string>
+    <string name="settings_shortcuts_macro_android_version">เวอร์ชัน Android</string>
     <string name="settings_shortcuts_macro_new_line_example">เริ่มบรรทัดใหม่</string>
     <string name="settings_shortcuts_changes_each_time">เปลี่ยนทุกครั้ง</string>
     <string name="settings_shortcuts_fixed_case">ตัวพิมพ์คงที่</string>
@@ -1040,7 +1041,7 @@
     </plurals>
     <string name="settings_macros_add">เพิ่มมาโคร</string>
     <string name="settings_macros_edit">แก้ไขมาโคร</string>
-    <string name="settings_macros_reserved_tags" formatted="false">แท็กที่สงวนไว้: %D %T %d %t %n %w %y %b</string>
+    <string name="settings_macros_reserved_tags" formatted="false">แท็กที่สงวนไว้: %D %T %d %t %n %w %y %b %V</string>
     <string name="settings_macros_empty_title">ไม่มีมาโครที่กำหนดเอง</string>
     <string name="settings_macros_empty_hint">แตะ “เพิ่มมาโคร” เพื่อสร้างมาโครแรกของคุณ</string>
     <string name="settings_macros_delete_title">ลบมาโครไหม?</string>

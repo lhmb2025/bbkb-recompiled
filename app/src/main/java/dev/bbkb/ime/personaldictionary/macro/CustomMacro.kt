@@ -16,7 +16,7 @@ data class CustomMacro(
     
     companion object {
         /** Tags of the built-in macros. */
-        val RESERVED_TAGS = setOf("D", "T", "d", "t", "n", "w", "y", "b")
+        val RESERVED_TAGS = setOf("D", "T", "d", "t", "n", "w", "y", "b", "V")
 
         fun isTagValid(tag: String): Boolean {
             return tag.length == 1 && tag[0].isLetterOrDigit() && tag !in RESERVED_TAGS

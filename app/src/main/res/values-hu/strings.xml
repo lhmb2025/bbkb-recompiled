@@ -966,6 +966,7 @@
     <string name="settings_shortcuts_macro_iso_date">ISO-dátum</string>
     <string name="settings_shortcuts_macro_time_24h">24 órás idő</string>
     <string name="settings_shortcuts_macro_battery">Akkumulátor</string>
+    <string name="settings_shortcuts_macro_android_version">Android-verzió</string>
     <string name="settings_shortcuts_macro_new_line_example">Új sort kezd</string>
     <string name="settings_shortcuts_changes_each_time">Minden alkalommal változik</string>
     <string name="settings_shortcuts_fixed_case">Rögzített kis- és nagybetűk</string>
@@ -1055,7 +1056,7 @@
     </plurals>
     <string name="settings_macros_add">Makró hozzáadása</string>
     <string name="settings_macros_edit">Makró szerkesztése</string>
-    <string name="settings_macros_reserved_tags" formatted="false">Foglalt címkék: %D %T %d %t %n %w %y %b</string>
+    <string name="settings_macros_reserved_tags" formatted="false">Foglalt címkék: %D %T %d %t %n %w %y %b %V</string>
     <string name="settings_macros_empty_title">Nincsenek egyéni makrók</string>
     <string name="settings_macros_empty_hint">Koppintson a „Makró hozzáadása” gombra az első létrehozásához</string>
     <string name="settings_macros_delete_title">Törli a makrót?</string>

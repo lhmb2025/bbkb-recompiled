@@ -959,6 +959,7 @@
     <string name="settings_shortcuts_macro_iso_date">ISO 日期</string>
     <string name="settings_shortcuts_macro_time_24h">24 小時制時間</string>
     <string name="settings_shortcuts_macro_battery">電池電量</string>
+    <string name="settings_shortcuts_macro_android_version">Android 版本</string>
     <string name="settings_shortcuts_macro_new_line_example">開始新的一行</string>
     <string name="settings_shortcuts_changes_each_time">每次都會改變</string>
     <string name="settings_shortcuts_fixed_case">固定大小寫</string>
@@ -1040,7 +1041,7 @@
     </plurals>
     <string name="settings_macros_add">新增巨集</string>
     <string name="settings_macros_edit">編輯巨集</string>
-    <string name="settings_macros_reserved_tags" formatted="false">保留標記：%D %T %d %t %n %w %y %b</string>
+    <string name="settings_macros_reserved_tags" formatted="false">保留標記：%D %T %d %t %n %w %y %b %V</string>
     <string name="settings_macros_empty_title">沒有自訂巨集</string>
     <string name="settings_macros_empty_hint">輕觸「新增巨集」即可建立你的第一個巨集</string>
     <string name="settings_macros_delete_title">要刪除巨集嗎？</string>

@@ -4,6 +4,7 @@ import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
 import android.os.BatteryManager
+import android.os.Build
 import android.text.format.DateFormat
 import androidx.annotation.VisibleForTesting
 import java.util.Locale
@@ -21,6 +22,7 @@ import java.util.Locale
  * | `%w` | Weekday name (e.g., "Monday") |
  * | `%y` | Year (e.g., "2026") |
  * | `%b` | Battery level (e.g., "85%") |
+ * | `%V` | Android version (e.g., "15") |
  */
 enum class DynamicMacroType(
     val tag: String,
@@ -75,6 +77,10 @@ enum class DynamicMacroType(
             val percent = if (level >= 0 && scale > 0) (level * 100 / scale) else -1
             return if (percent >= 0) "$percent%" else "?%"
         }
+    }, false),
+
+    VERSION("%V", object : DynamicMacro {
+        override fun getDynamicText(context: Context, locale: Locale): String = Build.VERSION.RELEASE
     }, false)
 
     ;

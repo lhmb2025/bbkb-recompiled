@@ -959,6 +959,7 @@
     <string name="settings_shortcuts_macro_iso_date">ISO 日期</string>
     <string name="settings_shortcuts_macro_time_24h">24 小时制时间</string>
     <string name="settings_shortcuts_macro_battery">电池电量</string>
+    <string name="settings_shortcuts_macro_android_version">Android 版本</string>
     <string name="settings_shortcuts_macro_new_line_example">另起一行</string>
     <string name="settings_shortcuts_changes_each_time">每次都会变化</string>
     <string name="settings_shortcuts_fixed_case">固定大小写</string>
@@ -1040,7 +1041,7 @@
     </plurals>
     <string name="settings_macros_add">添加宏</string>
     <string name="settings_macros_edit">编辑宏</string>
-    <string name="settings_macros_reserved_tags" formatted="false">保留标记：%D %T %d %t %n %w %y %b</string>
+    <string name="settings_macros_reserved_tags" formatted="false">保留标记：%D %T %d %t %n %w %y %b %V</string>
     <string name="settings_macros_empty_title">没有自定义宏</string>
     <string name="settings_macros_empty_hint">点按“添加宏”即可创建您的第一个宏</string>
     <string name="settings_macros_delete_title">要删除宏吗？</string>

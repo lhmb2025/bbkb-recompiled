@@ -980,6 +980,7 @@
     <string name="settings_shortcuts_macro_iso_date">תאריך ISO</string>
     <string name="settings_shortcuts_macro_time_24h">שעה בפורמט 24 שעות</string>
     <string name="settings_shortcuts_macro_battery">סוללה</string>
+    <string name="settings_shortcuts_macro_android_version">גרסת Android</string>
     <string name="settings_shortcuts_macro_new_line_example">מתחיל שורה חדשה</string>
     <string name="settings_shortcuts_changes_each_time">משתנה בכל פעם</string>
     <string name="settings_shortcuts_fixed_case">רישיות קבועה</string>
@@ -1085,7 +1086,7 @@
     </plurals>
     <string name="settings_macros_add">הוספת פקודת מאקרו</string>
     <string name="settings_macros_edit">עריכת פקודת מאקרו</string>
-    <string name="settings_macros_reserved_tags" formatted="false">תגים שמורים: %D %T %d %t %n %w %y %b</string>
+    <string name="settings_macros_reserved_tags" formatted="false">תגים שמורים: %D %T %d %t %n %w %y %b %V</string>
     <string name="settings_macros_empty_title">אין פקודות מאקרו מותאמות אישית</string>
     <string name="settings_macros_empty_hint">הקש על \"הוספת פקודת מאקרו\" כדי ליצור את הראשונה</string>
     <string name="settings_macros_delete_title">למחוק את פקודת המאקרו?</string>

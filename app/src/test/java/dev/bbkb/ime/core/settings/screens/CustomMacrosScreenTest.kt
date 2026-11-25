@@ -125,7 +125,7 @@ class CustomMacrosScreenTest {
         assertEquals(
             listOf(
                 "Define your own %x placeholders for use in text shortcuts",
-                "Reserved tags: %D %T %d %t %n %w %y %b",
+                "Reserved tags: %D %T %d %t %n %w %y %b %V",
                 "%PPhone Number+1-555-123-4567",
                 "%AAddress1 Main Street",
             ),
@@ -149,7 +149,7 @@ class CustomMacrosScreenTest {
         composeRule
             .onNodeWithText("Define your own %x placeholders for use in text shortcuts")
             .assertIsDisplayed()
-        composeRule.onNodeWithText("Reserved tags: %D %T %d %t %n %w %y %b").assertIsDisplayed()
+        composeRule.onNodeWithText("Reserved tags: %D %T %d %t %n %w %y %b %V").assertIsDisplayed()
     }
 
     @Test

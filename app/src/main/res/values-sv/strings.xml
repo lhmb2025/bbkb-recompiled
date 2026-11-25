@@ -966,6 +966,7 @@
     <string name="settings_shortcuts_macro_iso_date">ISO-datum</string>
     <string name="settings_shortcuts_macro_time_24h">Tid (24-timmars)</string>
     <string name="settings_shortcuts_macro_battery">Batteri</string>
+    <string name="settings_shortcuts_macro_android_version">Android-version</string>
     <string name="settings_shortcuts_macro_new_line_example">Börjar en ny rad</string>
     <string name="settings_shortcuts_changes_each_time">Ändras varje gång</string>
     <string name="settings_shortcuts_fixed_case">Fast skiftläge</string>
@@ -1055,7 +1056,7 @@
     </plurals>
     <string name="settings_macros_add">Lägg till makro</string>
     <string name="settings_macros_edit">Redigera makro</string>
-    <string name="settings_macros_reserved_tags" formatted="false">Reserverade taggar: %D %T %d %t %n %w %y %b</string>
+    <string name="settings_macros_reserved_tags" formatted="false">Reserverade taggar: %D %T %d %t %n %w %y %b %V</string>
     <string name="settings_macros_empty_title">Inga egna makron</string>
     <string name="settings_macros_empty_hint">Tryck på Lägg till makro för att skapa ditt första</string>
     <string name="settings_macros_delete_title">Vill du radera makrot?</string>

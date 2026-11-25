@@ -980,6 +980,7 @@
     <string name="settings_shortcuts_macro_iso_date">Дата ISO</string>
     <string name="settings_shortcuts_macro_time_24h">Час (24 год)</string>
     <string name="settings_shortcuts_macro_battery">Заряд батареї</string>
+    <string name="settings_shortcuts_macro_android_version">Версія Android</string>
     <string name="settings_shortcuts_macro_new_line_example">Починає новий рядок</string>
     <string name="settings_shortcuts_changes_each_time">Змінюється щоразу</string>
     <string name="settings_shortcuts_fixed_case">Фіксований регістр</string>
@@ -1085,7 +1086,7 @@
     </plurals>
     <string name="settings_macros_add">Додати макрос</string>
     <string name="settings_macros_edit">Редагувати макрос</string>
-    <string name="settings_macros_reserved_tags" formatted="false">Зарезервовані теги: %D %T %d %t %n %w %y %b</string>
+    <string name="settings_macros_reserved_tags" formatted="false">Зарезервовані теги: %D %T %d %t %n %w %y %b %V</string>
     <string name="settings_macros_empty_title">Немає власних макросів</string>
     <string name="settings_macros_empty_hint">Натисніть «Додати макрос», щоб створити перший</string>
     <string name="settings_macros_delete_title">Видалити макрос?</string>

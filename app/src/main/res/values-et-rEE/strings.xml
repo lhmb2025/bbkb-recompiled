@@ -966,6 +966,7 @@
     <string name="settings_shortcuts_macro_iso_date">ISO-kuupäev</string>
     <string name="settings_shortcuts_macro_time_24h">24-tunnine kellaaeg</string>
     <string name="settings_shortcuts_macro_battery">Aku</string>
+    <string name="settings_shortcuts_macro_android_version">Androidi versioon</string>
     <string name="settings_shortcuts_macro_new_line_example">Alustab uut rida</string>
     <string name="settings_shortcuts_changes_each_time">Muutub iga kord</string>
     <string name="settings_shortcuts_fixed_case">Fikseeritud suurtähed</string>
@@ -1055,7 +1056,7 @@
     </plurals>
     <string name="settings_macros_add">Lisa makro</string>
     <string name="settings_macros_edit">Muuda makrot</string>
-    <string name="settings_macros_reserved_tags" formatted="false">Reserveeritud sildid: %D %T %d %t %n %w %y %b</string>
+    <string name="settings_macros_reserved_tags" formatted="false">Reserveeritud sildid: %D %T %d %t %n %w %y %b %V</string>
     <string name="settings_macros_empty_title">Kohandatud makrosid pole</string>
     <string name="settings_macros_empty_hint">Puudutage valikut Lisa makro, et luua oma esimene makro</string>
     <string name="settings_macros_delete_title">Kas kustutada makro?</string>

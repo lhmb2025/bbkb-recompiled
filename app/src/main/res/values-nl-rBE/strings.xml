@@ -966,6 +966,7 @@
     <string name="settings_shortcuts_macro_iso_date">ISO-datum</string>
     <string name="settings_shortcuts_macro_time_24h">Tijd (24-uurs)</string>
     <string name="settings_shortcuts_macro_battery">Batterij</string>
+    <string name="settings_shortcuts_macro_android_version">Android-versie</string>
     <string name="settings_shortcuts_macro_new_line_example">Begint een nieuwe regel</string>
     <string name="settings_shortcuts_changes_each_time">Verandert elke keer</string>
     <string name="settings_shortcuts_fixed_case">Vaste hoofdletters</string>
@@ -1055,7 +1056,7 @@
     </plurals>
     <string name="settings_macros_add">Macro toevoegen</string>
     <string name="settings_macros_edit">Macro bewerken</string>
-    <string name="settings_macros_reserved_tags" formatted="false">Gereserveerde tags: %D %T %d %t %n %w %y %b</string>
+    <string name="settings_macros_reserved_tags" formatted="false">Gereserveerde tags: %D %T %d %t %n %w %y %b %V</string>
     <string name="settings_macros_empty_title">Geen aangepaste macro\'s</string>
     <string name="settings_macros_empty_hint">Tik op Macro toevoegen om uw eerste macro te maken</string>
     <string name="settings_macros_delete_title">Macro verwijderen?</string>

@@ -966,6 +966,7 @@
     <string name="settings_shortcuts_macro_iso_date">Ημερομηνία ISO</string>
     <string name="settings_shortcuts_macro_time_24h">Ώρα σε 24ωρη μορφή</string>
     <string name="settings_shortcuts_macro_battery">Μπαταρία</string>
+    <string name="settings_shortcuts_macro_android_version">Έκδοση Android</string>
     <string name="settings_shortcuts_macro_new_line_example">Ξεκινά νέα γραμμή</string>
     <string name="settings_shortcuts_changes_each_time">Αλλάζει κάθε φορά</string>
     <string name="settings_shortcuts_fixed_case">Σταθερή χρήση κεφαλαίων</string>
@@ -1055,7 +1056,7 @@
     </plurals>
     <string name="settings_macros_add">Προσθήκη μακροεντολής</string>
     <string name="settings_macros_edit">Επεξεργασία μακροεντολής</string>
-    <string name="settings_macros_reserved_tags" formatted="false">Δεσμευμένες ετικέτες: %D %T %d %t %n %w %y %b</string>
+    <string name="settings_macros_reserved_tags" formatted="false">Δεσμευμένες ετικέτες: %D %T %d %t %n %w %y %b %V</string>
     <string name="settings_macros_empty_title">Δεν υπάρχουν προσαρμοσμένες μακροεντολές</string>
     <string name="settings_macros_empty_hint">Πατήστε «Προσθήκη μακροεντολής» για να δημιουργήσετε την πρώτη</string>
     <string name="settings_macros_delete_title">Διαγραφή μακροεντολής;</string>

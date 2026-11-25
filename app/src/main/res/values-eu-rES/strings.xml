@@ -966,6 +966,7 @@
     <string name="settings_shortcuts_macro_iso_date">ISO data</string>
     <string name="settings_shortcuts_macro_time_24h">24 orduko ordua</string>
     <string name="settings_shortcuts_macro_battery">Bateria</string>
+    <string name="settings_shortcuts_macro_android_version">Android bertsioa</string>
     <string name="settings_shortcuts_macro_new_line_example">Lerro berri bat hasten du</string>
     <string name="settings_shortcuts_changes_each_time">Aldiro aldatzen da</string>
     <string name="settings_shortcuts_fixed_case">Maiuskula finkoak</string>
@@ -1055,7 +1056,7 @@
     </plurals>
     <string name="settings_macros_add">Gehitu makroa</string>
     <string name="settings_macros_edit">Editatu makroa</string>
-    <string name="settings_macros_reserved_tags" formatted="false">Etiketa erreserbatuak: %D %T %d %t %n %w %y %b</string>
+    <string name="settings_macros_reserved_tags" formatted="false">Etiketa erreserbatuak: %D %T %d %t %n %w %y %b %V</string>
     <string name="settings_macros_empty_title">Ez dago makro pertsonalizaturik</string>
     <string name="settings_macros_empty_hint">Sakatu Gehitu makroa lehenengoa sortzeko</string>
     <string name="settings_macros_delete_title">Makroa ezabatu nahi duzu?</string>

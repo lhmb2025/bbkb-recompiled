@@ -966,6 +966,7 @@
     <string name="settings_shortcuts_macro_iso_date">ISO तारीख</string>
     <string name="settings_shortcuts_macro_time_24h">24-घंटे वाला समय</string>
     <string name="settings_shortcuts_macro_battery">बैटरी</string>
+    <string name="settings_shortcuts_macro_android_version">Android संस्करण</string>
     <string name="settings_shortcuts_macro_new_line_example">नई पंक्ति शुरू करता है</string>
     <string name="settings_shortcuts_changes_each_time">हर बार बदलता है</string>
     <string name="settings_shortcuts_fixed_case">तय केस</string>
@@ -1055,7 +1056,7 @@
     </plurals>
     <string name="settings_macros_add">मैक्रो जोड़ें</string>
     <string name="settings_macros_edit">मैक्रो संपादित करें</string>
-    <string name="settings_macros_reserved_tags" formatted="false">आरक्षित टैग: %D %T %d %t %n %w %y %b</string>
+    <string name="settings_macros_reserved_tags" formatted="false">आरक्षित टैग: %D %T %d %t %n %w %y %b %V</string>
     <string name="settings_macros_empty_title">कोई कस्टम मैक्रो नहीं</string>
     <string name="settings_macros_empty_hint">अपना पहला मैक्रो बनाने के लिए मैक्रो जोड़ें पर टैप करें</string>
     <string name="settings_macros_delete_title">मैक्रो हटाएं?</string>

@@ -959,6 +959,7 @@
     <string name="settings_shortcuts_macro_iso_date">Tanggal ISO</string>
     <string name="settings_shortcuts_macro_time_24h">Wektu 24 jam</string>
     <string name="settings_shortcuts_macro_battery">Baterei</string>
+    <string name="settings_shortcuts_macro_android_version">Versi Android</string>
     <string name="settings_shortcuts_macro_new_line_example">Miwiti baris anyar</string>
     <string name="settings_shortcuts_changes_each_time">Owah saben wektu</string>
     <string name="settings_shortcuts_fixed_case">Huruf tetep</string>
@@ -1040,7 +1041,7 @@
     </plurals>
     <string name="settings_macros_add">Tambah makro</string>
     <string name="settings_macros_edit">Sunting makro</string>
-    <string name="settings_macros_reserved_tags" formatted="false">Tag sing dicadhangake: %D %T %d %t %n %w %y %b</string>
+    <string name="settings_macros_reserved_tags" formatted="false">Tag sing dicadhangake: %D %T %d %t %n %w %y %b %V</string>
     <string name="settings_macros_empty_title">Ora ana makro gaweyan dhewe</string>
     <string name="settings_macros_empty_hint">Tutul Tambah makro kanggo nggawe makro sing kapisan</string>
     <string name="settings_macros_delete_title">Busak makro?</string>

@@ -966,6 +966,7 @@
     <string name="settings_shortcuts_macro_iso_date">ISO ամսաթիվ</string>
     <string name="settings_shortcuts_macro_time_24h">24-ժամյա ժամ</string>
     <string name="settings_shortcuts_macro_battery">Մարտկոց</string>
+    <string name="settings_shortcuts_macro_android_version">Android-ի տարբերակ</string>
     <string name="settings_shortcuts_macro_new_line_example">Սկսում է նոր տող</string>
     <string name="settings_shortcuts_changes_each_time">Ամեն անգամ փոխվում է</string>
     <string name="settings_shortcuts_fixed_case">Ֆիքսված ռեգիստր</string>
@@ -1055,7 +1056,7 @@
     </plurals>
     <string name="settings_macros_add">Ավելացնել մակրո</string>
     <string name="settings_macros_edit">Խմբագրել մակրոն</string>
-    <string name="settings_macros_reserved_tags" formatted="false">Ամրագրված պիտակներ՝ %D %T %d %t %n %w %y %b</string>
+    <string name="settings_macros_reserved_tags" formatted="false">Ամրագրված պիտակներ՝ %D %T %d %t %n %w %y %b %V</string>
     <string name="settings_macros_empty_title">Հարմարեցված մակրոներ չկան</string>
     <string name="settings_macros_empty_hint">Հպեք «Ավելացնել մակրո» կոճակին՝ ձեր առաջին մակրոն ստեղծելու համար</string>
     <string name="settings_macros_delete_title">Ջնջե՞լ մակրոն</string>

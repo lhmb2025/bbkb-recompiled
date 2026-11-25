@@ -966,6 +966,7 @@
     <string name="settings_shortcuts_macro_iso_date">تاریخ ISO</string>
     <string name="settings_shortcuts_macro_time_24h">زمان 24 ساعته</string>
     <string name="settings_shortcuts_macro_battery">باتری</string>
+    <string name="settings_shortcuts_macro_android_version">نسخه Android</string>
     <string name="settings_shortcuts_macro_new_line_example">خط جدیدی شروع می‌کند</string>
     <string name="settings_shortcuts_changes_each_time">هر بار تغییر می‌کند</string>
     <string name="settings_shortcuts_fixed_case">حالت حروف ثابت</string>
@@ -1055,7 +1056,7 @@
     </plurals>
     <string name="settings_macros_add">افزودن ماکرو</string>
     <string name="settings_macros_edit">ویرایش ماکرو</string>
-    <string name="settings_macros_reserved_tags" formatted="false">برچسب‌های رزروشده: %D %T %d %t %n %w %y %b</string>
+    <string name="settings_macros_reserved_tags" formatted="false">برچسب‌های رزروشده: %D %T %d %t %n %w %y %b %V</string>
     <string name="settings_macros_empty_title">هیچ ماکروی سفارشی‌ای وجود ندارد</string>
     <string name="settings_macros_empty_hint">برای ساخت نخستین ماکرو، روی «افزودن ماکرو» ضربه بزنید</string>
     <string name="settings_macros_delete_title">ماکرو حذف شود؟</string>

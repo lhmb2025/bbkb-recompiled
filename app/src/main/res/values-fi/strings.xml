@@ -966,6 +966,7 @@
     <string name="settings_shortcuts_macro_iso_date">ISO-päivämäärä</string>
     <string name="settings_shortcuts_macro_time_24h">24 tunnin kellonaika</string>
     <string name="settings_shortcuts_macro_battery">Akku</string>
+    <string name="settings_shortcuts_macro_android_version">Android-versio</string>
     <string name="settings_shortcuts_macro_new_line_example">Aloittaa uuden rivin</string>
     <string name="settings_shortcuts_changes_each_time">Muuttuu joka kerta</string>
     <string name="settings_shortcuts_fixed_case">Kiinteät kirjainkoot</string>
@@ -1055,7 +1056,7 @@
     </plurals>
     <string name="settings_macros_add">Lisää makro</string>
     <string name="settings_macros_edit">Muokkaa makroa</string>
-    <string name="settings_macros_reserved_tags" formatted="false">Varatut tunnisteet: %D %T %d %t %n %w %y %b</string>
+    <string name="settings_macros_reserved_tags" formatted="false">Varatut tunnisteet: %D %T %d %t %n %w %y %b %V</string>
     <string name="settings_macros_empty_title">Ei mukautettuja makroja</string>
     <string name="settings_macros_empty_hint">Luo ensimmäinen makrosi napauttamalla Lisää makro</string>
     <string name="settings_macros_delete_title">Poistetaanko makro?</string>

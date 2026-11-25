@@ -72,7 +72,8 @@ class CustomMacroRepository(context: Context) {
 
     /** As [isTagAvailable], but [currentTag] (the macro being edited) does not count as in use. */
     fun isTagAvailableForEdit(tag: String, currentTag: String): Boolean {
-        if (!CustomMacro.isTagValid(tag)) return false
+        // A macro made before its tag became reserved (%V) may keep it.
+        if (tag != currentTag && !CustomMacro.isTagValid(tag)) return false
         return getAllMacros().none { it.tag == tag && it.tag != currentTag }
     }
 

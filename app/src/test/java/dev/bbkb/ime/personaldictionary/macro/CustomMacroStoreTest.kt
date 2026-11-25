@@ -195,9 +195,26 @@ class CustomMacroStoreTest {
     fun theBuiltInMacroTagsAreReserved() {
         assertEquals(
             "the reserved set is the built-in macro alphabet; changing it changes what users may define",
-            setOf("D", "T", "d", "t", "n", "w", "y", "b"),
+            setOf("D", "T", "d", "t", "n", "w", "y", "b", "V"),
             CustomMacro.RESERVED_TAGS
         )
+    }
+
+    @Test
+    fun aMacroMadeBeforeItsTagWasReservedMayKeepItWhenEdited() {
+        // %V became a built-in after users could already define it.
+        assertTrue(repo().isTagAvailableForEdit("V", currentTag = "V"))
+        assertFalse(repo().isTagAvailableForEdit("V", currentTag = "P"))
+        assertFalse(repo().isTagAvailable("V"))
+    }
+
+    @Test
+    fun aCustomMacroWithABuiltInTagKeepsItsOwnMeaning() {
+        repo().replaceAll(listOf(CustomMacro("V", "Vehicle", "my van")))
+        val ws = dev.bbkb.ime.personaldictionary.model.WordSubstitution(
+            "en_US", "car", "in %V", dev.bbkb.ime.personaldictionary.model.WordSubstitution.Type.USER, false,
+        )
+        assertEquals("in my van", DynamicContentHandler.handleDynamicContent(context, ws, java.util.Locale.US))
     }
 
     @Test

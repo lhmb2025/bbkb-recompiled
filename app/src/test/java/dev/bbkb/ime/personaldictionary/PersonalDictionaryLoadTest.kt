@@ -33,11 +33,12 @@ class PersonalDictionaryLoadTest {
 
     private lateinit var context: Context
     private lateinit var pdu: PersonalDictionaryUtil
+    private lateinit var provider: FakeUserDictionaryProvider
 
     @Before
     fun setUp() {
         context = ApplicationProvider.getApplicationContext()
-        val provider = FakeUserDictionaryProvider()
+        provider = FakeUserDictionaryProvider()
         provider.attachInfo(context, null)
         ShadowContentResolver.registerProviderInternal("user_dictionary", provider)
         DefaultWSLoader.invalidateCache()
@@ -147,6 +148,29 @@ class PersonalDictionaryLoadTest {
     }
 
     private fun shortcuts() = pdu.getWordSubstitutions().keys.filter { it.startsWith("zz") }.toSet()
+
+    /**
+     * An earlier build copied built-ins into AUD, where "mynumber" (removed) and "myver" (now
+     * expanded and kept out of AUD) came back as user shortcuts typing "%p" and "%V". Only exact
+     * copies go; a user's own row with the same tag stays.
+     */
+    @Test
+    fun theRetiredBuiltInShortcutsAreRemovedFromTheSystemDictionary() {
+        provider.seed(FakeUserDictionaryProvider.Row("en_US", "mynumber", "%p"))
+        provider.seed(FakeUserDictionaryProvider.Row("en_US", "myver", "%V"))
+        provider.seed(FakeUserDictionaryProvider.Row("de_DE", "meinenummer", "%p"))
+        provider.seed(FakeUserDictionaryProvider.Row("en_US", "omw", "on my way"))
+        provider.seed(FakeUserDictionaryProvider.Row("en_US", "myphone", "%p"))
+        load(listOf(Locale.US))
+
+        assertEquals(3, pdu.removeRetiredDefaultsFromAud())
+
+        assertEquals(
+            setOf("omw" to "on my way", "myphone" to "%p"),
+            provider.snapshot().map { it.shortcut to it.word }.toSet()
+        )
+        assertEquals(0, pdu.removeRetiredDefaultsFromAud())
+    }
 
     @Test
     fun theShortcutsOfEveryKeyboardLanguageAreOn() {

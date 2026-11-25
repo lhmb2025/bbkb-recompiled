@@ -966,6 +966,7 @@
     <string name="settings_shortcuts_macro_iso_date">ISO თარიღი</string>
     <string name="settings_shortcuts_macro_time_24h">24-საათიანი დრო</string>
     <string name="settings_shortcuts_macro_battery">ბატარეა</string>
+    <string name="settings_shortcuts_macro_android_version">Android-ის ვერსია</string>
     <string name="settings_shortcuts_macro_new_line_example">იწყებს ახალ ხაზს</string>
     <string name="settings_shortcuts_changes_each_time">ყოველ ჯერზე იცვლება</string>
     <string name="settings_shortcuts_fixed_case">ფიქსირებული რეგისტრი</string>
@@ -1055,7 +1056,7 @@
     </plurals>
     <string name="settings_macros_add">მაკროსის დამატება</string>
     <string name="settings_macros_edit">მაკროსის რედაქტირება</string>
-    <string name="settings_macros_reserved_tags" formatted="false">დაჯავშნილი ტეგები: %D %T %d %t %n %w %y %b</string>
+    <string name="settings_macros_reserved_tags" formatted="false">დაჯავშნილი ტეგები: %D %T %d %t %n %w %y %b %V</string>
     <string name="settings_macros_empty_title">მორგებული მაკროსები არ არის</string>
     <string name="settings_macros_empty_hint">შეეხეთ ღილაკს „მაკროსის დამატება“, რომ პირველი შექმნათ</string>
     <string name="settings_macros_delete_title">წაიშალოს მაკროსი?</string>

@@ -980,6 +980,7 @@
     <string name="settings_shortcuts_macro_iso_date">ISO data</string>
     <string name="settings_shortcuts_macro_time_24h">24 val. formato laikas</string>
     <string name="settings_shortcuts_macro_battery">Akumuliatorius</string>
+    <string name="settings_shortcuts_macro_android_version">Android versija</string>
     <string name="settings_shortcuts_macro_new_line_example">Pradeda naują eilutę</string>
     <string name="settings_shortcuts_changes_each_time">Kaskart keičiasi</string>
     <string name="settings_shortcuts_fixed_case">Fiksuotas raidžių dydis</string>
@@ -1085,7 +1086,7 @@
     </plurals>
     <string name="settings_macros_add">Pridėti makrokomandą</string>
     <string name="settings_macros_edit">Redaguoti makrokomandą</string>
-    <string name="settings_macros_reserved_tags" formatted="false">Rezervuotos žymos: %D %T %d %t %n %w %y %b</string>
+    <string name="settings_macros_reserved_tags" formatted="false">Rezervuotos žymos: %D %T %d %t %n %w %y %b %V</string>
     <string name="settings_macros_empty_title">Tinkintų makrokomandų nėra</string>
     <string name="settings_macros_empty_hint">Bakstelėkite „Pridėti makrokomandą“, kad sukurtumėte pirmąją</string>
     <string name="settings_macros_delete_title">Ištrinti makrokomandą?</string>

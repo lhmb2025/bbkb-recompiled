@@ -980,6 +980,7 @@
     <string name="settings_shortcuts_macro_iso_date">Dátum ISO</string>
     <string name="settings_shortcuts_macro_time_24h">Čas v 24-hodinovom formáte</string>
     <string name="settings_shortcuts_macro_battery">Batéria</string>
+    <string name="settings_shortcuts_macro_android_version">Verzia Androidu</string>
     <string name="settings_shortcuts_macro_new_line_example">Začne nový riadok</string>
     <string name="settings_shortcuts_changes_each_time">Zakaždým sa mení</string>
     <string name="settings_shortcuts_fixed_case">Pevná veľkosť písmen</string>
@@ -1085,7 +1086,7 @@
     </plurals>
     <string name="settings_macros_add">Pridať makro</string>
     <string name="settings_macros_edit">Upraviť makro</string>
-    <string name="settings_macros_reserved_tags" formatted="false">Vyhradené značky: %D %T %d %t %n %w %y %b</string>
+    <string name="settings_macros_reserved_tags" formatted="false">Vyhradené značky: %D %T %d %t %n %w %y %b %V</string>
     <string name="settings_macros_empty_title">Žiadne vlastné makrá</string>
     <string name="settings_macros_empty_hint">Ťuknutím na „Pridať makro“ vytvoríte prvé</string>
     <string name="settings_macros_delete_title">Odstrániť makro?</string>

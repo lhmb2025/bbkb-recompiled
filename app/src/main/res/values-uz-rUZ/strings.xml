@@ -966,6 +966,7 @@
     <string name="settings_shortcuts_macro_iso_date">ISO sana</string>
     <string name="settings_shortcuts_macro_time_24h">24 soatlik vaqt</string>
     <string name="settings_shortcuts_macro_battery">Batareya</string>
+    <string name="settings_shortcuts_macro_android_version">Android versiyasi</string>
     <string name="settings_shortcuts_macro_new_line_example">Yangi qatorni boshlaydi</string>
     <string name="settings_shortcuts_changes_each_time">Har safar o‘zgaradi</string>
     <string name="settings_shortcuts_fixed_case">Qat’iy registr</string>
@@ -1055,7 +1056,7 @@
     </plurals>
     <string name="settings_macros_add">Makros qo‘shish</string>
     <string name="settings_macros_edit">Makrosni tahrirlash</string>
-    <string name="settings_macros_reserved_tags" formatted="false">Band qilingan teglar: %D %T %d %t %n %w %y %b</string>
+    <string name="settings_macros_reserved_tags" formatted="false">Band qilingan teglar: %D %T %d %t %n %w %y %b %V</string>
     <string name="settings_macros_empty_title">Moslangan makroslar yo‘q</string>
     <string name="settings_macros_empty_hint">Birinchi makrosingizni yaratish uchun “Makros qo‘shish” tugmasini bosing</string>
     <string name="settings_macros_delete_title">Makros o‘chirilsinmi?</string>

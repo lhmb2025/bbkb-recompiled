@@ -980,6 +980,7 @@
     <string name="settings_shortcuts_macro_iso_date">Datum ISO</string>
     <string name="settings_shortcuts_macro_time_24h">24-urni čas</string>
     <string name="settings_shortcuts_macro_battery">Baterija</string>
+    <string name="settings_shortcuts_macro_android_version">Različica Androida</string>
     <string name="settings_shortcuts_macro_new_line_example">Začne novo vrstico</string>
     <string name="settings_shortcuts_changes_each_time">Spremeni se vsakič</string>
     <string name="settings_shortcuts_fixed_case">Nespremenljiva velikost črk</string>
@@ -1085,7 +1086,7 @@
     </plurals>
     <string name="settings_macros_add">Dodaj makro</string>
     <string name="settings_macros_edit">Uredi makro</string>
-    <string name="settings_macros_reserved_tags" formatted="false">Rezervirane oznake: %D %T %d %t %n %w %y %b</string>
+    <string name="settings_macros_reserved_tags" formatted="false">Rezervirane oznake: %D %T %d %t %n %w %y %b %V</string>
     <string name="settings_macros_empty_title">Ni makrov po meri</string>
     <string name="settings_macros_empty_hint">Dotaknite se »Dodaj makro«, da ustvarite prvega</string>
     <string name="settings_macros_delete_title">Želite izbrisati makro?</string>

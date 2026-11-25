@@ -973,6 +973,7 @@
     <string name="settings_shortcuts_macro_iso_date">Date ISO</string>
     <string name="settings_shortcuts_macro_time_24h">Heure au format 24 h</string>
     <string name="settings_shortcuts_macro_battery">Batterie</string>
+    <string name="settings_shortcuts_macro_android_version">Version d\'Android</string>
     <string name="settings_shortcuts_macro_new_line_example">Commence une nouvelle ligne</string>
     <string name="settings_shortcuts_changes_each_time">Change à chaque fois</string>
     <string name="settings_shortcuts_fixed_case">Casse fixe</string>
@@ -1070,7 +1071,7 @@
     </plurals>
     <string name="settings_macros_add">Ajouter une macro</string>
     <string name="settings_macros_edit">Modifier la macro</string>
-    <string name="settings_macros_reserved_tags" formatted="false">Balises réservées : %D %T %d %t %n %w %y %b</string>
+    <string name="settings_macros_reserved_tags" formatted="false">Balises réservées : %D %T %d %t %n %w %y %b %V</string>
     <string name="settings_macros_empty_title">Aucune macro personnalisée</string>
     <string name="settings_macros_empty_hint">Touchez Ajouter une macro pour créer votre première macro</string>
     <string name="settings_macros_delete_title">Supprimer la macro?</string>

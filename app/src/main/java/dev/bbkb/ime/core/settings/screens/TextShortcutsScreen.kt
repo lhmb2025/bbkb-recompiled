@@ -128,9 +128,10 @@ internal val BuiltInMacros = listOf(
     "%d" to R.string.settings_shortcuts_macro_iso_date,
     "%t" to R.string.settings_shortcuts_macro_time_24h,
     "%b" to R.string.settings_shortcuts_macro_battery,
+    "%V" to R.string.settings_shortcuts_macro_android_version,
 )
 
-/** Text shortcuts, with dynamic macros (%D, %T, %d, %t, %n, %w, %y, %b) and the user's own. */
+/** Text shortcuts, with dynamic macros (%D, %T, %d, %t, %n, %w, %y, %b, %V) and the user's own. */
 @Composable
 fun TextShortcutsScreen(
     onNavigateToCustomMacros: () -> Unit = {},

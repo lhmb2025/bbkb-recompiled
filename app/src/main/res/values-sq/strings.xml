@@ -966,6 +966,7 @@
     <string name="settings_shortcuts_macro_iso_date">Data ISO</string>
     <string name="settings_shortcuts_macro_time_24h">Ora në format 24-orësh</string>
     <string name="settings_shortcuts_macro_battery">Bateria</string>
+    <string name="settings_shortcuts_macro_android_version">Versioni i Android</string>
     <string name="settings_shortcuts_macro_new_line_example">Nis një rresht të ri</string>
     <string name="settings_shortcuts_changes_each_time">Ndryshon çdo herë</string>
     <string name="settings_shortcuts_fixed_case">Shkronja të fiksuara</string>
@@ -1055,7 +1056,7 @@
     </plurals>
     <string name="settings_macros_add">Shto makro</string>
     <string name="settings_macros_edit">Redakto makron</string>
-    <string name="settings_macros_reserved_tags" formatted="false">Etiketa të rezervuara: %D %T %d %t %n %w %y %b</string>
+    <string name="settings_macros_reserved_tags" formatted="false">Etiketa të rezervuara: %D %T %d %t %n %w %y %b %V</string>
     <string name="settings_macros_empty_title">Nuk ka makro të personalizuara</string>
     <string name="settings_macros_empty_hint">Prek “Shto makro” për të krijuar të parin</string>
     <string name="settings_macros_delete_title">Të fshihet makroja?</string>

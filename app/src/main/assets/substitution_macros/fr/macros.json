@@ -1,6 +1,5 @@
 [
     "C dc %D",
     "C hc %T",
-    "C maversion %V",
-    "C monnumero %p"
+    "C maversion %V"
 ]

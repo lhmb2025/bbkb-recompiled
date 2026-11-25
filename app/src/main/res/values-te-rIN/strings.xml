@@ -966,6 +966,7 @@
     <string name="settings_shortcuts_macro_iso_date">ISO తేదీ</string>
     <string name="settings_shortcuts_macro_time_24h">24-గంటల సమయం</string>
     <string name="settings_shortcuts_macro_battery">బ్యాటరీ</string>
+    <string name="settings_shortcuts_macro_android_version">Android వెర్షన్</string>
     <string name="settings_shortcuts_macro_new_line_example">కొత్త లైన్‌ను ప్రారంభిస్తుంది</string>
     <string name="settings_shortcuts_changes_each_time">ప్రతిసారీ మారుతుంది</string>
     <string name="settings_shortcuts_fixed_case">స్థిర కేస్</string>
@@ -1055,7 +1056,7 @@
     </plurals>
     <string name="settings_macros_add">మ్యాక్రోను జోడించు</string>
     <string name="settings_macros_edit">మ్యాక్రోను సవరించు</string>
-    <string name="settings_macros_reserved_tags" formatted="false">రిజర్వ్ చేసిన ట్యాగ్‌లు: %D %T %d %t %n %w %y %b</string>
+    <string name="settings_macros_reserved_tags" formatted="false">రిజర్వ్ చేసిన ట్యాగ్‌లు: %D %T %d %t %n %w %y %b %V</string>
     <string name="settings_macros_empty_title">అనుకూల మ్యాక్రోలు లేవు</string>
     <string name="settings_macros_empty_hint">మీ మొదటి మ్యాక్రోను సృష్టించడానికి మ్యాక్రోను జోడించు బటన్‌ను నొక్కండి</string>
     <string name="settings_macros_delete_title">మ్యాక్రోను తొలగించాలా?</string>

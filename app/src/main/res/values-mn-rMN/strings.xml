@@ -966,6 +966,7 @@
     <string name="settings_shortcuts_macro_iso_date">ISO огноо</string>
     <string name="settings_shortcuts_macro_time_24h">24 цагийн цаг</string>
     <string name="settings_shortcuts_macro_battery">Батарей</string>
+    <string name="settings_shortcuts_macro_android_version">Android хувилбар</string>
     <string name="settings_shortcuts_macro_new_line_example">Шинэ мөр эхлүүлнэ</string>
     <string name="settings_shortcuts_changes_each_time">Тухай бүр өөрчлөгдөнө</string>
     <string name="settings_shortcuts_fixed_case">Тогтмол том жижиг үсэг</string>
@@ -1055,7 +1056,7 @@
     </plurals>
     <string name="settings_macros_add">Макро нэмэх</string>
     <string name="settings_macros_edit">Макро засах</string>
-    <string name="settings_macros_reserved_tags" formatted="false">Тусгайлсан шошго: %D %T %d %t %n %w %y %b</string>
+    <string name="settings_macros_reserved_tags" formatted="false">Тусгайлсан шошго: %D %T %d %t %n %w %y %b %V</string>
     <string name="settings_macros_empty_title">Захиалгат макро алга</string>
     <string name="settings_macros_empty_hint">Анхны макрогоо үүсгэхийн тулд «Макро нэмэх»-ийг товшино уу</string>
     <string name="settings_macros_delete_title">Макро устгах уу?</string>

@@ -116,6 +116,28 @@ class DynamicMacroTypeTest {
     }
 
     @Test
+    fun versionMacro_expandsToTheAndroidVersion() {
+        assertEquals("on Android ${android.os.Build.VERSION.RELEASE}", expand("on Android %V"))
+    }
+
+    @Test
+    fun theBuiltInShortcutFilesUseOnlyTagsTheKeyboardExpands() {
+        // A tag with no handler is typed literally ("myver" once gave "%V").
+        val known = DynamicMacroType.entries.map { it.tag }.toSet()
+        // Read off disk: this test runs with no manifest, so the app's assets are not mounted.
+        val root = sequenceOf("src/main", "app/src/main", "../app/src/main")
+            .map { java.io.File(it, "assets/substitution_macros").canonicalFile }
+            .first { it.isDirectory }
+        val files = root.walkTopDown().filter { it.name == "macros.json" }.toList()
+        assertTrue("found only ${files.size} shortcut files", files.size > 20)
+        for (file in files) {
+            for (tag in Regex("""%[A-Za-z]""").findAll(file.readText()).map { it.value }) {
+                assertTrue("${file.relativeTo(root)} uses $tag, which nothing expands", tag in known)
+            }
+        }
+    }
+
+    @Test
     fun builtInTagsAreUniqueAndSingleLetter() {
         val tags = DynamicMacroType.entries.map { it.tag }
         assertEquals(tags.size, tags.toSet().size)

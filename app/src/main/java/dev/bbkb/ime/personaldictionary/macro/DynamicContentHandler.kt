@@ -13,21 +13,24 @@ object DynamicContentHandler {
     fun handleDynamicContent(context: Context, ws: WordSubstitution, locale: Locale): String {
         var word = ws.word
         if (word.contains("%")) {
+            val customMacros = CustomMacroRepository(context).getAllMacros()
+            // A custom macro made before its tag became a built-in (%V) keeps its meaning.
+            val customTags = customMacros.mapTo(HashSet()) { it.fullTag }
             // entries, not values(): values() clones the array on every expansion.
             for (type in DynamicMacroType.entries) {
                 if (!word.contains("%")) break
+                if (type.tag in customTags) continue
                 word = evaluateMacro(context, ws, type, word, locale)
             }
-            word = expandCustomMacros(context, word)
+            word = expandCustomMacros(word, customMacros)
         }
         return word
     }
 
-    private fun expandCustomMacros(context: Context, text: String): String {
+    private fun expandCustomMacros(text: String, customMacros: List<CustomMacro>): String {
         if (!text.contains("%")) return text
-        
+
         var result = text
-        val customMacros = CustomMacroRepository(context).getAllMacros()
         for (macro in customMacros) {
             result = result.replace(macro.fullTag, macro.value)
         }

@@ -973,6 +973,7 @@
     <string name="settings_shortcuts_macro_iso_date">ISO datums</string>
     <string name="settings_shortcuts_macro_time_24h">24 stundu laiks</string>
     <string name="settings_shortcuts_macro_battery">Akumulators</string>
+    <string name="settings_shortcuts_macro_android_version">Android versija</string>
     <string name="settings_shortcuts_macro_new_line_example">Sāk jaunu rindu</string>
     <string name="settings_shortcuts_changes_each_time">Katru reizi mainās</string>
     <string name="settings_shortcuts_fixed_case">Fiksēts burtu reģistrs</string>
@@ -1070,7 +1071,7 @@
     </plurals>
     <string name="settings_macros_add">Pievienot makrokomandu</string>
     <string name="settings_macros_edit">Rediģēt makrokomandu</string>
-    <string name="settings_macros_reserved_tags" formatted="false">Rezervētie tagi: %D %T %d %t %n %w %y %b</string>
+    <string name="settings_macros_reserved_tags" formatted="false">Rezervētie tagi: %D %T %d %t %n %w %y %b %V</string>
     <string name="settings_macros_empty_title">Nav pielāgotu makrokomandu</string>
     <string name="settings_macros_empty_hint">Pieskarieties „Pievienot makrokomandu“, lai izveidotu pirmo</string>
     <string name="settings_macros_delete_title">Vai dzēst makrokomandu?</string>

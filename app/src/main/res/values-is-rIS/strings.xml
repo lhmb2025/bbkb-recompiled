@@ -966,6 +966,7 @@
     <string name="settings_shortcuts_macro_iso_date">ISO-dagsetning</string>
     <string name="settings_shortcuts_macro_time_24h">Tími (24 klst.)</string>
     <string name="settings_shortcuts_macro_battery">Rafhlaða</string>
+    <string name="settings_shortcuts_macro_android_version">Android-útgáfa</string>
     <string name="settings_shortcuts_macro_new_line_example">Byrjar nýja línu</string>
     <string name="settings_shortcuts_changes_each_time">Breytist í hvert skipti</string>
     <string name="settings_shortcuts_fixed_case">Föst hástafanotkun</string>
@@ -1055,7 +1056,7 @@
     </plurals>
     <string name="settings_macros_add">Bæta við fjölva</string>
     <string name="settings_macros_edit">Breyta fjölva</string>
-    <string name="settings_macros_reserved_tags" formatted="false">Frátekin merki: %D %T %d %t %n %w %y %b</string>
+    <string name="settings_macros_reserved_tags" formatted="false">Frátekin merki: %D %T %d %t %n %w %y %b %V</string>
     <string name="settings_macros_empty_title">Engir sérsniðnir fjölvar</string>
     <string name="settings_macros_empty_hint">Ýttu á Bæta við fjölva til að búa til þann fyrsta</string>
     <string name="settings_macros_delete_title">Eyða fjölva?</string>

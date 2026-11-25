@@ -8,7 +8,6 @@
     "C itm %t",
     ". mn minute",
     ". mns minutes",
-    "C mynumber %p",
     "C myver %V",
     ". sec second",
     ". secs seconds",

@@ -261,7 +261,9 @@ private fun CustomMacroDialog(
         tag.isEmpty() -> null
         tag.length > 1 -> stringResource(R.string.settings_macros_tag_single)
         !tag[0].isLetterOrDigit() -> stringResource(R.string.settings_macros_tag_alnum)
-        tag in CustomMacro.RESERVED_TAGS -> stringResource(R.string.settings_macros_tag_reserved)
+        // A macro made before its tag became reserved (%V) may keep it.
+        tag in CustomMacro.RESERVED_TAGS && !(isEditing && tag == macro!!.tag) ->
+            stringResource(R.string.settings_macros_tag_reserved)
         !isEditing && !repository.isTagAvailable(tag) -> stringResource(R.string.settings_macros_tag_in_use)
         isEditing && !repository.isTagAvailableForEdit(tag, macro!!.tag) -> stringResource(R.string.settings_macros_tag_in_use)
         else -> null

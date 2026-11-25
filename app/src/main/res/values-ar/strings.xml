@@ -994,6 +994,7 @@
     <string name="settings_shortcuts_macro_iso_date">تاريخ ISO</string>
     <string name="settings_shortcuts_macro_time_24h">الوقت بنظام 24 ساعة</string>
     <string name="settings_shortcuts_macro_battery">البطارية</string>
+    <string name="settings_shortcuts_macro_android_version">إصدار Android</string>
     <string name="settings_shortcuts_macro_new_line_example">يبدأ سطرًا جديدًا</string>
     <string name="settings_shortcuts_changes_each_time">يتغير في كل مرة</string>
     <string name="settings_shortcuts_fixed_case">حالة أحرف ثابتة</string>
@@ -1115,7 +1116,7 @@
     </plurals>
     <string name="settings_macros_add">إضافة وحدة ماكرو</string>
     <string name="settings_macros_edit">تعديل وحدة الماكرو</string>
-    <string name="settings_macros_reserved_tags" formatted="false">العلامات المحجوزة: %D %T %d %t %n %w %y %b</string>
+    <string name="settings_macros_reserved_tags" formatted="false">العلامات المحجوزة: %D %T %d %t %n %w %y %b %V</string>
     <string name="settings_macros_empty_title">لا توجد وحدات ماكرو مخصصة</string>
     <string name="settings_macros_empty_hint">اضغط على «إضافة وحدة ماكرو» لإنشاء أول وحدة</string>
     <string name="settings_macros_delete_title">هل تريد حذف وحدة الماكرو؟</string>
