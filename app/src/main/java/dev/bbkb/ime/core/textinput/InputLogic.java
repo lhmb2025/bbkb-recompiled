@@ -1771,12 +1771,15 @@ public final class InputLogic implements NuanceSDK.AutoCommitCallback {
      * be a flick-up pick. Only if nothing is composing and the word is right before the cursor.
      */
     public boolean takeBackWordCommittedForSwipe(String word) {
-        if (word == null || word.isEmpty() || this.mComposingTracker.isComposing()
-                || !this.mRichInputConnection.isTextBeforeCursor(word)) {
-            return false;
-        }
-        this.mRichInputConnection.deleteSurroundingText(word.length(), 0);
-        return true;
+        return mCommitController.takeBackWordCommittedForSwipe(word);
+    }
+
+    /**
+     * Commits the composing word for a stroke that just started a swipe, without learning it
+     * (the stroke may still be a flick pick). Returns the word, or null when nothing was composing.
+     */
+    public String commitTypedWordForSwipeStart(SettingsValues settingsValues) {
+        return mCommitController.commitTypedWordForSwipeStart(settingsValues);
     }
 
     /**

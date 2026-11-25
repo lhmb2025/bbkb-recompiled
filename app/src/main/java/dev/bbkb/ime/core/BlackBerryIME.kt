@@ -2022,10 +2022,17 @@ class BlackBerryIME : InputMethodService(),
         }
     }
 
+    /**
+     * The composing word the current on-screen stroke committed by starting a swipe. An on-key
+     * prediction flick is recognised only when the finger lifts, so its pick takes the word back.
+     */
+    private var wordCommittedBySwipeStart: String? = null
+
     override fun onStartBatchInput() {
-        val typedWord = if (inputLogic.mComposingTracker.isComposing()) inputLogic.mComposingTracker.getComposingText() else ""
-        inputLogic.commitTypedWord(settingsManager.getSettingsValues(), "", InputSource.INTERNAL)
+        // Not learned yet: the stroke may still be a flick pick that takes the word back.
+        val typedWord = inputLogic.commitTypedWordForSwipeStart(settingsManager.getSettingsValues()) ?: ""
         if (typedWord.isNotEmpty()) ckbGestures.onSwipeStartCommittedTypedWord(typedWord)
+        wordCommittedBySwipeStart = typedWord.ifEmpty { null }
         // Reset ET9's active-input buffer per swipe, or the trace record ring (traceObj+0x49000)
         // and composing-start index (+0x39c) never advance and earlier touches bleed in
         // ("my" -> "how are you"). FIFO keeps it between this swipe's sent and later samples.
@@ -2048,12 +2055,14 @@ class BlackBerryIME : InputMethodService(),
 
     /** @param inputSource HARDWARE for a keypad swipe, SOFTWARE for an on-screen one */
     override fun onEndBatchInput(inputSource: InputSource) {
+        wordCommittedBySwipeStart = null
         suggestionUpdater.requestPredictionsNow(inputSource)
         // A swipe is typing (AuxBarChoice).
         uiCoordinator.onUserTyped(inputSource == InputSource.HARDWARE)
     }
 
     override fun onCancelBatchInput() {
+        wordCommittedBySwipeStart = null
         inputLogic.disableSuggestions(uiUpdateHandler)
     }
 
@@ -2289,7 +2298,13 @@ class BlackBerryIME : InputMethodService(),
             val x = motionEvent.getX(actionIndex)
             val y = motionEvent.getY(actionIndex)
             Logger.debug(LOG_TAG, "Swipe for prediction selection: starting at x $x, y $y")
-            picked = flick.handleFlick(x, y, settingsManager.getSettingsValues().inLetterMaxSwipeToWordDistance)
+            // The flick's own samples may have started a swipe, which committed the typed word;
+            // the pick takes it back so it replaces the word, as on the keypad (CkbGestureBridge).
+            val committed = wordCommittedBySwipeStart
+            wordCommittedBySwipeStart = null
+            picked = flick.handleFlick(x, y, settingsManager.getSettingsValues().inLetterMaxSwipeToWordDistance) {
+                if (committed != null) inputLogic.takeBackWordCommittedForSwipe(committed)
+            }
         }
         if (picked) AudioAndHapticFeedbackManager.getInstance().performAudioFeedback(-17)
         sendPrivateCommand("dev.bbkb.ime.SWIPE_PREDICT_VKB", null)

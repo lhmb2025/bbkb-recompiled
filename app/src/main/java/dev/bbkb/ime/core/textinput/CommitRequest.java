@@ -63,7 +63,7 @@ final class CommitRequest {
 
     final boolean withSuggestionSpan;
 
-    /** False only where the caller has already learned. */
+    /** False where the caller has already learned, or learns later ({@link #typedWordForSwipeStart}). */
     final boolean learn;
 
     /** The composing word before this commit, for the auto-correct {@code CorrectionInfo}. */
@@ -100,6 +100,17 @@ final class CommitRequest {
         return new CommitRequest(Reason.TYPED, Protocol.WORD, word, null,
                 CommitEventRecord.CommitType.USER_TYPED_WORD, separator,
                 /* forceSeparator = */ false, /* withSuggestionSpan = */ true, /* learn = */ true,
+                word, null, source);
+    }
+
+    /**
+     * The composing word, committed by a stroke that started a swipe. Not learned: the stroke may
+     * still turn out to be a flick pick that takes the word back.
+     */
+    static CommitRequest typedWordForSwipeStart(String word, InputSource source) {
+        return new CommitRequest(Reason.TYPED, Protocol.WORD, word, null,
+                CommitEventRecord.CommitType.USER_TYPED_WORD, "",
+                /* forceSeparator = */ false, /* withSuggestionSpan = */ true, /* learn = */ false,
                 word, null, source);
     }
 

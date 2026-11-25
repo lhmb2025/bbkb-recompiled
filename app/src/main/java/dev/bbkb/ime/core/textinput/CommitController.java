@@ -54,6 +54,12 @@ class CommitController {
 
     private final InputLogic mInputLogic;
 
+    /**
+     * The word {@link #commitTypedWordForSwipeStart} committed without learning it, until the
+     * stroke's outcome is known: a swipe's own commit learns it, a flick pick takes it back.
+     */
+    private String mUnlearnedSwipeStartWord;
+
     CommitController(InputLogic inputLogic) {
         this.mInputLogic = inputLogic;
     }
@@ -124,7 +130,7 @@ class CommitController {
                 request.commitType, payload, separator, prevWordsInfo);
         SuggestedWords.SuggestedWordInfo matched =
                 SuggestedWords.findByNuanceWord(currentSuggestions, word);
-        if (learningAllowed && matched != null && !TextUtils.isEmpty(word)
+        if (request.learn && learningAllowed && matched != null && !TextUtils.isEmpty(word)
                 && word.equalsIgnoreCase(matched.word) && !word.equals(matched.word)) {
             // Record the user's casing in the DLM. Posted ahead of the learn op below.
             final String casedWord = word;
@@ -327,6 +333,13 @@ class CommitController {
         mInputLogic.mRichInputConnection.beginBatchEdit();
         execute(settingsValues, CommitRequest.gesture(word, resolveSeparatorFor(word), inputSource),
                 null, null);
+        // The stroke was a swipe, so the word typed before it stands: learn it now, after the
+        // swiped word's own learn op.
+        String typedBeforeSwipe = mUnlearnedSwipeStartWord;
+        mUnlearnedSwipeStartWord = null;
+        if (typedBeforeSwipe != null) {
+            mInputLogic.mIme.getDynamicLearningManager().learnTypedWord(typedBeforeSwipe);
+        }
         mInputLogic.mJustCommitted = true;
         mInputLogic.mRichInputConnection.endBatchEdit();
         mInputLogic.mEventDispatcher.disableRevert();
@@ -365,6 +378,40 @@ class CommitController {
             return;
         }
         execute(settingsValues, CommitRequest.typedWord(word, separator, inputSource), null, null);
+    }
+
+    /**
+     * Commits the composing word for a stroke that just started a swipe, without learning it: the
+     * stroke may still be a flick pick, which takes the word back
+     * ({@link #takeBackWordCommittedForSwipe}). A swipe that commits a word learns it then.
+     * @return the committed word, or null when nothing was composing
+     */
+    String commitTypedWordForSwipeStart(SettingsValues settingsValues) {
+        mUnlearnedSwipeStartWord = null;
+        if (!mInputLogic.mComposingTracker.isComposing()) {
+            return null;
+        }
+        String word = mInputLogic.mComposingTracker.getComposingText();
+        if (word.length() <= 0) {
+            return null;
+        }
+        execute(settingsValues, CommitRequest.typedWordForSwipeStart(word, InputSource.INTERNAL), null, null);
+        mUnlearnedSwipeStartWord = word;
+        return word;
+    }
+
+    /**
+     * Removes {@code word}, committed as typed at a swipe's start, when the contact turned out to
+     * be a flick-up pick. Only if nothing is composing and the word is right before the cursor.
+     */
+    boolean takeBackWordCommittedForSwipe(String word) {
+        mUnlearnedSwipeStartWord = null;
+        if (word == null || word.isEmpty() || mInputLogic.mComposingTracker.isComposing()
+                || !mInputLogic.mRichInputConnection.isTextBeforeCursor(word)) {
+            return false;
+        }
+        mInputLogic.mRichInputConnection.deleteSurroundingText(word.length(), 0);
+        return true;
     }
 
     /**

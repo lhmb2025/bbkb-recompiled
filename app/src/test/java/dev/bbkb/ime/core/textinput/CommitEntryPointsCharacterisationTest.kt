@@ -23,6 +23,8 @@ import org.junit.runner.RunWith
 import org.mockito.MockedStatic
 import org.mockito.Mockito.mock
 import org.mockito.Mockito.mockStatic
+import org.mockito.Mockito.never
+import org.mockito.Mockito.verify
 import org.mockito.Mockito.`when`
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
@@ -102,6 +104,9 @@ class CommitEntryPointsCharacterisationTest {
         h.editor.dropPendingSelectionEvents()
         h.editor.callLog.clear()
     }
+
+    /** The harness's mock learning manager, to see what a commit learned. */
+    private fun learning() = h.inputLogic.mIme.dynamicLearningManager!!
 
     /** The exact `InputConnection` call sequence since the last arm/clear. */
     private fun log(): String = h.editor.callLog.joinToString(" ")
@@ -390,6 +395,80 @@ class CommitEntryPointsCharacterisationTest {
 
         assertEquals("hello ", h.editor.text)
         assertEquals("""commitText("hello",1) commitText(" ",1)""", log())
+    }
+
+    @Test
+    fun aFlickPickAfterItsOwnSwipeStart_replacesTheTypedWord() {
+        // A flick's samples can start a swipe, which commits the typed word before the flick is
+        // recognised; the pick takes the word back first (BlackBerryIME.handlePredictionFlick on
+        // screen, CkbGestureBridge.commitSuggestionAt on the keypad). Without that: "cakecame".
+        armComposing("cake", at = "The roast ")
+        val shown = suggestions("cake", "came")
+        h.inputLogic.mCurrentSuggestions = shown
+        assertEquals("cake", h.inputLogic.commitTypedWordForSwipeStart(settings()))
+        assertEquals("The roast cake", h.editor.text)
+
+        assertTrue(h.inputLogic.takeBackWordCommittedForSwipe("cake"))
+        h.inputLogic.handleManualPick(
+            settings(), shown.getWordInfo(1), symbolPages(), 0, h.uiHandler, InputSource.SOFTWARE,
+        )
+
+        assertEquals("The roast came ", h.editor.text)
+        h.fourCopies().assertConsistent()
+        // The typed fragment was never a word the user meant: nothing learns it.
+        verify(learning(), never()).learn(shown.getWordInfo(0))
+        verify(learning(), never()).learnTypedWord("cake")
+    }
+
+    @Test
+    fun aSwipeStart_commitsTheTypedWordWithoutLearningIt() {
+        armComposing("helo")
+        val shown = suggestions("helo", "hello")
+        h.inputLogic.mCurrentSuggestions = shown
+
+        assertEquals("helo", h.inputLogic.commitTypedWordForSwipeStart(settings()))
+
+        assertEquals("helo", h.editor.text)
+        assertFalse(h.editor.hasComposingRegion())
+        verify(learning(), never()).learn(shown.getWordInfo(0))
+        verify(learning(), never()).learnTypedWord("helo")
+    }
+
+    @Test
+    fun aSwipeThatCommitsAWord_learnsTheWordTypedBeforeIt() {
+        armComposing("helo")
+        h.inputLogic.mCurrentSuggestions = suggestions("helo", "hello")
+        h.inputLogic.commitTypedWordForSwipeStart(settings())
+
+        h.inputLogic.commitGestureSuggestion(settings(), suggestions("world"), InputSource.SOFTWARE)
+
+        assertEquals("heloworld ", h.editor.text)
+        verify(learning()).learnTypedWord("helo")
+    }
+
+    @Test
+    fun aSwipeStartWithNothingTyped_forgetsAnEarlierUnlearnedWord() {
+        // The first stroke committed "helo" and then produced no word; the next swipe must not
+        // learn it on its behalf.
+        armComposing("helo")
+        h.inputLogic.commitTypedWordForSwipeStart(settings())
+        assertEquals(null, h.inputLogic.commitTypedWordForSwipeStart(settings()))
+
+        h.inputLogic.commitGestureSuggestion(settings(), suggestions("world"), InputSource.SOFTWARE)
+
+        verify(learning(), never()).learnTypedWord("helo")
+    }
+
+    @Test
+    fun takeBackWordCommittedForSwipe_leavesOtherTextAlone() {
+        // The word must be right before the cursor, and nothing may be composing.
+        armIdle("The roast cake ")
+        assertFalse(h.inputLogic.takeBackWordCommittedForSwipe("cake"))
+        assertEquals("The roast cake ", h.editor.text)
+
+        armComposing("cake", at = "cake")
+        assertFalse(h.inputLogic.takeBackWordCommittedForSwipe("cake"))
+        assertEquals("cakecake", h.editor.text)
     }
 
     @Test

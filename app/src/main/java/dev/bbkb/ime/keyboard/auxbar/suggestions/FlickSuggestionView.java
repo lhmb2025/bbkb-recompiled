@@ -735,8 +735,9 @@ public final class FlickSuggestionView extends RelativeLayout {
      * @param x x in keyboard view coordinates
      * @param y y in keyboard view coordinates
      * @param maxDistance the largest distance that still matches
+     * @param beforePick run just before the pick is committed, only when there is one; may be null
      */
-    public boolean handleFlick(float x, float y, float maxDistance) {
+    public boolean handleFlick(float x, float y, float maxDistance, Runnable beforePick) {
         int iM5275b;
         int iM5302a;
         long jUptimeMillis = SystemClock.uptimeMillis();
@@ -752,6 +753,9 @@ public final class FlickSuggestionView extends RelativeLayout {
             return false;
         }
         this.mLastSelectionTime = jUptimeMillis;
+        if (beforePick != null) {
+            beforePick.run();
+        }
         this.mListener.onSuggestionPicked(this.mSuggestedWords.getWordInfo(iM5302a), InputSource.SOFTWARE);
         this.mPredictionViews.get(iM5275b).setVisibility(View.INVISIBLE);
         // The picked word is hidden: the next update must redraw even if its list is equal.
