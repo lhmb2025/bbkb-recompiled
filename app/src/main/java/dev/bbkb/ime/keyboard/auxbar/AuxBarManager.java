@@ -263,14 +263,13 @@ public class AuxBarManager implements AuxBarView.StateChangeListener, UnifiedSug
         auxBarView.showSuggestions(words, isCJK);
     }
 
-    /** Shows the strip on physical-keyboard devices only, never in fields that decline suggestions. */
+    /**
+     * Shows the strip, never in fields that decline suggestions. The caller decides whether the
+     * strip or the words over the keys show the suggestions
+     * ({@code InputViewCoordinator.shouldShowSuggestionStrip}).
+     */
     public void showSuggestionStrip(@NonNull SuggestedWords words, boolean isCJK) {
         if (auxBarView == null || fieldForbidsSuggestions()) {
-            return;
-        }
-
-        // On-screen keyboard devices use FlickSuggestionView.
-        if (!DeviceProfile.current().isPkbDevice()) {
             return;
         }
 
@@ -410,7 +409,7 @@ public class AuxBarManager implements AuxBarView.StateChangeListener, UnifiedSug
      * {@link #showSuggestionStrip(SuggestedWords, boolean)}, without their side effects.
      */
     public void updateHiddenSuggestionStrip(@NonNull SuggestedWords words, boolean isCJK) {
-        if (auxBarView == null || !DeviceProfile.current().isPkbDevice()) {
+        if (auxBarView == null) {
             return;
         }
         SettingsValues settings = SettingsManager.getInstance().getSettingsValues();

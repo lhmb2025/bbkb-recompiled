@@ -10,7 +10,7 @@ public final class AuxBarChoice {
 
     /** The bar a field shows when the user has chosen nothing. */
     public enum FieldBar {
-        /** No bar: "Show the suggestion bar" hides it, or the strip cannot be drawn here. */
+        /** No bar: the field has no strip and the menu is off. */
         NONE,
         /** The suggestion strip. */
         STRIP,

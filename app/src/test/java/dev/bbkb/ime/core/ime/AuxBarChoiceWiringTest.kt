@@ -15,6 +15,7 @@ import dev.bbkb.ime.core.settings.util.SettingsValues
 import dev.bbkb.ime.core.textinput.connection.EditorCapabilities
 import dev.bbkb.ime.keyboard.KeyboardSwitcher
 import dev.bbkb.ime.keyboard.auxbar.AuxBarManager
+import dev.bbkb.ime.keyboard.auxbar.suggestions.FlickSuggestionView
 import dev.bbkb.ime.keyboard.inputboard.UnifiedBoardCoordinator
 import dev.bbkb.ime.keyboard.inputboard.UnifiedInputBoardManager
 import dev.bbkb.ime.keyboard.state.AuxBarChoice
@@ -113,6 +114,31 @@ class AuxBarChoiceWiringTest {
     fun aFieldWithNoStripAndTheMenuOnHasTheMenuAsItsBar() {
         field(predictions = false)
         assertEquals(AuxBarChoice.FieldBar.MENU, coordinator.fieldBar())
+    }
+
+    /** A phone with no keypad, its on-screen keyboard up and able to show words over the keys. */
+    private fun touchOnlyPhone() {
+        DeviceProfile.installForTest(
+            DeviceCapabilities.forShape(DeviceCapabilities.DetectedDeviceType.VKB, false, false, false, "qwerty", "none"),
+        )
+        Mockito.`when`(ime.isOnScreenKeyboardVisible()).thenReturn(true)
+        ReflectionHelpers.setField(coordinator, "flickSuggestionView", Mockito.mock(FlickSuggestionView::class.java))
+    }
+
+    @Test
+    fun aTouchOnlyPhoneWithOnKeySuggestionsHasTheMenuAsItsBar() {
+        touchOnlyPhone()
+        field()
+        assertEquals(AuxBarChoice.FieldBar.MENU, coordinator.fieldBar())
+    }
+
+    /** On-key suggestions off: the words go to the strip, whose hamburger is the way to the menu. */
+    @Test
+    fun aTouchOnlyPhoneWithOnKeySuggestionsOffHasTheStripAsItsBar() {
+        touchOnlyPhone()
+        prefs().edit().putBoolean("on_key_predictions", false).commit()
+        field()
+        assertEquals(AuxBarChoice.FieldBar.STRIP, coordinator.fieldBar())
     }
 
     /** The menu came up with the board; the board is gone, so the strip comes back. */

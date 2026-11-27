@@ -192,18 +192,17 @@ public class InputViewCoordinator implements KeyboardSwitcher.SwitcherCallbacks,
     }
 
     /**
-     * The field's default bar: the menu when there is no strip and the menu is enabled; the strip
-     * when there is one and the device has a physical keyboard ({@code AuxBarManager} draws strips
-     * only there); otherwise nothing.
+     * The field's default bar: the strip when the field has one; otherwise the menu when it is
+     * enabled, or nothing.
      */
     public AuxBarChoice.FieldBar fieldBar() {
         SettingsValues settings = SettingsManager.getInstance().getSettingsValues();
         boolean strip = shouldShowSuggestionStrip(settings, this.imeService.isOnScreenKeyboardVisible(),
                 this.subtypeManager.getCurrentSubtype());
-        if (!strip) {
-            return settings.isUimEnabledBySetting() ? AuxBarChoice.FieldBar.MENU : AuxBarChoice.FieldBar.NONE;
+        if (strip) {
+            return AuxBarChoice.FieldBar.STRIP;
         }
-        return DeviceProfile.current().isPkbDevice() ? AuxBarChoice.FieldBar.STRIP : AuxBarChoice.FieldBar.NONE;
+        return settings.isUimEnabledBySetting() ? AuxBarChoice.FieldBar.MENU : AuxBarChoice.FieldBar.NONE;
     }
 
     /**

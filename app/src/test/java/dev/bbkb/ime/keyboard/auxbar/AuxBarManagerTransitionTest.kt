@@ -181,18 +181,32 @@ class AuxBarManagerTransitionTest {
         assertTrue(manager.isShowing)
     }
 
+    /** A touch-only phone with on-key suggestions off has nowhere else to show its words. */
     @Test
-    fun twoArgStripDoesNothingOnAVkbDevice() {
+    fun twoArgStripShowsOnAVkbDevice() {
         vkbDevice()
         manager.showSuggestionStrip(words(), false)
-        assertEquals(AuxBarState.NONE, manager.currentState)
+        assertEquals(AuxBarState.LATIN_SUGGESTIONS, manager.currentState)
+    }
+
+    @Test
+    fun aVkbDeviceKeepsTheStripCurrentUnderTheMenu() {
+        vkbDevice()
+        manager.showSuggestionStrip(words(), false)
+        manager.showUnifiedInputMenu(keyboard("a"))
+        val fresh = words()
+        manager.updateHiddenSuggestionStrip(fresh, false)
+
+        manager.restoreStripFromMenu()
+
+        assertEquals(AuxBarState.LATIN_SUGGESTIONS, manager.currentState)
+        assertSame(fresh, currentWords())
     }
 
     @Test
     fun twoArgStripIgnoresTheOnScreenKeyboardFlag() {
-        // Its gate is isPkbDevice(), not isOnScreenKeyboardVisible(): a PKB device with the VKB up still
-        // takes
-         // the strip through this overload.
+        // No on-screen keyboard gate here: a keypad phone with the on-screen keyboard up still takes
+        // the strip through this overload.
         DeviceProfile.setOnScreenKeyboardShowing(true)
         manager.showSuggestionStrip(words(), false)
         assertEquals(AuxBarState.LATIN_SUGGESTIONS, manager.currentState)
