@@ -733,6 +733,7 @@
     <string name="settings_update_up_to_date">Mae BBKB yn gyfredol</string>
     <string name="settings_update_available_title">Diweddariad ar gael</string>
     <string name="settings_update_available_banner">Diweddariad ar gael: %1$s</string>
+    <string name="on_screen_keyboard_setting_needed">Trowch y bysellfwrdd ar y sgrin ymlaen yng ngosodiadau Android fel nad yw BBKB yn cuddio\'r maes testun</string>
     <string name="settings_update_version_label">Fersiwn %1$s</string>
     <string name="settings_update_notes_title">Nodiadau rhyddhau</string>
     <string name="settings_update_download">Lawrlwytho</string>

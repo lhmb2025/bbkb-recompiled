@@ -733,6 +733,7 @@
     <string name="settings_update_up_to_date">BBKB به‌روز است</string>
     <string name="settings_update_available_title">به‌روزرسانی موجود است</string>
     <string name="settings_update_available_banner">به‌روزرسانی موجود است: %1$s</string>
+    <string name="on_screen_keyboard_setting_needed">برای اینکه BBKB کادر متن را نپوشاند، صفحه‌کلید روی صفحه را در تنظیمات Android روشن کنید</string>
     <string name="settings_update_version_label">نسخه %1$s</string>
     <string name="settings_update_notes_title">یادداشت‌های انتشار</string>
     <string name="settings_update_download">دانلود</string>

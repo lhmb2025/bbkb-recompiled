@@ -733,6 +733,7 @@
     <string name="settings_update_up_to_date">BBKB अद्यतित है</string>
     <string name="settings_update_available_title">अपडेट उपलब्ध है</string>
     <string name="settings_update_available_banner">अपडेट उपलब्ध है: %1$s</string>
+    <string name="on_screen_keyboard_setting_needed">Android सेटिंग में ऑन-स्क्रीन कीबोर्ड चालू करें, ताकि BBKB टेक्स्ट फ़ील्ड को न ढके</string>
     <string name="settings_update_version_label">संस्करण %1$s</string>
     <string name="settings_update_notes_title">रिलीज़ नोट्स</string>
     <string name="settings_update_download">डाउनलोड</string>

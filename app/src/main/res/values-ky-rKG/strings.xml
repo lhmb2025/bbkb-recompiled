@@ -733,6 +733,7 @@
     <string name="settings_update_up_to_date">BBKB жаңы</string>
     <string name="settings_update_available_title">Жаңыртуу бар</string>
     <string name="settings_update_available_banner">Жаңыртуу бар: %1$s</string>
+    <string name="on_screen_keyboard_setting_needed">BBKB текст талаасын жаап калбашы үчүн Android жөндөөлөрүнөн экрандагы баскычтопту күйгүзүңүз</string>
     <string name="settings_update_version_label">Версия %1$s</string>
     <string name="settings_update_notes_title">Чыгарылыш жазуулары</string>
     <string name="settings_update_download">Жүктөө</string>

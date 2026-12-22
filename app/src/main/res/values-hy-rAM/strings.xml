@@ -733,6 +733,7 @@
     <string name="settings_update_up_to_date">BBKB-ն արդիական է</string>
     <string name="settings_update_available_title">Հասանելի է թարմացում</string>
     <string name="settings_update_available_banner">Հասանելի է թարմացում՝ %1$s</string>
+    <string name="on_screen_keyboard_setting_needed">Միացրեք էկրանի ստեղնաշարը Android-ի կարգավորումներում, որպեսզի BBKB-ն չծածկի տեքստի դաշտը</string>
     <string name="settings_update_version_label">Տարբերակ %1$s</string>
     <string name="settings_update_notes_title">Թողարկման նշումներ</string>
     <string name="settings_update_download">Ներբեռնել</string>

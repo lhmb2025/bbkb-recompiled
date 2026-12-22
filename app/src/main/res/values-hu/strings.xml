@@ -733,6 +733,7 @@
     <string name="settings_update_up_to_date">A BBKB naprakész</string>
     <string name="settings_update_available_title">Frissítés érhető el</string>
     <string name="settings_update_available_banner">Frissítés érhető el: %1$s</string>
+    <string name="on_screen_keyboard_setting_needed">Kapcsolja be a képernyő-billentyűzetet az Android beállításaiban, hogy a BBKB ne takarja el a szövegmezőt</string>
     <string name="settings_update_version_label">%1$s verzió</string>
     <string name="settings_update_notes_title">Kiadási megjegyzések</string>
     <string name="settings_update_download">Letöltés</string>

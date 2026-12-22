@@ -733,6 +733,7 @@
     <string name="settings_update_up_to_date">BBKB ເປັນເວີຊັນລ່າສຸດແລ້ວ</string>
     <string name="settings_update_available_title">ມີການອັບເດດ</string>
     <string name="settings_update_available_banner">ມີການອັບເດດ: %1$s</string>
+    <string name="on_screen_keyboard_setting_needed">ເປີດແປ້ນພິມໃນໜ້າຈໍໃນການຕັ້ງຄ່າ Android ເພື່ອບໍ່ໃຫ້ BBKB ບັງຊ່ອງຂໍ້ຄວາມ</string>
     <string name="settings_update_version_label">ເວີຊັນ %1$s</string>
     <string name="settings_update_notes_title">ບັນທຶກການປ່ອຍໃຊ້</string>
     <string name="settings_update_download">ດາວໂຫຼດ</string>

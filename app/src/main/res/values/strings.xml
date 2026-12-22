@@ -852,6 +852,7 @@
     <string name="settings_update_up_to_date">BBKB is up to date</string>
     <string name="settings_update_available_title">Update available</string>
     <string name="settings_update_available_banner">Update available: %1$s</string>
+    <string name="on_screen_keyboard_setting_needed">Turn on the on-screen keyboard in Android settings so BBKB doesn\'t cover the text field</string>
     <string name="settings_update_version_label">Version %1$s</string>
     <string name="settings_update_notes_title">Release notes</string>
     <string name="settings_update_download">Download</string>

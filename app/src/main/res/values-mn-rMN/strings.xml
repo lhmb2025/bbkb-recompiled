@@ -733,6 +733,7 @@
     <string name="settings_update_up_to_date">BBKB шинэ байна</string>
     <string name="settings_update_available_title">Шинэчлэл байна</string>
     <string name="settings_update_available_banner">Шинэчлэл байна: %1$s</string>
+    <string name="on_screen_keyboard_setting_needed">BBKB текстийн талбарыг халхлахгүйн тулд Android-н тохиргоонд дэлгэц дээрх гарыг асаана уу</string>
     <string name="settings_update_version_label">Хувилбар %1$s</string>
     <string name="settings_update_notes_title">Гаргалтын тэмдэглэл</string>
     <string name="settings_update_download">Татах</string>

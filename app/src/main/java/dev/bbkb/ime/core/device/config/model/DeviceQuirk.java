@@ -2,7 +2,7 @@ package dev.bbkb.ime.core.device.config.model;
 
 import androidx.annotation.Nullable;
 
-/** A device behaviour to tolerate, declared as {@code <quirk name="..."/>} under {@code <device>}. */
+/** A device behaviour to tolerate, declared as {@code <quirk name="..." [min-sdk="N"]/>} under {@code <device>}. */
 public enum DeviceQuirk {
 
     /**
@@ -15,7 +15,14 @@ public enum DeviceQuirk {
      * E-ink screen (Minimal Phone MP01): the on-screen keyboard skips cosmetic repaints (key highlights,
      * fades, animated previews, gesture trail) in MainKeyboardView.
      */
-    EINK_DISPLAY("eink-display");
+    EINK_DISPLAY("eink-display"),
+
+    /**
+     * The firmware drops the keyboard's insets, so apps sit under the bar, unless Android's "Use on-screen
+     * keyboard" setting is on (Titan 2 Elite, Android 17). There the setting is not a request for the full
+     * on-screen keyboard; see {@code OnScreenKeyboardSetting}.
+     */
+    INSETS_NEED_ON_SCREEN_SETTING("insets-need-on-screen-setting");
 
     private final String tag;
 

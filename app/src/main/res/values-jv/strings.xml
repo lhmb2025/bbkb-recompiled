@@ -733,6 +733,7 @@
     <string name="settings_update_up_to_date">BBKB wis paling anyar</string>
     <string name="settings_update_available_title">Ana nganyarake</string>
     <string name="settings_update_available_banner">Ana nganyarake: %1$s</string>
+    <string name="on_screen_keyboard_setting_needed">Uripna papan tombol ing layar ing setelan Android supaya BBKB ora nutupi kolom teks</string>
     <string name="settings_update_version_label">Versi %1$s</string>
     <string name="settings_update_notes_title">Cathetan rilis</string>
     <string name="settings_update_download">Undhuh</string>

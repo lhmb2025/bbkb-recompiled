@@ -733,6 +733,7 @@
     <string name="settings_update_up_to_date">BBKB ir aktuāls</string>
     <string name="settings_update_available_title">Pieejams atjauninājums</string>
     <string name="settings_update_available_banner">Pieejams atjauninājums: %1$s</string>
+    <string name="on_screen_keyboard_setting_needed">Ieslēdziet ekrāna tastatūru Android iestatījumos, lai BBKB neaizsegtu teksta lauku</string>
     <string name="settings_update_version_label">Versija %1$s</string>
     <string name="settings_update_notes_title">Izlaiduma piezīmes</string>
     <string name="settings_update_download">Lejupielādēt</string>

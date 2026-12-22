@@ -733,6 +733,7 @@
     <string name="settings_update_up_to_date">BBKB is up-to-date</string>
     <string name="settings_update_available_title">Update beschikbaar</string>
     <string name="settings_update_available_banner">Update beschikbaar: %1$s</string>
+    <string name="on_screen_keyboard_setting_needed">Zet het schermtoetsenbord aan in de Android-instellingen zodat BBKB het tekstveld niet bedekt</string>
     <string name="settings_update_version_label">Versie %1$s</string>
     <string name="settings_update_notes_title">Release-opmerkingen</string>
     <string name="settings_update_download">Downloaden</string>

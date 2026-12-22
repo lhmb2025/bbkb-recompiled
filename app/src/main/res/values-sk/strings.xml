@@ -733,6 +733,7 @@
     <string name="settings_update_up_to_date">BBKB je aktuálny</string>
     <string name="settings_update_available_title">Je dostupná aktualizácia</string>
     <string name="settings_update_available_banner">Je dostupná aktualizácia: %1$s</string>
+    <string name="on_screen_keyboard_setting_needed">Zapnite klávesnicu na obrazovke v nastaveniach Androidu, aby BBKB nezakrývala textové pole</string>
     <string name="settings_update_version_label">Verzia %1$s</string>
     <string name="settings_update_notes_title">Poznámky k vydaniu</string>
     <string name="settings_update_download">Stiahnuť</string>

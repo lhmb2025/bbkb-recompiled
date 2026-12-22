@@ -256,8 +256,12 @@ public class DeviceInputMappingParser {
                 case "quirk": {
                     final String name = attr(p, "name");
                     final DeviceQuirk quirk = DeviceQuirk.of(name);
+                    // For a behaviour that came with a firmware's Android version.
+                    final int minSdk = intAttr(p, "min-sdk", 0);
                     if (quirk != null) {
-                        mapping.quirks.add(quirk);
+                        if (android.os.Build.VERSION.SDK_INT >= minSdk) {
+                            mapping.quirks.add(quirk);
+                        }
                     } else {
                         Logger.error(TAG, "Ignoring unknown <quirk name=\"" + name + "\"/>");
                     }

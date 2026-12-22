@@ -733,6 +733,7 @@
     <string name="settings_update_up_to_date">BBKB е ажуриран</string>
     <string name="settings_update_available_title">Достапно е ажурирање</string>
     <string name="settings_update_available_banner">Достапно е ажурирање: %1$s</string>
+    <string name="on_screen_keyboard_setting_needed">Вклучете ја тастатурата на екранот во поставките на Android за BBKB да не го покрива полето за текст</string>
     <string name="settings_update_version_label">Верзија %1$s</string>
     <string name="settings_update_notes_title">Забелешки за изданието</string>
     <string name="settings_update_download">Преземи</string>

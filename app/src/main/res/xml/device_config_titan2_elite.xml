@@ -17,6 +17,9 @@
         <!-- Ctrl is one-shot here: Fn repeats must not latch sticky Ctrl (ControlModeController) -->
         <quirk name="fn-no-key-up"/>
 
+        <!-- Android 17 firmware (V02.00.09) drops the bar's height unless "Use on-screen keyboard" is on -->
+        <quirk name="insets-need-on-screen-setting" min-sdk="37"/>
+
         <!-- Unmeasured published range; matched by name, never by event node. No kdb-variant: swipe off -->
         <touch-keypad range-x="1080" range-y="600" contacts="single" native-min-sdk="36" source="auto">
             <input-device exact="touchPad"/>

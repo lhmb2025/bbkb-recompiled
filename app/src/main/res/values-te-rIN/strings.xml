@@ -733,6 +733,7 @@
     <string name="settings_update_up_to_date">BBKB తాజాగా ఉంది</string>
     <string name="settings_update_available_title">నవీకరణ అందుబాటులో ఉంది</string>
     <string name="settings_update_available_banner">నవీకరణ అందుబాటులో ఉంది: %1$s</string>
+    <string name="on_screen_keyboard_setting_needed">BBKB టెక్స్ట్ ఫీల్డ్‌ను కప్పేయకుండా Android సెట్టింగ్‌లలో ఆన్-స్క్రీన్ కీబోర్డ్‌ను ఆన్ చేయండి</string>
     <string name="settings_update_version_label">వెర్షన్ %1$s</string>
     <string name="settings_update_notes_title">రిలీజ్ నోట్స్</string>
     <string name="settings_update_download">డౌన్‌లోడ్</string>

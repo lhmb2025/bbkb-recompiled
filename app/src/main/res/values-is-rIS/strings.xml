@@ -733,6 +733,7 @@
     <string name="settings_update_up_to_date">BBKB er uppfært</string>
     <string name="settings_update_available_title">Uppfærsla í boði</string>
     <string name="settings_update_available_banner">Uppfærsla í boði: %1$s</string>
+    <string name="on_screen_keyboard_setting_needed">Kveiktu á skjályklaborðinu í stillingum Android svo að BBKB hylji ekki textareitinn</string>
     <string name="settings_update_version_label">Útgáfa %1$s</string>
     <string name="settings_update_notes_title">Útgáfuupplýsingar</string>
     <string name="settings_update_download">Hala niður</string>

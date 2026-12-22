@@ -733,6 +733,7 @@
     <string name="settings_update_up_to_date">BBKB är uppdaterad</string>
     <string name="settings_update_available_title">Uppdatering tillgänglig</string>
     <string name="settings_update_available_banner">Uppdatering tillgänglig: %1$s</string>
+    <string name="on_screen_keyboard_setting_needed">Slå på skärmtangentbordet i Android-inställningarna så att BBKB inte täcker textfältet</string>
     <string name="settings_update_version_label">Version %1$s</string>
     <string name="settings_update_notes_title">Versionsinformation</string>
     <string name="settings_update_download">Ladda ner</string>

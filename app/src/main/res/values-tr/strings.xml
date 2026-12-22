@@ -733,6 +733,7 @@
     <string name="settings_update_up_to_date">BBKB güncel</string>
     <string name="settings_update_available_title">Güncelleme var</string>
     <string name="settings_update_available_banner">Güncelleme var: %1$s</string>
+    <string name="on_screen_keyboard_setting_needed">BBKB\'nin metin alanını kapatmaması için Android ayarlarında ekran klavyesini açın</string>
     <string name="settings_update_version_label">Sürüm %1$s</string>
     <string name="settings_update_notes_title">Sürüm notları</string>
     <string name="settings_update_download">İndir</string>

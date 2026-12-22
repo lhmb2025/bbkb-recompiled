@@ -733,6 +733,7 @@
     <string name="settings_update_up_to_date">BBKB güncəldir</string>
     <string name="settings_update_available_title">Yeniləmə mövcuddur</string>
     <string name="settings_update_available_banner">Yeniləmə mövcuddur: %1$s</string>
+    <string name="on_screen_keyboard_setting_needed">BBKB-nin mətn sahəsini örtməməsi üçün Android ayarlarında ekran klaviaturasını aktiv edin</string>
     <string name="settings_update_version_label">Versiya %1$s</string>
     <string name="settings_update_notes_title">Buraxılış qeydləri</string>
     <string name="settings_update_download">Endir</string>

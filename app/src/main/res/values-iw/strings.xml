@@ -733,6 +733,7 @@
     <string name="settings_update_up_to_date">BBKB מעודכן</string>
     <string name="settings_update_available_title">עדכון זמין</string>
     <string name="settings_update_available_banner">עדכון זמין: %1$s</string>
+    <string name="on_screen_keyboard_setting_needed">יש להפעיל את המקלדת שעל המסך בהגדרות Android כדי ש-BBKB לא תסתיר את שדה הטקסט</string>
     <string name="settings_update_version_label">גרסה %1$s</string>
     <string name="settings_update_notes_title">הערות שחרור</string>
     <string name="settings_update_download">הורדה</string>

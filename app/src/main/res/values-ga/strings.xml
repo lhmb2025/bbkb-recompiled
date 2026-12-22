@@ -733,6 +733,7 @@
     <string name="settings_update_up_to_date">Tá BBKB cothrom le dáta</string>
     <string name="settings_update_available_title">Nuashonrú ar fáil</string>
     <string name="settings_update_available_banner">Nuashonrú ar fáil: %1$s</string>
+    <string name="on_screen_keyboard_setting_needed">Cuir an méarchlár ar an scáileán ar siúl i socruithe Android ionas nach gclúdóidh BBKB an réimse téacs</string>
     <string name="settings_update_version_label">Leagan %1$s</string>
     <string name="settings_update_notes_title">Nótaí eisiúna</string>
     <string name="settings_update_download">Íoslódáil</string>

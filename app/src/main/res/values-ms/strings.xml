@@ -733,6 +733,7 @@
     <string name="settings_update_up_to_date">BBKB adalah terkini</string>
     <string name="settings_update_available_title">Kemas kini tersedia</string>
     <string name="settings_update_available_banner">Kemas kini tersedia: %1$s</string>
+    <string name="on_screen_keyboard_setting_needed">Hidupkan papan kekunci pada skrin dalam tetapan Android supaya BBKB tidak menutupi medan teks</string>
     <string name="settings_update_version_label">Versi %1$s</string>
     <string name="settings_update_notes_title">Nota keluaran</string>
     <string name="settings_update_download">Muat turun</string>

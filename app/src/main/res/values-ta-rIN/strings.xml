@@ -733,6 +733,7 @@
     <string name="settings_update_up_to_date">BBKB சமீபத்தியது</string>
     <string name="settings_update_available_title">புதுப்பிப்பு உள்ளது</string>
     <string name="settings_update_available_banner">புதுப்பிப்பு உள்ளது: %1$s</string>
+    <string name="on_screen_keyboard_setting_needed">BBKB உரைப் புலத்தை மறைக்காமல் இருக்க, Android அமைப்புகளில் திரை விசைப்பலகையை இயக்கவும்</string>
     <string name="settings_update_version_label">பதிப்பு %1$s</string>
     <string name="settings_update_notes_title">வெளியீட்டுக் குறிப்புகள்</string>
     <string name="settings_update_download">பதிவிறக்கு</string>

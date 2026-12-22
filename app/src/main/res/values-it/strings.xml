@@ -733,6 +733,7 @@
     <string name="settings_update_up_to_date">BBKB è aggiornato</string>
     <string name="settings_update_available_title">Aggiornamento disponibile</string>
     <string name="settings_update_available_banner">Aggiornamento disponibile: %1$s</string>
+    <string name="on_screen_keyboard_setting_needed">Attiva la tastiera sullo schermo nelle impostazioni di Android per evitare che BBKB copra il campo di testo</string>
     <string name="settings_update_version_label">Versione %1$s</string>
     <string name="settings_update_notes_title">Note di rilascio</string>
     <string name="settings_update_download">Scarica</string>
