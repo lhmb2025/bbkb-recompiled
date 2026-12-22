@@ -4,9 +4,13 @@
         <Key
             latin:keyStyle="shiftKeyStyle"
             latin:keyWidth="20%p"/>
+        <Key latin:keySpec=","/>
         <Key
-            latin:keySpec=";"
-            latin:moreKeys=":" />
+            latin:keySpec="&apos;"
+            latin:moreKeys="&quot;"/>
+        <Key
+            latin:keySpec=":"
+            latin:moreKeys=";"/>
         <Key
             latin:keySpec="!"
             latin:moreKeys="¡"/>
@@ -15,7 +19,7 @@
             latin:moreKeys="¿"/>
         <Key
             latin:keySpec="."
-            latin:moreKeys="?"/>
+            latin:moreKeys="\?,!"/>
         <Key
             latin:keyStyle="altKeyStyle"
             latin:keyWidth="20%p"/>

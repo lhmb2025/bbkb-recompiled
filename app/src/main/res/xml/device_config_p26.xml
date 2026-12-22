@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Zinwa P26: BlackBerry Passport with an Android mainboard. No special keys: the on-screen helper row covers them.
+     The touch keypad is not declared yet; unverified on a unit -->
+
+<device-input-config version="2.1" name="Zinwa P26">
+
+    <device>
+        <match>
+            <!-- ro.product.model; brand is "Xelex", device is "P26" -->
+            <model exact="Zinwa P26"/>
+        </match>
+
+        <device-type>PKB</device-type>
+
+        <!-- No <keypad-layout>: Passports were sold as QWERTY, QWERTZ and AZERTY; the user can pick -->
+        <keypad-layouts>qwerty, qwertz, azerty</keypad-layouts>
+
+        <input-mappings>
+            <keypad-type>3row</keypad-type>
+        </input-mappings>
+    </device>
+
+</device-input-config>
