@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Titan 2 Elite: Alt is ALT_LEFT, no Ctrl, Fn auto-repeats CTRL_LEFT with no key-up; unverified on a unit -->
+<!-- Titan 2 Elite: Alt is ALT_LEFT, no Ctrl, Fn auto-repeats CTRL_LEFT with no key-up; only the match is confirmed from a unit (getprop, V02.00.09) -->
 
 <device-input-config version="2.1" name="Unihertz Titan 2 Elite">
 

@@ -103,7 +103,7 @@ class TitanProfilesTest {
     @Test
     fun titan2Elite_selectsTheEliteProfile_notTheTitan2s() {
         build("BRAND" to "Unihertz", "DEVICE" to "Titan_2", "BOARD" to "G72BoardV1",
-            "MODEL" to "Titan 2 Elite", "DISPLAY" to "Titan 2 Elite_EEA_20260301")
+            "MODEL" to "Titan 2", "DISPLAY" to "Titan 2 Elite_EEA_V02.00.09")
         assertEquals("device_config_titan2_elite", selectedConfig("TitanKey"))
         assertEquals(listOf("device_config_titan2_elite"), allMatching("TitanKey"))
     }
