@@ -733,7 +733,6 @@
     <string name="settings_update_up_to_date">BBKB on ajakohane</string>
     <string name="settings_update_available_title">Saadaval on värskendus</string>
     <string name="settings_update_available_banner">Saadaval on värskendus: %1$s</string>
-    <string name="on_screen_keyboard_setting_needed">Lülitage Androidi seadetes sisse ekraaniklaviatuur, et BBKB ei kataks tekstivälja</string>
     <string name="settings_update_version_label">Versioon %1$s</string>
     <string name="settings_update_notes_title">Väljalaskemärkmed</string>
     <string name="settings_update_download">Laadi alla</string>

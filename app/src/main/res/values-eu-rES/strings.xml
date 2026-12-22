@@ -733,7 +733,6 @@
     <string name="settings_update_up_to_date">BBKB eguneratuta dago</string>
     <string name="settings_update_available_title">Eguneraketa eskuragarri</string>
     <string name="settings_update_available_banner">Eguneraketa eskuragarri: %1$s</string>
-    <string name="on_screen_keyboard_setting_needed">Aktibatu pantailako teklatua Android-en ezarpenetan, BBKB-k testu-eremua estal ez dezan</string>
     <string name="settings_update_version_label">%1$s bertsioa</string>
     <string name="settings_update_notes_title">Argitalpen-oharrak</string>
     <string name="settings_update_download">Deskargatu</string>

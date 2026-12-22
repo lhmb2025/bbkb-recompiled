@@ -733,7 +733,6 @@
     <string name="settings_update_up_to_date">BBKB este actualizat</string>
     <string name="settings_update_available_title">Actualizare disponibilă</string>
     <string name="settings_update_available_banner">Actualizare disponibilă: %1$s</string>
-    <string name="on_screen_keyboard_setting_needed">Activați tastatura de pe ecran în setările Android, pentru ca BBKB să nu acopere câmpul de text</string>
     <string name="settings_update_version_label">Versiunea %1$s</string>
     <string name="settings_update_notes_title">Note de lansare</string>
     <string name="settings_update_download">Descarcă</string>

@@ -1,7 +1,6 @@
 package dev.bbkb.ime.core.settings.screens
 
 import android.content.Intent
-import androidx.annotation.DrawableRes
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Row
@@ -37,11 +36,8 @@ import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.res.stringResource
-import androidx.lifecycle.Lifecycle
-import androidx.lifecycle.compose.LifecycleEventEffect
 import dev.bbkb.ime.BuildConfig
 import dev.bbkb.ime.R
-import dev.bbkb.ime.core.ime.OnScreenKeyboardSetting
 import dev.bbkb.ime.core.settings.SettingsRoute
 import dev.bbkb.ime.core.settings.search.LocalSettingsHighlight
 import dev.bbkb.ime.core.settings.search.SearchDeviceCapabilities
@@ -67,12 +63,6 @@ fun MainSettingsScreen(
 
     // Preferences only, no network.
     val updateAvailable = remember { UpdateChecker(context).lastKnownAvailable() }
-
-    // Re-read on return from Android's settings, where the banner sends the user.
-    var onScreenSettingOff by remember { mutableStateOf(OnScreenKeyboardSetting.isOffButNeeded(context)) }
-    LifecycleEventEffect(Lifecycle.Event.ON_RESUME) {
-        onScreenSettingOff = OnScreenKeyboardSetting.isOffButNeeded(context)
-    }
 
     // Device-filtered index only: a row behind an unmet DeviceProfile gate is not rendered, so a
     // result for it would lead nowhere.
@@ -184,19 +174,10 @@ fun MainSettingsScreen(
                     }
                 }
             } else {
-                if (onScreenSettingOff) {
-                    HomeBanner(
-                        text = stringResource(R.string.on_screen_keyboard_setting_needed),
-                        icon = R.drawable.ic_settings_m_keyboard,
-                        onClick = { TouchSurfaceLinks.open(context, OnScreenKeyboardSetting.settingsPages()) }
-                    )
-                }
-
                 // Absent on builds with no update channel and on a fresh install.
                 updateAvailable?.let { available ->
-                    HomeBanner(
-                        text = stringResource(R.string.settings_update_available_banner, available.build.versionName),
-                        icon = R.drawable.ic_settings_m_cloud_download,
+                    UpdateAvailableBanner(
+                        version = available.build.versionName,
                         onClick = { onNavigateToScreen(SettingsRoute.Updates.route) }
                     )
                 }
@@ -259,15 +240,15 @@ fun MainSettingsScreen(
 }
 
 /**
- * Compact banner above the categories for something waiting on the user; one tap opens the page
- * that deals with it.
+ * Compact "an update is waiting" banner; one tap opens the Updates screen, which owns download
+ * and install.
  */
 @Composable
-private fun HomeBanner(
-    text: String,
-    @DrawableRes icon: Int,
+private fun UpdateAvailableBanner(
+    version: String,
     onClick: () -> Unit
 ) {
+    val context = LocalContext.current
     Surface(
         modifier = Modifier
             .fillMaxWidth()
@@ -281,7 +262,7 @@ private fun HomeBanner(
             verticalAlignment = Alignment.CenterVertically
         ) {
             Icon(
-                imageVector = ImageVector.vectorResource(icon),
+                imageVector = ImageVector.vectorResource(R.drawable.ic_settings_m_cloud_download),
                 contentDescription = null,
                 modifier = Modifier
                     .padding(end = 16.dp)
@@ -289,7 +270,7 @@ private fun HomeBanner(
                 tint = MaterialTheme.colorScheme.onSecondaryContainer
             )
             Text(
-                text = text,
+                text = context.getString(R.string.settings_update_available_banner, version),
                 style = MaterialTheme.typography.bodyLarge,
                 color = MaterialTheme.colorScheme.onSecondaryContainer
             )

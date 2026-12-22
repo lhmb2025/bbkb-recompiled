@@ -733,7 +733,6 @@
     <string name="settings_update_up_to_date">BBKB പുതുക്കിയതാണ്</string>
     <string name="settings_update_available_title">അപ്‌ഡേറ്റ് ലഭ്യമാണ്</string>
     <string name="settings_update_available_banner">അപ്‌ഡേറ്റ് ലഭ്യമാണ്: %1$s</string>
-    <string name="on_screen_keyboard_setting_needed">BBKB ടെക്സ്റ്റ് ഫീൽഡ് മറയ്ക്കാതിരിക്കാൻ Android ക്രമീകരണത്തിൽ ഓൺ-സ്ക്രീൻ കീബോർഡ് ഓണാക്കുക</string>
     <string name="settings_update_version_label">പതിപ്പ് %1$s</string>
     <string name="settings_update_notes_title">റിലീസ് കുറിപ്പുകൾ</string>
     <string name="settings_update_download">ഡൗൺലോഡ്</string>

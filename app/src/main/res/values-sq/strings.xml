@@ -733,7 +733,6 @@
     <string name="settings_update_up_to_date">BBKB është i përditësuar</string>
     <string name="settings_update_available_title">Përditësim i disponueshëm</string>
     <string name="settings_update_available_banner">Përditësim i disponueshëm: %1$s</string>
-    <string name="on_screen_keyboard_setting_needed">Aktivizo tastierën në ekran te cilësimet e Android që BBKB të mos e mbulojë fushën e tekstit</string>
     <string name="settings_update_version_label">Versioni %1$s</string>
     <string name="settings_update_notes_title">Shënimet e lëshimit</string>
     <string name="settings_update_download">Shkarko</string>

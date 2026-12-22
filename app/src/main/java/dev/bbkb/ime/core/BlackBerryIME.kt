@@ -139,7 +139,6 @@ import dev.bbkb.ime.core.ime.GestureActionRunner
 import dev.bbkb.ime.core.gesture.arbiter.GestureAction
 import dev.bbkb.ime.core.ime.ImeInsets
 import dev.bbkb.ime.core.ime.OnScreenKeyboardSetting
-import dev.bbkb.ime.core.settings.screens.TouchSurfaceLinks
 import dev.bbkb.ime.core.ime.ThemePrefsListener
 import dev.bbkb.ime.core.ime.InputViewCoordinator
 import dev.bbkb.ime.core.ime.SwipeToDeleteAnimatorView
@@ -1212,7 +1211,6 @@ class BlackBerryIME : InputMethodService(),
         physicalKeyboardStateTracker.refreshModifierStatus()
         // Also on window show: the decor view's focus and listener do not survive every re-creation.
         nativeTouch.attach()
-        remindAboutOnScreenKeyboardSetting()
     }
 
     /** @param finishingInput true if input is finishing too */
@@ -2806,24 +2804,6 @@ class BlackBerryIME : InputMethodService(),
         alertDialogCreate.setCancelable(true)
         alertDialogCreate.setCanceledOnTouchOutside(true)
         showAlertDialog(alertDialogCreate)
-    }
-
-    /** A dialog, not a toast: Android drops an app's toasts while its notifications are off. */
-    private fun remindAboutOnScreenKeyboardSetting() {
-        if (!OnScreenKeyboardSetting.isOffButNeeded(this)) return
-        // Posted: the dialog needs the keyboard's window token, which the first show does not have yet.
-        keyboardSwitcher.getMainKeyboardView()?.post {
-            if (isAlertDialogShowing() || !isInputViewShown || !OnScreenKeyboardSetting.takeReminder(this)) return@post
-            showAlertDialog(
-                dev.bbkb.ime.core.settings.ui.BbkbDialogs.builder(this)
-                    .setMessage(R.string.on_screen_keyboard_setting_needed)
-                    .setNegativeButton(R.string.cancel, null)
-                    .setPositiveButton(R.string.go_to_settings) { _, _ ->
-                        TouchSurfaceLinks.open(this, OnScreenKeyboardSetting.settingsPages())
-                    }
-                    .create()
-            )
-        }
     }
 
     private fun showAlertDialog(alertDialog: AlertDialog) {

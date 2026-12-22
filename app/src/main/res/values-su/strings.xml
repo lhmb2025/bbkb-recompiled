@@ -733,7 +733,6 @@
     <string name="settings_update_up_to_date">BBKB parantos pang anyarna</string>
     <string name="settings_update_available_title">Aya apdet</string>
     <string name="settings_update_available_banner">Aya apdet: %1$s</string>
-    <string name="on_screen_keyboard_setting_needed">Hurungkeun papan tombol dina layar dina setélan Android sangkan BBKB teu nutupan kolom téks</string>
     <string name="settings_update_version_label">Versi %1$s</string>
     <string name="settings_update_notes_title">Catetan rilis</string>
     <string name="settings_update_download">Undeur</string>

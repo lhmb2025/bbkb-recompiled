@@ -733,7 +733,6 @@
     <string name="settings_update_up_to_date">BBKB 已是最新版本</string>
     <string name="settings_update_available_title">有可用更新</string>
     <string name="settings_update_available_banner">有可用更新：%1$s</string>
-    <string name="on_screen_keyboard_setting_needed">请在 Android 设置中开启屏幕键盘，以免 BBKB 遮挡文本框</string>
     <string name="settings_update_version_label">版本 %1$s</string>
     <string name="settings_update_notes_title">版本说明</string>
     <string name="settings_update_download">下载</string>

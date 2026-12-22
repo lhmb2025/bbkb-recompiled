@@ -733,7 +733,6 @@
     <string name="settings_update_up_to_date">BBKB가 최신입니다</string>
     <string name="settings_update_available_title">업데이트 사용 가능</string>
     <string name="settings_update_available_banner">업데이트 사용 가능: %1$s</string>
-    <string name="on_screen_keyboard_setting_needed">BBKB가 텍스트 입력란을 가리지 않도록 Android 설정에서 화면 키보드를 켜세요</string>
     <string name="settings_update_version_label">버전 %1$s</string>
     <string name="settings_update_notes_title">릴리스 노트</string>
     <string name="settings_update_download">다운로드</string>

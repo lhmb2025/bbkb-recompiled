@@ -733,7 +733,6 @@
     <string name="settings_update_up_to_date">BBKB е актуален</string>
     <string name="settings_update_available_title">Налична актуализация</string>
     <string name="settings_update_available_banner">Налична актуализация: %1$s</string>
-    <string name="on_screen_keyboard_setting_needed">Включете екранната клавиатура в настройките на Android, за да не закрива BBKB текстовото поле</string>
     <string name="settings_update_version_label">Версия %1$s</string>
     <string name="settings_update_notes_title">Бележки към изданието</string>
     <string name="settings_update_download">Изтегляне</string>

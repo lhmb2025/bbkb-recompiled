@@ -733,7 +733,6 @@
     <string name="settings_update_up_to_date">Το BBKB είναι ενημερωμένο</string>
     <string name="settings_update_available_title">Διαθέσιμη ενημέρωση</string>
     <string name="settings_update_available_banner">Διαθέσιμη ενημέρωση: %1$s</string>
-    <string name="on_screen_keyboard_setting_needed">Ενεργοποιήστε το πληκτρολόγιο οθόνης στις ρυθμίσεις Android, ώστε το BBKB να μην καλύπτει το πεδίο κειμένου</string>
     <string name="settings_update_version_label">Έκδοση %1$s</string>
     <string name="settings_update_notes_title">Σημειώσεις έκδοσης</string>
     <string name="settings_update_download">Λήψη</string>

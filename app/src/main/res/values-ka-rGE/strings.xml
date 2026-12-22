@@ -733,7 +733,6 @@
     <string name="settings_update_up_to_date">BBKB განახლებულია</string>
     <string name="settings_update_available_title">ხელმისაწვდომია განახლება</string>
     <string name="settings_update_available_banner">ხელმისაწვდომია განახლება: %1$s</string>
-    <string name="on_screen_keyboard_setting_needed">ჩართეთ ეკრანული კლავიატურა Android-ის პარამეტრებში, რომ BBKB-მ არ დაფაროს ტექსტის ველი</string>
     <string name="settings_update_version_label">ვერსია %1$s</string>
     <string name="settings_update_notes_title">გამოშვების შენიშვნები</string>
     <string name="settings_update_download">ჩამოტვირთვა</string>

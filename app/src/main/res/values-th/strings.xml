@@ -733,7 +733,6 @@
     <string name="settings_update_up_to_date">BBKB เป็นเวอร์ชันล่าสุดแล้ว</string>
     <string name="settings_update_available_title">มีอัปเดต</string>
     <string name="settings_update_available_banner">มีอัปเดต: %1$s</string>
-    <string name="on_screen_keyboard_setting_needed">เปิดแป้นพิมพ์บนหน้าจอในการตั้งค่า Android เพื่อไม่ให้ BBKB บังช่องข้อความ</string>
     <string name="settings_update_version_label">เวอร์ชัน %1$s</string>
     <string name="settings_update_notes_title">บันทึกการเผยแพร่</string>
     <string name="settings_update_download">ดาวน์โหลด</string>

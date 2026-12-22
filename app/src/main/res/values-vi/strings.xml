@@ -733,7 +733,6 @@
     <string name="settings_update_up_to_date">BBKB đã là bản mới nhất</string>
     <string name="settings_update_available_title">Có bản cập nhật</string>
     <string name="settings_update_available_banner">Có bản cập nhật: %1$s</string>
-    <string name="on_screen_keyboard_setting_needed">Bật bàn phím trên màn hình trong phần cài đặt Android để BBKB không che trường văn bản</string>
     <string name="settings_update_version_label">Phiên bản %1$s</string>
     <string name="settings_update_notes_title">Ghi chú phát hành</string>
     <string name="settings_update_download">Tải xuống</string>

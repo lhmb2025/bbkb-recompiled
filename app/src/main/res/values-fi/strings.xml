@@ -733,7 +733,6 @@
     <string name="settings_update_up_to_date">BBKB on ajan tasalla</string>
     <string name="settings_update_available_title">Päivitys saatavilla</string>
     <string name="settings_update_available_banner">Päivitys saatavilla: %1$s</string>
-    <string name="on_screen_keyboard_setting_needed">Ota näyttönäppäimistö käyttöön Androidin asetuksissa, jotta BBKB ei peitä tekstikenttää</string>
     <string name="settings_update_version_label">Versio %1$s</string>
     <string name="settings_update_notes_title">Julkaisutiedot</string>
     <string name="settings_update_download">Lataa</string>

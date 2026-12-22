@@ -733,7 +733,6 @@
     <string name="settings_update_up_to_date">BBKB ទាន់សម័យ</string>
     <string name="settings_update_available_title">មានបច្ចុប្បន្នភាព</string>
     <string name="settings_update_available_banner">មានបច្ចុប្បន្នភាព៖ %1$s</string>
-    <string name="on_screen_keyboard_setting_needed">បើកក្ដារចុចលើអេក្រង់នៅក្នុងការកំណត់ Android ដើម្បីកុំឱ្យ BBKB បាំងប្រអប់អត្ថបទ</string>
     <string name="settings_update_version_label">កំណែ %1$s</string>
     <string name="settings_update_notes_title">កំណត់ចំណាំការចេញផ្សាយ</string>
     <string name="settings_update_download">ទាញយក</string>

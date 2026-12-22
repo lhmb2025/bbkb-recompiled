@@ -733,7 +733,6 @@
     <string name="settings_update_up_to_date">BBKB は最新です</string>
     <string name="settings_update_available_title">アップデートがあります</string>
     <string name="settings_update_available_banner">アップデートがあります: %1$s</string>
-    <string name="on_screen_keyboard_setting_needed">BBKB がテキスト欄を隠さないように、Android の設定で画面上のキーボードをオンにしてください</string>
     <string name="settings_update_version_label">バージョン %1$s</string>
     <string name="settings_update_notes_title">リリースノート</string>
     <string name="settings_update_download">ダウンロード</string>

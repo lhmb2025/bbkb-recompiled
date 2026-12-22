@@ -733,7 +733,6 @@
     <string name="settings_update_up_to_date">Napapanahon na ang BBKB</string>
     <string name="settings_update_available_title">May update</string>
     <string name="settings_update_available_banner">May update: %1$s</string>
-    <string name="on_screen_keyboard_setting_needed">I-on ang on-screen na keyboard sa mga setting ng Android para hindi matakpan ng BBKB ang field ng text</string>
     <string name="settings_update_version_label">Bersyon %1$s</string>
     <string name="settings_update_notes_title">Mga tala ng release</string>
     <string name="settings_update_download">I-download</string>

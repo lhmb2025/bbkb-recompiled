@@ -733,7 +733,6 @@
     <string name="settings_update_up_to_date">BBKB হালনাগাদ আছে</string>
     <string name="settings_update_available_title">আপডেট উপলব্ধ</string>
     <string name="settings_update_available_banner">আপডেট উপলব্ধ: %1$s</string>
-    <string name="on_screen_keyboard_setting_needed">BBKB যাতে টেক্সট ফিল্ড ঢেকে না দেয়, সেজন্য Android সেটিংসে অন-স্ক্রিন কীবোর্ড চালু করুন</string>
     <string name="settings_update_version_label">সংস্করণ %1$s</string>
     <string name="settings_update_notes_title">রিলিজ নোট</string>
     <string name="settings_update_download">ডাউনলোড</string>

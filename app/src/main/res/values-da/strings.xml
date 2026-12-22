@@ -733,7 +733,6 @@
     <string name="settings_update_up_to_date">BBKB er opdateret</string>
     <string name="settings_update_available_title">Opdatering tilgængelig</string>
     <string name="settings_update_available_banner">Opdatering tilgængelig: %1$s</string>
-    <string name="on_screen_keyboard_setting_needed">Slå skærmtastaturet til i Android-indstillingerne, så BBKB ikke dækker tekstfeltet</string>
     <string name="settings_update_version_label">Version %1$s</string>
     <string name="settings_update_notes_title">Udgivelsesnoter</string>
     <string name="settings_update_download">Download</string>

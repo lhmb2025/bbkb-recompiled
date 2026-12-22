@@ -733,7 +733,6 @@
     <string name="settings_update_up_to_date">BBKB актуальний</string>
     <string name="settings_update_available_title">Доступне оновлення</string>
     <string name="settings_update_available_banner">Доступне оновлення: %1$s</string>
-    <string name="on_screen_keyboard_setting_needed">Увімкніть екранну клавіатуру в налаштуваннях Android, щоб BBKB не закривала текстове поле</string>
     <string name="settings_update_version_label">Версія %1$s</string>
     <string name="settings_update_notes_title">Примітки до випуску</string>
     <string name="settings_update_download">Завантажити</string>

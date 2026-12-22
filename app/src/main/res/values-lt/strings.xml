@@ -733,7 +733,6 @@
     <string name="settings_update_up_to_date">BBKB yra naujausias</string>
     <string name="settings_update_available_title">Yra naujinimas</string>
     <string name="settings_update_available_banner">Yra naujinimas: %1$s</string>
-    <string name="on_screen_keyboard_setting_needed">Įjunkite ekrano klaviatūrą „Android“ nustatymuose, kad BBKB neuždengtų teksto lauko</string>
     <string name="settings_update_version_label">Versija %1$s</string>
     <string name="settings_update_notes_title">Leidimo pastabos</string>
     <string name="settings_update_download">Atsisiųsti</string>

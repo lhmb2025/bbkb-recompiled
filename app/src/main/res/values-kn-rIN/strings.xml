@@ -733,7 +733,6 @@
     <string name="settings_update_up_to_date">BBKB ನವೀಕೃತವಾಗಿದೆ</string>
     <string name="settings_update_available_title">ನವೀಕರಣ ಲಭ್ಯವಿದೆ</string>
     <string name="settings_update_available_banner">ನವೀಕರಣ ಲಭ್ಯವಿದೆ: %1$s</string>
-    <string name="on_screen_keyboard_setting_needed">BBKB ಪಠ್ಯ ಕ್ಷೇತ್ರವನ್ನು ಮುಚ್ಚದಂತೆ Android ಸೆಟ್ಟಿಂಗ್‌ಗಳಲ್ಲಿ ಆನ್-ಸ್ಕ್ರೀನ್ ಕೀಬೋರ್ಡ್ ಆನ್ ಮಾಡಿ</string>
     <string name="settings_update_version_label">ಆವೃತ್ತಿ %1$s</string>
     <string name="settings_update_notes_title">ಬಿಡುಗಡೆ ಟಿಪ್ಪಣಿಗಳು</string>
     <string name="settings_update_download">ಡೌನ್‌ಲೋಡ್</string>
