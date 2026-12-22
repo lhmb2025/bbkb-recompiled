@@ -379,6 +379,10 @@
     <string name="clipboard_empty_user_hint">დააკოპირეთ შიგთავსი ბუფერში დასამატებლად</string>
     <string name="clipboard_history_summary">დაკოპირებულის შენახვა, რომ ხელახლა ჩასვათ</string>
     <string name="clipboard_history_title">ბუფერის ისტორია</string>
+    <string name="clipboard_image_not_accepted">ეს ველი სურათებს არ იღებს. სურათი დაკოპირდა გაცვლის ბუფერში.</string>
+    <string name="clipboard_image_row">სურათი</string>
+    <string name="clipboard_images_summary">დაკოპირებული სურათების გაცვლის ბუფერში შენახვა</string>
+    <string name="clipboard_images_title">გაცვლის ბუფერის სურათები</string>
     <string name="clipboard_link_previews_summary">დაკოპირებული ვებბმულებისთვის სათაურისა და სურათის ჩვენება. იყენებს ინტერნეტს.</string>
     <string name="clipboard_link_previews_title">ბმულების გადახედვა</string>
     <string name="clipboard_menu_copy">კოპირება</string>

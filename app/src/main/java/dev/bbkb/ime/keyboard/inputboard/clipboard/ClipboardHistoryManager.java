@@ -4,12 +4,14 @@ import android.content.ClipData;
 import android.content.ClipDescription;
 import android.content.ClipboardManager;
 import android.content.Context;
+import android.net.Uri;
 import android.os.Build;
 import android.os.Handler;
 import android.os.Looper;
 import android.os.PersistableBundle;
 
 import androidx.annotation.Nullable;
+import androidx.core.content.FileProvider;
 import androidx.core.os.UserManagerCompat;
 
 import dev.bbkb.ime.R;
@@ -27,7 +29,8 @@ import java.util.concurrent.Executors;
 
 /**
  * The clipboard board's model: every copied clip in every app, newest first, pinned then recent.
- * Not captured: clips without text, our own writes, incognito fields, clips marked
+ * Images are captured only while {@link ClipboardPrefs#KEY_IMAGES} is on (see {@link ClipboardImageStore}).
+ * Not captured: other clips without text, our own writes, incognito fields, clips marked
  * {@link ClipDescription#EXTRA_IS_SENSITIVE}, or history off. Re-copying refreshes the existing row.
  * Unpinned rows expire by {@link ClipboardPrefs#KEY_RETENTION} and are capped at {@link #MAX_UNPINNED}.
  * Password Keeper clips ({@code bb.pk}) are masked, never persisted or pinned, and purged by the next
@@ -43,6 +46,9 @@ public class ClipboardHistoryManager implements ClipboardManager.OnPrimaryClipCh
      * unpinned ones only the newest is kept ({@link #evictOverCap}).
      */
     static final int MAX_PERSISTED_CHARS = 100_000;
+
+    /** Unpinned image rows kept at most, within {@link #MAX_UNPINNED}. */
+    static final int MAX_UNPINNED_IMAGES = 10;
 
     /** The wall clock; replaced in tests. */
     interface Clock {
@@ -76,6 +82,8 @@ public class ClipboardHistoryManager implements ClipboardManager.OnPrimaryClipCh
     private final ClipboardManager mClipboardManager;
 
     private final ClipboardHistoryStore mStore;
+
+    private final ClipboardImageStore mImages;
 
     private final Clock mClock;
 
@@ -127,8 +135,26 @@ public class ClipboardHistoryManager implements ClipboardManager.OnPrimaryClipCh
     /** The focused field set {@code IME_FLAG_NO_PERSONALIZED_LEARNING} (pushed in by the session); nothing is captured while set. */
     private boolean mNoPersonalizedLearning = false;
 
+    /** Bumped when images being imported must be dropped (cleared or turned off meanwhile). */
+    private int mImageGeneration = 0;
+
+    /** Counts clipboard changes, so a finished import knows whether its clip is still the live one. */
+    private long mClipSerial = 0;
+
+    /** The image the system clipboard holds, if it is in the history. */
+    @Nullable
+    private String mLiveImage;
+
+    /** The system clipboard points at our file for {@link #mLiveImage}, so the file must stay. */
+    private boolean mLiveImageIsOurs = false;
+
+    /** What the last sweep kept; null before the first. */
+    @Nullable
+    private Set<String> mKeptImages;
+
     public ClipboardHistoryManager(Context context) {
-        this(context, ClipboardHistoryStore.forContext(context), System::currentTimeMillis,
+        this(context, ClipboardHistoryStore.forContext(context),
+                ClipboardImageStore.forContext(context), System::currentTimeMillis,
                 () -> UserManagerCompat.isUserUnlocked(context), LOAD_EXECUTOR,
                 new Handler(Looper.getMainLooper())::post);
     }
@@ -136,7 +162,7 @@ public class ClipboardHistoryManager implements ClipboardManager.OnPrimaryClipCh
     /** Reads the stored history inline: a load has landed by the time the call returns. */
     ClipboardHistoryManager(Context context, ClipboardHistoryStore store, Clock clock,
             UnlockState unlockState) {
-        this(context, store, clock, unlockState, null, null);
+        this(context, store, ClipboardImageStore.forContext(context), clock, unlockState, null, null);
     }
 
     /**
@@ -146,6 +172,14 @@ public class ClipboardHistoryManager implements ClipboardManager.OnPrimaryClipCh
     ClipboardHistoryManager(Context context, ClipboardHistoryStore store, Clock clock,
             UnlockState unlockState, @Nullable Executor loadExecutor,
             @Nullable Executor mainExecutor) {
+        this(context, store, ClipboardImageStore.forContext(context), clock, unlockState,
+                loadExecutor, mainExecutor);
+    }
+
+    ClipboardHistoryManager(Context context, ClipboardHistoryStore store, ClipboardImageStore images,
+            Clock clock, UnlockState unlockState, @Nullable Executor loadExecutor,
+            @Nullable Executor mainExecutor) {
+        this.mImages = images;
         this.mLoadExecutor = loadExecutor;
         this.mMainExecutor = mainExecutor;
         this.mContext = context;
@@ -186,6 +220,8 @@ public class ClipboardHistoryManager implements ClipboardManager.OnPrimaryClipCh
     public void onPrimaryClipChanged() {
         ClipData primaryClip = this.mClipboardManager.getPrimaryClip();
         if (primaryClip == null) {
+            this.mClipSerial++;
+            setLiveImage(null, false);
             return;
         }
         handleClip(primaryClip);
@@ -194,13 +230,87 @@ public class ClipboardHistoryManager implements ClipboardManager.OnPrimaryClipCh
     private void handleClip(ClipData clipData) {
         boolean internal = this.mInternalUpdate;
         this.mInternalUpdate = false;
+        this.mClipSerial++;
+        if (!internal) {
+            setLiveImage(null, false);
+        }
         if (internal || this.mNoPersonalizedLearning || isSensitiveClip(clipData)) {
+            return;
+        }
+        Uri image = ClipboardPrefs.isImagesEnabled(this.mContext) ? imageCandidate(clipData) : null;
+        if (image != null) {
+            importImage(image, clipData.getDescription());
             return;
         }
         if (addToHistory(clipData)) {
             persist();
             notifyHistoryChanged();
         }
+    }
+
+    /** The first item's content URI if the clip has no text; the import checks that it is an image. */
+    @Nullable
+    private static Uri imageCandidate(ClipData clipData) {
+        String text = ClipboardItem.getTextFromClipData(clipData);
+        if (clipData.getItemCount() == 0 || (text != null && !text.isEmpty())) {
+            return null;
+        }
+        Uri uri = clipData.getItemAt(0).getUri();
+        return uri != null && "content".equals(uri.getScheme()) ? uri : null;
+    }
+
+    private void importImage(Uri uri, @Nullable ClipDescription description) {
+        if (!this.mUnlockState.isUserUnlocked()) {
+            return;   // Nowhere to put it yet: the files are credential-protected.
+        }
+        final int generation = this.mImageGeneration;
+        final long serial = this.mClipSerial;
+        final long copiedAt = this.mClock.nowMs();
+        boolean declaredImage = description != null && description.hasMimeType("image/*");
+        this.mImages.importImage(ClipboardImageStore.opener(this.mContext, uri, declaredImage), stored -> {
+            if (stored == null) {
+                return;
+            }
+            Runnable add = () -> onImageImported(stored, generation, serial, copiedAt);
+            if (this.mMainExecutor != null) {
+                this.mMainExecutor.execute(add);
+            } else {
+                add.run();
+            }
+        });
+    }
+
+    private void onImageImported(ClipboardImageStore.Stored stored, int generation, long serial,
+            long copiedAt) {
+        boolean wanted = generation == this.mImageGeneration
+                && ClipboardPrefs.isImagesEnabled(this.mContext);
+        if (wanted) {
+            refresh(this.mClock.nowMs());
+            removePasswordEntries();
+            ClipEntry incoming = new ClipEntry(0, "", null, stored.getMime(), copiedAt, false, 0L,
+                    stored.getName());
+            if (!refreshDuplicate(incoming, copiedAt)) {
+                this.mRecent.add(0, incoming.withId(this.mNextId++));
+            }
+            // Something may have been copied during the import.
+            Collections.sort(this.mRecent, NEWEST_COPY_FIRST);
+            evictOverCap();
+            if (serial == this.mClipSerial) {
+                setLiveImage(stored.getName(), false);
+            }
+        }
+        this.mImages.importDone(stored.getName());
+        if (wanted) {
+            persist();
+            notifyHistoryChanged();
+        } else {
+            sweepImages();
+        }
+    }
+
+    private void setLiveImage(@Nullable String name, boolean ours) {
+        this.mLiveImage = name;
+        this.mLiveImageIsOurs = ours;
     }
 
     /** @param noPersonalizedLearning true if the focused field asked for no personalized learning */
@@ -234,7 +344,7 @@ public class ClipboardHistoryManager implements ClipboardManager.OnPrimaryClipCh
             return changed;
         }
         // A Password Keeper clip is never merged with an existing row: it is purged on its own.
-        if (!incoming.hasLabel(this.mPasswordAddLabel) && refreshDuplicate(incoming.getText(), now)) {
+        if (!incoming.hasLabel(this.mPasswordAddLabel) && refreshDuplicate(incoming, now)) {
             return true;
         }
         this.mRecent.add(0, incoming.withId(this.mNextId++));
@@ -243,20 +353,20 @@ public class ClipboardHistoryManager implements ClipboardManager.OnPrimaryClipCh
     }
 
     /**
-     * If {@code text} (compared verbatim) is already stored, refresh that row's time instead: a
+     * If {@code incoming}'s content (text compared verbatim) is already stored, refresh that row's time instead: a
      * recent row moves to the front, a pinned row stays where it is. Id and label are kept.
      */
-    private boolean refreshDuplicate(String text, long now) {
+    private boolean refreshDuplicate(ClipEntry incoming, long now) {
         for (int i = 0; i < this.mPinned.size(); i++) {
             ClipEntry entry = this.mPinned.get(i);
-            if (text.equals(entry.getText())) {
+            if (incoming.sameContentAs(entry)) {
                 this.mPinned.set(i, entry.withCreatedAt(now));
                 return true;
             }
         }
         for (int i = 0; i < this.mRecent.size(); i++) {
             ClipEntry entry = this.mRecent.get(i);
-            if (text.equals(entry.getText())) {
+            if (incoming.sameContentAs(entry)) {
                 this.mRecent.remove(i);
                 this.mRecent.add(0, entry.withCreatedAt(now));
                 return true;
@@ -271,6 +381,18 @@ public class ClipboardHistoryManager implements ClipboardManager.OnPrimaryClipCh
             persist();
             notifyHistoryChanged();
         }
+        sweepImages();
+    }
+
+    /** The stored rows whose image, if they are one, is still there. Off the main thread, usually. */
+    private List<ClipEntry> loadStored() {
+        List<ClipEntry> usable = new ArrayList<>();
+        for (ClipEntry entry : this.mStore.load()) {
+            if (entry.getImageFile() == null || this.mImages.exists(entry.getImageFile())) {
+                usable.add(entry);
+            }
+        }
+        return usable;
     }
 
     /** @return whether the visible history changed. */
@@ -285,6 +407,7 @@ public class ClipboardHistoryManager implements ClipboardManager.OnPrimaryClipCh
                 discardPendingLoad();
                 this.mLoaded = true;
                 this.mStore.delete();
+                wipeImages();
             }
             return changed;
         }
@@ -292,11 +415,12 @@ public class ClipboardHistoryManager implements ClipboardManager.OnPrimaryClipCh
         if (!this.mLoaded && this.mUnlockState.isUserUnlocked()) {
             if (this.mLoadExecutor == null || this.mMainExecutor == null) {
                 this.mLoaded = true;
-                changed = mergeStored(this.mStore.load());
+                changed = mergeStored(loadStored());
             } else {
                 startLoad();
             }
         }
+        changed |= removeUnwantedImages();
         changed |= removeExpired(now);
         changed |= evictOverCap();
         return changed;
@@ -314,7 +438,7 @@ public class ClipboardHistoryManager implements ClipboardManager.OnPrimaryClipCh
         final int generation = this.mLoadGeneration;
         final Executor main = this.mMainExecutor;
         this.mLoadExecutor.execute(() -> {
-            List<ClipEntry> stored = this.mStore.load();
+            List<ClipEntry> stored = loadStored();
             main.execute(() -> onStoredLoaded(generation, stored));
         });
     }
@@ -332,12 +456,25 @@ public class ClipboardHistoryManager implements ClipboardManager.OnPrimaryClipCh
         this.mLoaded = true;
         boolean changed = mergeStored(stored);
         long now = this.mClock.nowMs();
+        changed |= removeUnwantedImages();
         changed |= removeExpired(now);
         changed |= evictOverCap();
         if (changed) {
             persist();
             notifyHistoryChanged();
         }
+        sweepImages();
+    }
+
+    /** Images turned off, by the setting or a restored backup: drop their rows, pinned ones included. */
+    private boolean removeUnwantedImages() {
+        return !ClipboardPrefs.isImagesEnabled(this.mContext) && removeImages();
+    }
+
+    private boolean removeImages() {
+        boolean changed = this.mPinned.removeIf(ClipEntry::isImage);
+        changed |= this.mRecent.removeIf(ClipEntry::isImage);
+        return changed;
     }
 
     /** Drops a read in flight: its result must not be merged over a history that was emptied. */
@@ -379,7 +516,7 @@ public class ClipboardHistoryManager implements ClipboardManager.OnPrimaryClipCh
         // Replay oldest first, so the newest pending clip ends up in front.
         for (int i = pending.size() - 1; i >= 0; i--) {
             ClipEntry clip = pending.get(i);
-            if (isPasswordKeeperEntry(clip) || !refreshDuplicate(clip.getText(), clip.getCreatedAtMs())) {
+            if (isPasswordKeeperEntry(clip) || !refreshDuplicate(clip, clip.getCreatedAtMs())) {
                 this.mRecent.add(0, clip.withId(this.mNextId++));
             }
         }
@@ -432,7 +569,7 @@ public class ClipboardHistoryManager implements ClipboardManager.OnPrimaryClipCh
     }
 
     /**
-     * Evict unpinned rows beyond {@link #MAX_UNPINNED}, and every unpinned row over
+     * Evict unpinned rows beyond {@link #MAX_UNPINNED}, images beyond {@link #MAX_UNPINNED_IMAGES}, and every unpinned row over
      * {@link #MAX_PERSISTED_CHARS} except the newest (memory-only rows would otherwise be unbounded).
      */
     private boolean evictOverCap() {
@@ -440,6 +577,13 @@ public class ClipboardHistoryManager implements ClipboardManager.OnPrimaryClipCh
         while (this.mRecent.size() > MAX_UNPINNED) {
             this.mRecent.remove(this.mRecent.size() - 1);
             changed = true;
+        }
+        int images = 0;
+        for (int i = 0; i < this.mRecent.size(); i++) {   // newest first
+            if (this.mRecent.get(i).isImage() && ++images > MAX_UNPINNED_IMAGES) {
+                this.mRecent.remove(i--);
+                changed = true;
+            }
         }
         boolean keptOne = false;
         for (int i = 0; i < this.mRecent.size(); i++) {   // newest first
@@ -503,12 +647,19 @@ public class ClipboardHistoryManager implements ClipboardManager.OnPrimaryClipCh
         if (removed == null) {
             return false;
         }
-        String live = ClipboardItem.getTextFromClipData(this.mClipboardManager.getPrimaryClip());
-        if (removed.getText().equals(live)) {
+        boolean live = removed.isImage()
+                ? removed.getImageFile().equals(this.mLiveImage)
+                : removed.getText().equals(ClipboardItem.getTextFromClipData(
+                        this.mClipboardManager.getPrimaryClip()));
+        if (live) {
             ClipEntry next = newestPromotable();
-            this.mInternalUpdate = true;
-            this.mClipboardManager.setPrimaryClip(
-                    next != null ? next.toClipData(false) : ClipData.newPlainText("", ""));
+            if (next != null) {
+                copyToSystemClipboard(next);
+            } else {
+                setLiveImage(null, false);
+                this.mInternalUpdate = true;
+                this.mClipboardManager.setPrimaryClip(ClipData.newPlainText("", ""));
+            }
         }
         persist();
         notifyHistoryChanged();
@@ -517,8 +668,76 @@ public class ClipboardHistoryManager implements ClipboardManager.OnPrimaryClipCh
 
     /** Put a row back on the system clipboard without re-capturing it; Password Keeper rows go back marked sensitive. */
     public void copyToSystemClipboard(ClipEntry entry) {
+        ClipData clip = entry.isImage()
+                ? new ClipData(imageDescription(entry), new ClipData.Item(imageUri(entry)))
+                : entry.toClipData(isPasswordKeeperEntry(entry));
+        setLiveImage(entry.getImageFile(), entry.isImage());
         this.mInternalUpdate = true;
-        this.mClipboardManager.setPrimaryClip(entry.toClipData(isPasswordKeeperEntry(entry)));
+        this.mClipboardManager.setPrimaryClip(clip);
+    }
+
+    static ClipDescription imageDescription(ClipEntry entry) {
+        return new ClipDescription("", new String[] {entry.getMime()});
+    }
+
+    /** The URI of an image row to give another app; the file then outlives its row for a while. */
+    public Uri handOutImage(ClipEntry entry) {
+        this.mImages.markHandedOut(entry.getImageFile());
+        return imageUri(entry);
+    }
+
+    private Uri imageUri(ClipEntry entry) {
+        return FileProvider.getUriForFile(this.mContext, this.mContext.getPackageName() + ".fileprovider",
+                this.mImages.fileFor(entry.getImageFile()));
+    }
+
+    public ClipboardImageStore getImageStore() {
+        return this.mImages;
+    }
+
+    /** Delete the image files no row uses any more. Not before the stored rows are known. */
+    private void sweepImages() {
+        if (!this.mLoaded) {
+            return;
+        }
+        Set<String> keep = new HashSet<>();
+        for (ClipEntry entry : getHistory()) {
+            if (entry.isImage()) {
+                keep.add(entry.getImageFile());
+            }
+        }
+        if (this.mLiveImageIsOurs) {
+            keep.add(this.mLiveImage);
+        }
+        if (!keep.equals(this.mKeptImages) || this.mImages.hasLeftovers()) {
+            this.mKeptImages = keep;
+            this.mImages.sweep(keep);
+        }
+    }
+
+    /** Delete every image file at once and drop the imports in flight. */
+    private void wipeImages() {
+        this.mImageGeneration++;
+        setLiveImage(null, false);
+        this.mImages.wipe();
+    }
+
+    /** Forget every image row, pinned ones included, and delete the files. */
+    private void clearImages() {
+        boolean changed = removeImages();
+        wipeImages();
+        if (changed) {
+            persist();
+            notifyHistoryChanged();
+        }
+    }
+
+    /** {@link #clearImages()} on every live history, whether or not the keyboard is running. */
+    public static void clearImages(Context context) {
+        for (ClipboardHistoryManager manager : liveManagers()) {
+            manager.clearImages();
+        }
+        ClipboardImageStore.forContext(context).wipe();
     }
 
     /** Forget every row, pinned ones included, and delete the stored file. */
@@ -527,6 +746,7 @@ public class ClipboardHistoryManager implements ClipboardManager.OnPrimaryClipCh
         this.mPinned.clear();
         this.mRecent.clear();
         this.mStore.delete();
+        wipeImages();
         if (this.mUnlockState.isUserUnlocked()) {
             // Nothing is left to load: the file is gone, and a read in flight read the old one.
             discardPendingLoad();
@@ -539,14 +759,17 @@ public class ClipboardHistoryManager implements ClipboardManager.OnPrimaryClipCh
 
     /** Empty every live history and delete the stored file, whether or not the keyboard is running. */
     public static void clearHistory(Context context) {
-        List<ClipboardHistoryManager> live;
-        synchronized (sLiveManagers) {
-            live = new ArrayList<>(sLiveManagers);
-        }
-        for (ClipboardHistoryManager manager : live) {
+        for (ClipboardHistoryManager manager : liveManagers()) {
             manager.clearHistory();
         }
         ClipboardHistoryStore.forContext(context).delete();
+        ClipboardImageStore.forContext(context).wipe();
+    }
+
+    private static List<ClipboardHistoryManager> liveManagers() {
+        synchronized (sLiveManagers) {
+            return new ArrayList<>(sLiveManagers);
+        }
     }
 
     @Nullable
@@ -600,6 +823,7 @@ public class ClipboardHistoryManager implements ClipboardManager.OnPrimaryClipCh
         } else {
             this.mStore.save(persistable);
         }
+        sweepImages();
     }
 
     /** @param onHistoryChangedListener the listener to add */

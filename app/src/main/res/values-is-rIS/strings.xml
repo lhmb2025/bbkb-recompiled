@@ -379,6 +379,10 @@
     <string name="clipboard_empty_user_hint">Afritaðu efni til að bæta því á klippiborðið</string>
     <string name="clipboard_history_summary">Geyma það sem þú afritar svo þú getir límt það aftur</string>
     <string name="clipboard_history_title">Ferill klippiborðs</string>
+    <string name="clipboard_image_not_accepted">Þessi reitur tekur ekki við myndum. Myndin var afrituð á klippiborðið.</string>
+    <string name="clipboard_image_row">Mynd</string>
+    <string name="clipboard_images_summary">Geyma afritaðar myndir á klippiborðinu</string>
+    <string name="clipboard_images_title">Myndir á klippiborði</string>
     <string name="clipboard_link_previews_summary">Sýna titil og mynd fyrir afritaðar vefslóðir. Notar internetið.</string>
     <string name="clipboard_link_previews_title">Forskoðun tengla</string>
     <string name="clipboard_menu_copy">Afrita</string>

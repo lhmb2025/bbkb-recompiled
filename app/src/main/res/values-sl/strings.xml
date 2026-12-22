@@ -379,6 +379,10 @@
     <string name="clipboard_empty_user_hint">Kopirajte vsebino, da jo dodate v odložišče</string>
     <string name="clipboard_history_summary">Hrani kopirano, da ga lahko znova prilepite</string>
     <string name="clipboard_history_title">Zgodovina odložišča</string>
+    <string name="clipboard_image_not_accepted">To polje ne sprejema slik. Slika je kopirana v odložišče.</string>
+    <string name="clipboard_image_row">Slika</string>
+    <string name="clipboard_images_summary">Shrani kopirane slike v odložišče</string>
+    <string name="clipboard_images_title">Slike v odložišču</string>
     <string name="clipboard_link_previews_summary">Prikaži naslov in sliko za kopirane spletne povezave. Uporablja internet.</string>
     <string name="clipboard_link_previews_title">Predogledi povezav</string>
     <string name="clipboard_menu_copy">Kopiraj</string>

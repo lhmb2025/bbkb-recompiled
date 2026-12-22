@@ -379,6 +379,10 @@
     <string name="clipboard_empty_user_hint">Panoya eklemek için içeriği kopyala</string>
     <string name="clipboard_history_summary">Kopyaladıklarınızı tekrar yapıştırabilmeniz için saklayın</string>
     <string name="clipboard_history_title">Pano geçmişi</string>
+    <string name="clipboard_image_not_accepted">Bu alan resim kabul etmiyor. Resim panoya kopyalandı.</string>
+    <string name="clipboard_image_row">Resim</string>
+    <string name="clipboard_images_summary">Kopyalanan resimleri panoda saklayın</string>
+    <string name="clipboard_images_title">Pano resimleri</string>
     <string name="clipboard_link_previews_summary">Kopyalanan web bağlantıları için başlık ve resim göster. İnternet kullanır.</string>
     <string name="clipboard_link_previews_title">Bağlantı önizlemeleri</string>
     <string name="clipboard_menu_copy">Kopyala</string>

@@ -379,6 +379,10 @@
     <string name="clipboard_empty_user_hint">Kopiera innehåll och lägg till det i Urklipp</string>
     <string name="clipboard_history_summary">Spara det du kopierar så att du kan klistra in det igen</string>
     <string name="clipboard_history_title">Urklippshistorik</string>
+    <string name="clipboard_image_not_accepted">Det här fältet tar inte emot bilder. Bilden har kopierats till urklipp.</string>
+    <string name="clipboard_image_row">Bild</string>
+    <string name="clipboard_images_summary">Lagra kopierade bilder i urklipp</string>
+    <string name="clipboard_images_title">Bilder i urklipp</string>
     <string name="clipboard_link_previews_summary">Visa en titel och bild för kopierade webblänkar. Använder internet.</string>
     <string name="clipboard_link_previews_title">Förhandsvisning av länkar</string>
     <string name="clipboard_menu_copy">Kopiera</string>

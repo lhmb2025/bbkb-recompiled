@@ -379,6 +379,10 @@
     <string name="clipboard_empty_user_hint">محتوا را کپی کنید تا به بریده‌دان افزوده شود</string>
     <string name="clipboard_history_summary">نگه داشتن آنچه کپی می‌کنید تا بتوانید دوباره جای‌گذاری کنید</string>
     <string name="clipboard_history_title">سابقه بریده‌دان</string>
+    <string name="clipboard_image_not_accepted">این فیلد تصویر نمی‌پذیرد. تصویر در بریده‌دان کپی شد.</string>
+    <string name="clipboard_image_row">تصویر</string>
+    <string name="clipboard_images_summary">ذخیره تصاویر کپی‌شده در بریده‌دان</string>
+    <string name="clipboard_images_title">تصاویر بریده‌دان</string>
     <string name="clipboard_link_previews_summary">نمایش عنوان و تصویر برای پیوندهای وب کپی‌شده. از اینترنت استفاده می‌کند.</string>
     <string name="clipboard_link_previews_title">پیش‌نمایش پیوندها</string>
     <string name="clipboard_menu_copy">کپی</string>

@@ -379,6 +379,10 @@
     <string name="clipboard_empty_user_hint">Алмашуу буферине кошуу үчүн бир нерсени көчүрүңүз</string>
     <string name="clipboard_history_summary">Көчүргөнүңүздү кайра чаптоо үчүн сактоо</string>
     <string name="clipboard_history_title">Алмашуу буферинин таржымалы</string>
+    <string name="clipboard_image_not_accepted">Бул талаа сүрөттөрдү кабыл албайт. Сүрөт алмашуу буферине көчүрүлдү.</string>
+    <string name="clipboard_image_row">Сүрөт</string>
+    <string name="clipboard_images_summary">Көчүрүлгөн сүрөттөрдү алмашуу буферинде сактоо</string>
+    <string name="clipboard_images_title">Алмашуу буфериндеги сүрөттөр</string>
     <string name="clipboard_link_previews_summary">Көчүрүлгөн веб шилтемелердин аталышын жана сүрөтүн көрсөтүү. Интернетти колдонот.</string>
     <string name="clipboard_link_previews_title">Шилтемелерди алдын ала көрүү</string>
     <string name="clipboard_menu_copy">Көчүрүү</string>

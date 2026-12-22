@@ -2,6 +2,8 @@ package dev.bbkb.ime.keyboard.inputboard.clipboard;
 
 import android.content.Context;
 import android.graphics.Bitmap;
+import android.os.Handler;
+import android.os.Looper;
 import android.text.TextUtils;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -29,12 +31,12 @@ import java.util.Set;
  * The clipboard board's list: section headers and clip rows. Tap pastes; long-press and overflow
  * open {@link ClipboardEntryMenu}. "Show full text" is handled here, other actions go to the
  * {@link ClipboardActionCallback}. Link previews are keyed by entry id and rebound with
- * {@link #PAYLOAD_PREVIEW}.
+ * {@link #PAYLOAD_PREVIEW}, as are image rows' thumbnails, keyed by file name.
  */
 public class ClipboardAdapter extends ListAdapter<ClipboardItem, RecyclerView.ViewHolder>
         implements ClipboardWebImageProvider.Listener {
 
-    /** Partial rebind: the row's link preview arrived. */
+    /** Partial rebind: the row's link preview or image thumbnail arrived. */
     static final Object PAYLOAD_PREVIEW = new Object();
 
     /** How a built row menu is put on screen; replaced in tests, where nothing can be shown. */
@@ -56,6 +58,11 @@ public class ClipboardAdapter extends ListAdapter<ClipboardItem, RecyclerView.Vi
             };
 
     private static final int COLLAPSED_MAX_LINES = 3;
+
+    private static final int ICON_SIZE_DP = 40;
+
+    /** An image row's picture is all it has to tell it apart, so it is larger than an icon. */
+    static final int IMAGE_SIZE_DP = 64;
 
     /**
      * Most of a clip a row draws: a TextView measures the whole first paragraph it is handed, so a
@@ -83,6 +90,20 @@ public class ClipboardAdapter extends ListAdapter<ClipboardItem, RecyclerView.Vi
     /** Rows the user expanded with "Show full text". Cleared each time the board opens. */
     private final Set<Long> expandedIds = new HashSet<>();
 
+    private static final long NOTICE_MS = 4_000;
+
+    private final String imageRowText;
+
+    /** The image row saying that the field did not take it; {@link RecyclerView#NO_ID} for none. */
+    private long noticeId = RecyclerView.NO_ID;
+
+    private final Handler noticeHandler = new Handler(Looper.getMainLooper());
+
+    private final Runnable clearNotice = () -> setNotice(RecyclerView.NO_ID);
+
+    /** Null until the board supplies it; image rows then show an icon. */
+    private ClipboardThumbnails thumbnails;
+
     private ClipboardActionCallback actionCallback;
 
     /** For deferring a notification out of a layout pass. */
@@ -96,7 +117,13 @@ public class ClipboardAdapter extends ListAdapter<ClipboardItem, RecyclerView.Vi
         this.imageProvider = imageProvider;
         this.passwordKeeperAddText = context.getString(R.string.clip_password_keeper_add);
         this.passwordKeeperMaskText = context.getString(R.string.clip_password_keeper_mask);
+        this.imageRowText = context.getString(R.string.clipboard_image_row);
         imageProvider.setListener(this);
+    }
+
+    void setThumbnails(ClipboardThumbnails thumbnails) {
+        this.thumbnails = thumbnails;
+        thumbnails.setListener(this::onThumbnailReady);
     }
 
     public ClipboardWebImageProvider getImageProvider() {
@@ -180,7 +207,8 @@ public class ClipboardAdapter extends ListAdapter<ClipboardItem, RecyclerView.Vi
         holder.boundEntry = entry;
         boolean masked = isMasked(entry);
         boolean expanded = !masked && this.expandedIds.contains(entry.getId());
-        String shown = masked ? this.passwordKeeperMaskText : shownText(entry.getText(), expanded);
+        String shown = masked ? this.passwordKeeperMaskText
+                : entry.isImage() ? this.imageRowText : shownText(entry.getText(), expanded);
 
         TextView text = holder.dataTextView;
         text.setMaxLines(expanded ? Integer.MAX_VALUE : COLLAPSED_MAX_LINES);
@@ -195,6 +223,21 @@ public class ClipboardAdapter extends ListAdapter<ClipboardItem, RecyclerView.Vi
 
     /** A link's fetched preview (thumbnail, title over address), otherwise the link/text icon and the clip. */
     private void bindPreview(ClipboardViewHolder holder, ClipEntry entry) {
+        setImageSize(holder.clipImageView, entry.isImage() ? IMAGE_SIZE_DP : ICON_SIZE_DP);
+        if (entry.isImage()) {
+            Bitmap picture = this.thumbnails != null ? this.thumbnails.get(entry.getImageFile()) : null;
+            if (picture != null) {
+                showThumbnail(holder.clipImageView, picture);
+            } else {
+                showIcon(holder.clipImageView, R.drawable.ic_settings_clipboard_images);
+            }
+            if (entry.getId() == this.noticeId) {
+                holder.dataTextView.setText(R.string.clipboard_image_not_accepted);
+            } else {
+                holder.dataTextView.setText(this.imageRowText);
+            }
+            return;
+        }
         boolean masked = isMasked(entry);
         String link = masked ? null : ClipboardWebImageProvider.webUrlOrNull(entry.getText());
         String previewUrl = link != null ? ClipboardWebImageProvider.previewUrlForLink(link) : null;
@@ -220,6 +263,16 @@ public class ClipboardAdapter extends ListAdapter<ClipboardItem, RecyclerView.Vi
             holder.dataTextView.setText(masked
                     ? this.passwordKeeperMaskText
                     : shownText(entry.getText(), this.expandedIds.contains(entry.getId())));
+        }
+    }
+
+    private static void setImageSize(ImageView image, int sizeDp) {
+        int size = Math.round(sizeDp * image.getResources().getDisplayMetrics().density);
+        ViewGroup.LayoutParams params = image.getLayoutParams();
+        if (params.width != size) {
+            params.width = size;
+            params.height = size;
+            image.setLayoutParams(params);
         }
     }
 
@@ -341,6 +394,36 @@ public class ClipboardAdapter extends ListAdapter<ClipboardItem, RecyclerView.Vi
         int position = positionOf(entryId);
         if (position != RecyclerView.NO_POSITION) {
             notifyItemChanged(position, PAYLOAD_PREVIEW);
+        }
+    }
+
+    /** Says so on the row for a moment: Android suppresses toasts from an app without notification permission. */
+    void showImageNotAccepted(long entryId) {
+        setNotice(entryId);
+        this.noticeHandler.removeCallbacks(this.clearNotice);
+        this.noticeHandler.postDelayed(this.clearNotice, NOTICE_MS);
+        RecyclerView list = this.attachedList;
+        if (list != null) {
+            list.announceForAccessibility(list.getContext().getString(R.string.clipboard_image_not_accepted));
+        }
+    }
+
+    private void setNotice(long entryId) {
+        long previous = this.noticeId;
+        this.noticeId = entryId;
+        onPreviewReady(previous);
+        if (entryId != previous) {
+            onPreviewReady(entryId);
+        }
+    }
+
+    /** The same image is never on two rows, so the first match is the only one. */
+    private void onThumbnailReady(String name) {
+        for (ClipboardItem item : getCurrentList()) {
+            if (item.entry != null && name.equals(item.entry.getImageFile())) {
+                onPreviewReady(item.entry.getId());
+                return;
+            }
         }
     }
 

@@ -379,6 +379,10 @@
     <string name="clipboard_empty_user_hint">Скопіюйте вміст, щоб додати його в буфер обміну</string>
     <string name="clipboard_history_summary">Зберігати скопійоване, щоб вставити його знову</string>
     <string name="clipboard_history_title">Історія буфера обміну</string>
+    <string name="clipboard_image_not_accepted">Це поле не приймає зображення. Зображення скопійовано в буфер обміну.</string>
+    <string name="clipboard_image_row">Зображення</string>
+    <string name="clipboard_images_summary">Зберігати скопійовані зображення в буфері обміну</string>
+    <string name="clipboard_images_title">Зображення в буфері обміну</string>
     <string name="clipboard_link_previews_summary">Показувати назву й зображення для скопійованих вебпосилань. Використовує інтернет.</string>
     <string name="clipboard_link_previews_title">Попередній перегляд посилань</string>
     <string name="clipboard_menu_copy">Копіювати</string>

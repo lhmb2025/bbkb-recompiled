@@ -379,6 +379,10 @@
     <string name="clipboard_empty_user_hint">Kopier innhold for å legge det til på utklippstavlen</string>
     <string name="clipboard_history_summary">Behold det du kopierer, så du kan lime det inn igjen</string>
     <string name="clipboard_history_title">Utklippstavlehistorikk</string>
+    <string name="clipboard_image_not_accepted">Dette feltet godtar ikke bilder. Bildet er kopiert til utklippstavlen.</string>
+    <string name="clipboard_image_row">Bilde</string>
+    <string name="clipboard_images_summary">Lagre kopierte bilder på utklippstavlen</string>
+    <string name="clipboard_images_title">Bilder på utklippstavlen</string>
     <string name="clipboard_link_previews_summary">Vis tittel og bilde for kopierte nettlenker. Bruker internett.</string>
     <string name="clipboard_link_previews_title">Forhåndsvisning av lenker</string>
     <string name="clipboard_menu_copy">Kopier</string>

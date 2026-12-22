@@ -379,6 +379,10 @@
     <string name="clipboard_empty_user_hint">Copia il contenuto per aggiungerlo agli appunti</string>
     <string name="clipboard_history_summary">Conserva ciò che copi per poterlo incollare di nuovo</string>
     <string name="clipboard_history_title">Cronologia degli appunti</string>
+    <string name="clipboard_image_not_accepted">Questo campo non accetta immagini. Immagine copiata negli appunti.</string>
+    <string name="clipboard_image_row">Immagine</string>
+    <string name="clipboard_images_summary">Memorizza le immagini copiate negli appunti</string>
+    <string name="clipboard_images_title">Immagini negli appunti</string>
     <string name="clipboard_link_previews_summary">Mostra un titolo e un\'immagine per i link web copiati. Usa Internet.</string>
     <string name="clipboard_link_previews_title">Anteprime dei link</string>
     <string name="clipboard_menu_copy">Copia</string>

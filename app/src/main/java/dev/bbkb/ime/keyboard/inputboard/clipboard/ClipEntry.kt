@@ -6,14 +6,15 @@ import android.os.Build
 import android.os.PersistableBundle
 
 /**
- * One immutable clipboard history row (safe to hand to the IO thread and `DiffUtil`). Text only:
- * [toClipData] rebuilds a plain-text clip on demand, since a `ClipData` can carry URIs and intents
- * that must not persist.
+ * One immutable clipboard history row (safe to hand to the IO thread and `DiffUtil`). Text, or
+ * an image held by [ClipboardImageStore]: the source's `ClipData` is never kept, since it can carry
+ * URIs and intents that must not persist.
  *
  * @property id unique within the history and the RecyclerView stable id, never reused while shown
  * @property label the source's label, kept verbatim: it carries the Password Keeper protocol (`bb.pk`)
  * @property createdAtMs when last copied (a re-copy refreshes it); retention is measured from here
  * @property pinnedAtMs when pinned, 0 while unpinned; orders the pinned section
+ * @property imageFile the [ClipboardImageStore] file of an image row, whose [text] is empty; null for text
  */
 data class ClipEntry(
     val id: Long,
@@ -23,7 +24,13 @@ data class ClipEntry(
     val createdAtMs: Long,
     val isPinned: Boolean = false,
     val pinnedAtMs: Long = 0L,
+    val imageFile: String? = null,
 ) {
+
+    val isImage: Boolean get() = imageFile != null
+
+    /** Whether [other] is the same content copied again. */
+    fun sameContentAs(other: ClipEntry): Boolean = text == other.text && imageFile == other.imageFile
 
     fun withId(newId: Long): ClipEntry = copy(id = newId)
 
@@ -42,7 +49,7 @@ data class ClipEntry(
 
     fun hasLabel(expected: String): Boolean = expected == label
 
-    /** [sensitive] marks it [ClipDescription.EXTRA_IS_SENSITIVE] (API 33+) so the system's copy confirmation hides it. */
+    /** A text row's clip. [sensitive] marks it [ClipDescription.EXTRA_IS_SENSITIVE] (API 33+) so the system's copy confirmation hides it. */
     fun toClipData(sensitive: Boolean): ClipData {
         val clip = ClipData.newPlainText(label ?: "", text)
         if (sensitive && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {

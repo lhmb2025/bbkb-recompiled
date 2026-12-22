@@ -379,6 +379,10 @@
     <string name="clipboard_empty_user_hint">Voeg inhoud aan het klembord toe door het te kopiëren</string>
     <string name="clipboard_history_summary">Bewaar wat je kopieert zodat je het opnieuw kunt plakken</string>
     <string name="clipboard_history_title">Klembordgeschiedenis</string>
+    <string name="clipboard_image_not_accepted">Dit veld accepteert geen afbeeldingen. Afbeelding gekopieerd naar het klembord.</string>
+    <string name="clipboard_image_row">Afbeelding</string>
+    <string name="clipboard_images_summary">Sla gekopieerde afbeeldingen op het klembord op</string>
+    <string name="clipboard_images_title">Klembordafbeeldingen</string>
     <string name="clipboard_link_previews_summary">Toon een titel en afbeelding voor gekopieerde weblinks. Gebruikt internet.</string>
     <string name="clipboard_link_previews_title">Linkvoorbeelden</string>
     <string name="clipboard_menu_copy">Kopiëren</string>

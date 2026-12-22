@@ -379,6 +379,10 @@
     <string name="clipboard_empty_user_hint">Copiar contenido para añadirlo al portapapeles</string>
     <string name="clipboard_history_summary">Guardar lo que copias para poder pegarlo de nuevo</string>
     <string name="clipboard_history_title">Historial del portapapeles</string>
+    <string name="clipboard_image_not_accepted">Este campo no admite imágenes. Imagen copiada al portapapeles.</string>
+    <string name="clipboard_image_row">Imagen</string>
+    <string name="clipboard_images_summary">Guardar las imágenes copiadas en el portapapeles</string>
+    <string name="clipboard_images_title">Imágenes del portapapeles</string>
     <string name="clipboard_link_previews_summary">Mostrar un título y una imagen de los enlaces web copiados. Usa Internet.</string>
     <string name="clipboard_link_previews_title">Vistas previas de enlaces</string>
     <string name="clipboard_menu_copy">Copiar</string>

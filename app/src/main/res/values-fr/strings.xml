@@ -379,6 +379,10 @@
     <string name="clipboard_empty_user_hint">Copiez du contenu pour l\'ajouter au Presse-papiers</string>
     <string name="clipboard_history_summary">Conserver ce que vous copiez pour pouvoir le coller à nouveau</string>
     <string name="clipboard_history_title">Historique du Presse-papiers</string>
+    <string name="clipboard_image_not_accepted">Ce champ n\'accepte pas les images. Image copiée dans le presse-papiers.</string>
+    <string name="clipboard_image_row">Image</string>
+    <string name="clipboard_images_summary">Stocker les images copiées dans le presse-papiers</string>
+    <string name="clipboard_images_title">Images du presse-papiers</string>
     <string name="clipboard_link_previews_summary">Afficher un titre et une image pour les liens Web copiés. Utilise Internet.</string>
     <string name="clipboard_link_previews_title">Aperçus des liens</string>
     <string name="clipboard_menu_copy">Copier</string>

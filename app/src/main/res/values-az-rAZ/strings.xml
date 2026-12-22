@@ -379,6 +379,10 @@
     <string name="clipboard_empty_user_hint">Mübadilə buferinə əlavə etmək üçün məzmunu kopyalayın</string>
     <string name="clipboard_history_summary">Kopyaladıqlarınızı yenidən yapışdırmaq üçün saxlayın</string>
     <string name="clipboard_history_title">Mübadilə buferi tarixçəsi</string>
+    <string name="clipboard_image_not_accepted">Bu sahə şəkil qəbul etmir. Şəkil mübadilə buferinə kopyalandı.</string>
+    <string name="clipboard_image_row">Şəkil</string>
+    <string name="clipboard_images_summary">Kopyalanan şəkilləri mübadilə buferində saxlayın</string>
+    <string name="clipboard_images_title">Mübadilə buferi şəkilləri</string>
     <string name="clipboard_link_previews_summary">Kopyalanan veb keçidlər üçün başlıq və şəkil göstərin. İnternetdən istifadə edir.</string>
     <string name="clipboard_link_previews_title">Keçid önizləmələri</string>
     <string name="clipboard_menu_copy">Kopyalayın</string>

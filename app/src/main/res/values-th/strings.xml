@@ -379,6 +379,10 @@
     <string name="clipboard_empty_user_hint">คัดลอกเนื้อหาเพื่อเพิ่มลงในคลิปบอร์ด</string>
     <string name="clipboard_history_summary">เก็บสิ่งที่คุณคัดลอกไว้เพื่อวางได้อีกครั้ง</string>
     <string name="clipboard_history_title">ประวัติคลิปบอร์ด</string>
+    <string name="clipboard_image_not_accepted">ช่องนี้ไม่รับรูปภาพ คัดลอกรูปภาพไปยังคลิปบอร์ดแล้ว</string>
+    <string name="clipboard_image_row">รูปภาพ</string>
+    <string name="clipboard_images_summary">จัดเก็บรูปภาพที่คัดลอกไว้ในคลิปบอร์ด</string>
+    <string name="clipboard_images_title">รูปภาพในคลิปบอร์ด</string>
     <string name="clipboard_link_previews_summary">แสดงชื่อและรูปภาพของลิงก์เว็บที่คัดลอก ใช้อินเทอร์เน็ต</string>
     <string name="clipboard_link_previews_title">ตัวอย่างลิงก์</string>
     <string name="clipboard_menu_copy">คัดลอก</string>

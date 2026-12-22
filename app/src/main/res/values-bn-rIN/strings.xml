@@ -379,6 +379,10 @@
     <string name="clipboard_empty_user_hint">ক্লিপবোর্ডে যোগ করতে কিছু কপি করুন</string>
     <string name="clipboard_history_summary">আপনি যা কপি করেন তা রেখে দিন যাতে আবার পেস্ট করতে পারেন</string>
     <string name="clipboard_history_title">ক্লিপবোর্ডের ইতিহাস</string>
+    <string name="clipboard_image_not_accepted">এই ফিল্ডে ছবি দেওয়া যায় না। ছবিটি ক্লিপবোর্ডে কপি করা হয়েছে।</string>
+    <string name="clipboard_image_row">ছবি</string>
+    <string name="clipboard_images_summary">কপি করা ছবি ক্লিপবোর্ডে সংরক্ষণ করুন</string>
+    <string name="clipboard_images_title">ক্লিপবোর্ডের ছবি</string>
     <string name="clipboard_link_previews_summary">কপি করা ওয়েব লিঙ্কের শিরোনাম ও ছবি দেখান। ইন্টারনেট ব্যবহার করে।</string>
     <string name="clipboard_link_previews_title">লিঙ্কের প্রিভিউ</string>
     <string name="clipboard_menu_copy">কপি</string>

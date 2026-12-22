@@ -524,6 +524,7 @@ class SettingsScreenRenderTest(private val screenName: String) {
                 // does not count.
                 "clipboard_history_title", "clipboard_history_summary",
                 "clipboard_retention_title", "clipboard_retention_1h",
+                "clipboard_images_title", "clipboard_images_summary",
                 "clipboard_link_previews_title", "clipboard_link_previews_summary", "settings_pkb_multifunction_action_clipboard"
             ),
             // The four shake rows' summary: the chosen action's label, from a string array.

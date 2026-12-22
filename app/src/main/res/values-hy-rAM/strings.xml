@@ -379,6 +379,10 @@
     <string name="clipboard_empty_user_hint">Պատճենեք բովանդակություն՝ այն սեղմատախտակում ավելացնելու համար</string>
     <string name="clipboard_history_summary">Պահել պատճենվածը, որպեսզի կարողանաք նորից տեղադրել</string>
     <string name="clipboard_history_title">Սեղմատախտակի պատմություն</string>
+    <string name="clipboard_image_not_accepted">Այս դաշտը պատկերներ չի ընդունում։ Պատկերը պատճենվեց սեղմատախտակին։</string>
+    <string name="clipboard_image_row">Պատկեր</string>
+    <string name="clipboard_images_summary">Պահել պատճենված պատկերները սեղմատախտակում</string>
+    <string name="clipboard_images_title">Սեղմատախտակի պատկերներ</string>
     <string name="clipboard_link_previews_summary">Ցուցադրել վերնագիր և պատկեր պատճենված վեբ հղումների համար։ Օգտագործում է ինտերնետը։</string>
     <string name="clipboard_link_previews_title">Հղումների նախադիտում</string>
     <string name="clipboard_menu_copy">Պատճենել</string>

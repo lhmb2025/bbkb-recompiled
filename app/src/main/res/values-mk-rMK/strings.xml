@@ -379,6 +379,10 @@
     <string name="clipboard_empty_user_hint">Копирајте содржина за да ја додадете во клипбордот</string>
     <string name="clipboard_history_summary">Чување на копираното за повторно залепување</string>
     <string name="clipboard_history_title">Историја на клипбордот</string>
+    <string name="clipboard_image_not_accepted">Ова поле не прифаќа слики. Сликата е копирана во клипбордот.</string>
+    <string name="clipboard_image_row">Слика</string>
+    <string name="clipboard_images_summary">Зачувување на копираните слики во клипбордот</string>
+    <string name="clipboard_images_title">Слики во клипбордот</string>
     <string name="clipboard_link_previews_summary">Прикажи наслов и слика за копираните веб-врски. Користи интернет.</string>
     <string name="clipboard_link_previews_title">Прегледи на врски</string>
     <string name="clipboard_menu_copy">Копирај</string>

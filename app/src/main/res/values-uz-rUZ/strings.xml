@@ -379,6 +379,10 @@
     <string name="clipboard_empty_user_hint">Klipbordga qo‘shish uchun biror narsani nusxalang</string>
     <string name="clipboard_history_summary">Nusxalaganlaringizni qayta joylash uchun saqlash</string>
     <string name="clipboard_history_title">Klipbord tarixi</string>
+    <string name="clipboard_image_not_accepted">Bu maydon rasmlarni qabul qilmaydi. Rasm klipbordga nusxalandi.</string>
+    <string name="clipboard_image_row">Rasm</string>
+    <string name="clipboard_images_summary">Nusxalangan rasmlarni klipbordda saqlash</string>
+    <string name="clipboard_images_title">Klipborddagi rasmlar</string>
     <string name="clipboard_link_previews_summary">Nusxalangan veb havolalar uchun sarlavha va rasm ko‘rsatish. Internetdan foydalanadi.</string>
     <string name="clipboard_link_previews_title">Havolalarni oldindan ko‘rish</string>
     <string name="clipboard_menu_copy">Nusxalash</string>

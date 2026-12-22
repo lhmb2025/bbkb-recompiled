@@ -379,6 +379,10 @@
     <string name="clipboard_empty_user_hint">Kopeerige sisu, et see lõikelauale lisada</string>
     <string name="clipboard_history_summary">Säilita kopeeritu, et saaksid selle uuesti kleepida</string>
     <string name="clipboard_history_title">Lõikelaua ajalugu</string>
+    <string name="clipboard_image_not_accepted">See väli ei võta pilte vastu. Pilt kopeeriti lõikelauale.</string>
+    <string name="clipboard_image_row">Pilt</string>
+    <string name="clipboard_images_summary">Salvesta kopeeritud pildid lõikelauale</string>
+    <string name="clipboard_images_title">Lõikelaua pildid</string>
     <string name="clipboard_link_previews_summary">Näita kopeeritud veebilinkide pealkirja ja pilti. Kasutab internetti.</string>
     <string name="clipboard_link_previews_title">Linkide eelvaated</string>
     <string name="clipboard_menu_copy">Kopeeri</string>

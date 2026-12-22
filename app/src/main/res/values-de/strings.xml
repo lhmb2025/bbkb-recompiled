@@ -379,6 +379,10 @@
     <string name="clipboard_empty_user_hint">Inhalt zum Hinzufügen in die Zwischenablage kopieren</string>
     <string name="clipboard_history_summary">Kopiertes aufbewahren, um es erneut einzufügen</string>
     <string name="clipboard_history_title">Zwischenablage-Verlauf</string>
+    <string name="clipboard_image_not_accepted">Dieses Feld akzeptiert keine Bilder. Bild in die Zwischenablage kopiert.</string>
+    <string name="clipboard_image_row">Bild</string>
+    <string name="clipboard_images_summary">Kopierte Bilder in der Zwischenablage speichern</string>
+    <string name="clipboard_images_title">Bilder in der Zwischenablage</string>
     <string name="clipboard_link_previews_summary">Titel und Bild für kopierte Weblinks anzeigen. Nutzt das Internet.</string>
     <string name="clipboard_link_previews_title">Link-Vorschauen</string>
     <string name="clipboard_menu_copy">Kopieren</string>

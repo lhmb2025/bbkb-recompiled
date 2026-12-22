@@ -379,6 +379,10 @@
     <string name="clipboard_empty_user_hint">Скапіруйце змесціва, каб дадаць яго ў буфер абмену</string>
     <string name="clipboard_history_summary">Захоўваць скапіраванае, каб можна было ўставіць яго зноў</string>
     <string name="clipboard_history_title">Гісторыя буфера абмену</string>
+    <string name="clipboard_image_not_accepted">Гэта поле не прымае відарысы. Відарыс скапіраваны ў буфер абмену.</string>
+    <string name="clipboard_image_row">Відарыс</string>
+    <string name="clipboard_images_summary">Захоўваць скапіраваныя відарысы ў буферы абмену</string>
+    <string name="clipboard_images_title">Відарысы ў буферы абмену</string>
     <string name="clipboard_link_previews_summary">Паказваць назву і відарыс для скапіраваных вэб-спасылак. Выкарыстоўвае інтэрнэт.</string>
     <string name="clipboard_link_previews_title">Перадпрагляд спасылак</string>
     <string name="clipboard_menu_copy">Капіраваць</string>

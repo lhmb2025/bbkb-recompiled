@@ -379,6 +379,10 @@
     <string name="clipboard_empty_user_hint">Copie conteúdo para adicionar à área de transferência</string>
     <string name="clipboard_history_summary">Guardar o que você copia para poder colar de novo</string>
     <string name="clipboard_history_title">Histórico da área de transferência</string>
+    <string name="clipboard_image_not_accepted">Este campo não aceita imagens. Imagem copiada para a área de transferência.</string>
+    <string name="clipboard_image_row">Imagem</string>
+    <string name="clipboard_images_summary">Armazenar as imagens copiadas na área de transferência</string>
+    <string name="clipboard_images_title">Imagens da área de transferência</string>
     <string name="clipboard_link_previews_summary">Mostrar um título e uma imagem para links da Web copiados. Usa a Internet.</string>
     <string name="clipboard_link_previews_title">Visualizações de links</string>
     <string name="clipboard_menu_copy">Copiar</string>

@@ -379,6 +379,10 @@
     <string name="clipboard_empty_user_hint">Kopējiet saturu, lai to pievienotu starpliktuvei</string>
     <string name="clipboard_history_summary">Saglabāt nokopēto, lai to varētu ielīmēt vēlreiz</string>
     <string name="clipboard_history_title">Starpliktuves vēsture</string>
+    <string name="clipboard_image_not_accepted">Šis lauks nepieņem attēlus. Attēls ir nokopēts starpliktuvē.</string>
+    <string name="clipboard_image_row">Attēls</string>
+    <string name="clipboard_images_summary">Glabāt nokopētos attēlus starpliktuvē</string>
+    <string name="clipboard_images_title">Starpliktuves attēli</string>
     <string name="clipboard_link_previews_summary">Rādīt nokopēto tīmekļa saišu nosaukumu un attēlu. Izmanto internetu.</string>
     <string name="clipboard_link_previews_title">Saišu priekšskatījumi</string>
     <string name="clipboard_menu_copy">Kopēt</string>

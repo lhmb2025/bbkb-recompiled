@@ -379,6 +379,10 @@
     <string name="clipboard_empty_user_hint">Nukopijuokite turinį, kad jis būtų įtrauktas į iškarpinę</string>
     <string name="clipboard_history_summary">Saugoti tai, ką nukopijuojate, kad galėtumėte vėl įklijuoti</string>
     <string name="clipboard_history_title">Iškarpinės istorija</string>
+    <string name="clipboard_image_not_accepted">Šis laukas nepriima vaizdų. Vaizdas nukopijuotas į iškarpinę.</string>
+    <string name="clipboard_image_row">Vaizdas</string>
+    <string name="clipboard_images_summary">Saugoti nukopijuotus vaizdus iškarpinėje</string>
+    <string name="clipboard_images_title">Iškarpinės vaizdai</string>
     <string name="clipboard_link_previews_summary">Rodyti nukopijuotų žiniatinklio nuorodų pavadinimą ir vaizdą. Naudoja internetą.</string>
     <string name="clipboard_link_previews_title">Nuorodų peržiūros</string>
     <string name="clipboard_menu_copy">Kopijuoti</string>

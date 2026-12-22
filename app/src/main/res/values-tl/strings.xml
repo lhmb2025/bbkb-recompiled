@@ -379,6 +379,10 @@
     <string name="clipboard_empty_user_hint">Kumopya ng nilalaman para maidagdag ito sa clipboard</string>
     <string name="clipboard_history_summary">Itago ang kinokopya mo para ma-paste mo ulit</string>
     <string name="clipboard_history_title">History ng clipboard</string>
+    <string name="clipboard_image_not_accepted">Hindi tumatanggap ng larawan ang field na ito. Nakopya ang larawan sa clipboard.</string>
+    <string name="clipboard_image_row">Larawan</string>
+    <string name="clipboard_images_summary">I-store ang mga kinopyang larawan sa clipboard</string>
+    <string name="clipboard_images_title">Mga larawan sa clipboard</string>
     <string name="clipboard_link_previews_summary">Magpakita ng pamagat at larawan para sa mga kinopyang web link. Gumagamit ng internet.</string>
     <string name="clipboard_link_previews_title">Mga preview ng link</string>
     <string name="clipboard_menu_copy">Kopyahin</string>

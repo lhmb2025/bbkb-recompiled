@@ -379,6 +379,10 @@
     <string name="clipboard_empty_user_hint">העתק תוכן כדי להוסיפו ללוח העריכה</string>
     <string name="clipboard_history_summary">שמירת מה שמעתיקים כדי שאפשר יהיה להדביק שוב</string>
     <string name="clipboard_history_title">היסטוריית לוח העריכה</string>
+    <string name="clipboard_image_not_accepted">השדה הזה לא מקבל תמונות. התמונה הועתקה ללוח.</string>
+    <string name="clipboard_image_row">תמונה</string>
+    <string name="clipboard_images_summary">שמירת תמונות שהועתקו בלוח</string>
+    <string name="clipboard_images_title">תמונות בלוח</string>
     <string name="clipboard_link_previews_summary">הצגת כותרת ותמונה לקישורי אינטרנט שהועתקו. משתמש באינטרנט.</string>
     <string name="clipboard_link_previews_title">תצוגות מקדימות של קישורים</string>
     <string name="clipboard_menu_copy">העתק</string>

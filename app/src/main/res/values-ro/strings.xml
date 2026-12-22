@@ -379,6 +379,10 @@
     <string name="clipboard_empty_user_hint">Copiați conținutul pentru a-l adăuga la clipboard</string>
     <string name="clipboard_history_summary">Păstrați ce copiați pentru a putea lipi din nou</string>
     <string name="clipboard_history_title">Istoricul clipboardului</string>
+    <string name="clipboard_image_not_accepted">Acest câmp nu acceptă imagini. Imaginea a fost copiată în clipboard.</string>
+    <string name="clipboard_image_row">Imagine</string>
+    <string name="clipboard_images_summary">Stocați imaginile copiate în clipboard</string>
+    <string name="clipboard_images_title">Imagini din clipboard</string>
     <string name="clipboard_link_previews_summary">Afișați un titlu și o imagine pentru linkurile web copiate. Folosește internetul.</string>
     <string name="clipboard_link_previews_title">Previzualizări de linkuri</string>
     <string name="clipboard_menu_copy">Copiați</string>

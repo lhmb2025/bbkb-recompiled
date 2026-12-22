@@ -17,6 +17,10 @@ object ClipboardPrefs {
     const val RETENTION_7D = "7d"
     const val DEFAULT_RETENTION = RETENTION_1H
 
+    /** Whether copied images are kept too. Off deletes the kept ones. */
+    const val KEY_IMAGES = "pref_clipboard_images"
+    const val DEFAULT_IMAGES = false
+
     /** Off by default: it uses the network. */
     const val KEY_LINK_PREVIEWS = "pref_clipboard_link_previews"
     const val DEFAULT_LINK_PREVIEWS = false
@@ -43,6 +47,11 @@ object ClipboardPrefs {
     @JvmStatic
     fun retentionMillis(context: Context): Long =
         retentionMillis(readString(context, KEY_RETENTION, DEFAULT_RETENTION))
+
+    /** Images need the history itself to be on. */
+    @JvmStatic
+    fun isImagesEnabled(context: Context): Boolean =
+        isHistoryEnabled(context) && readBoolean(context, KEY_IMAGES, DEFAULT_IMAGES)
 
     @JvmStatic
     fun isLinkPreviewsEnabled(context: Context): Boolean =

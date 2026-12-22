@@ -70,6 +70,18 @@ fun AuxiliaryInputScreen(
             enabled = { it.bool("pref_clipboard_history_enabled") },
             modifier = Modifier.settingsSearchAnchor("pref_clipboard_retention"),
         ),
+        // Off also deletes kept images, pinned ones included.
+        Toggle(
+            store = boolPref("pref_clipboard_images", ClipboardPrefs.DEFAULT_IMAGES),
+            title = R.string.clipboard_images_title,
+            icon = drawableIcon(R.drawable.ic_settings_clipboard_images),
+            summary = RowSummary.Res(R.string.clipboard_images_summary),
+            enabled = { it.bool("pref_clipboard_history_enabled") },
+            modifier = Modifier.settingsSearchAnchor("pref_clipboard_images"),
+            onWrite = { context, enabled ->
+                if (!enabled) ClipboardHistoryManager.clearImages(context)
+            },
+        ),
         Toggle(
             store = boolPref("pref_clipboard_link_previews", ClipboardPrefs.DEFAULT_LINK_PREVIEWS),
             title = R.string.clipboard_link_previews_title,

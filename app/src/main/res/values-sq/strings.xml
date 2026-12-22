@@ -379,6 +379,10 @@
     <string name="clipboard_empty_user_hint">Kopjo përmbajtje për ta shtuar te kujtesa e fragmenteve</string>
     <string name="clipboard_history_summary">Ruaj atë që kopjon që ta ngjitësh përsëri</string>
     <string name="clipboard_history_title">Historiku i kujtesës së fragmenteve</string>
+    <string name="clipboard_image_not_accepted">Kjo fushë nuk pranon imazhe. Imazhi u kopjua në kujtesën e fragmenteve.</string>
+    <string name="clipboard_image_row">Imazh</string>
+    <string name="clipboard_images_summary">Ruaj imazhet e kopjuara në kujtesën e fragmenteve</string>
+    <string name="clipboard_images_title">Imazhet e kujtesës së fragmenteve</string>
     <string name="clipboard_link_previews_summary">Shfaq një titull dhe imazh për lidhjet e kopjuara të uebit. Përdor internetin.</string>
     <string name="clipboard_link_previews_title">Pamjet paraprake të lidhjeve</string>
     <string name="clipboard_menu_copy">Kopjo</string>

@@ -379,6 +379,10 @@
     <string name="clipboard_empty_user_hint">Salin isi kanggo nambahake menyang papan klip</string>
     <string name="clipboard_history_summary">Simpen apa sing sampeyan salin supaya bisa ditempel maneh</string>
     <string name="clipboard_history_title">Riwayat papan klip</string>
+    <string name="clipboard_image_not_accepted">Kolom iki ora nampa gambar. Gambar disalin menyang papan klip.</string>
+    <string name="clipboard_image_row">Gambar</string>
+    <string name="clipboard_images_summary">Simpen gambar sing disalin ing papan klip</string>
+    <string name="clipboard_images_title">Gambar papan klip</string>
     <string name="clipboard_link_previews_summary">Tampilake judhul lan gambar kanggo link web sing disalin. Nggunakake internet.</string>
     <string name="clipboard_link_previews_title">Pratinjau link</string>
     <string name="clipboard_menu_copy">Salin</string>

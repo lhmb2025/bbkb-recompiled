@@ -379,6 +379,10 @@
     <string name="clipboard_empty_user_hint">Copieu contingut per afegir-lo al porta-retalls</string>
     <string name="clipboard_history_summary">Conserva el que copies perquè ho puguis tornar a enganxar</string>
     <string name="clipboard_history_title">Historial del porta-retalls</string>
+    <string name="clipboard_image_not_accepted">Aquest camp no accepta imatges. La imatge s\'ha copiat al porta-retalls.</string>
+    <string name="clipboard_image_row">Imatge</string>
+    <string name="clipboard_images_summary">Desa les imatges copiades al porta-retalls</string>
+    <string name="clipboard_images_title">Imatges del porta-retalls</string>
     <string name="clipboard_link_previews_summary">Mostra un títol i una imatge per als enllaços web copiats. Fa servir Internet.</string>
     <string name="clipboard_link_previews_title">Previsualitzacions d\'enllaços</string>
     <string name="clipboard_menu_copy">Copia</string>

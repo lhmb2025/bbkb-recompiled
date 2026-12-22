@@ -14,6 +14,8 @@ import android.text.style.BackgroundColorSpan;
 import android.util.Log;
 import android.view.KeyEvent;
 import android.view.inputmethod.EditorInfo;
+import android.view.inputmethod.InputConnection;
+import android.view.inputmethod.InputContentInfo;
 
 import dev.bbkb.ime.BuildConfig;
 
@@ -984,15 +986,29 @@ public final class InputLogic implements NuanceSDK.AutoCommitCallback {
     public void pasteText(CharSequence charSequence) {
         if (charSequence != null) {
             this.mRichInputConnection.beginBatchEdit();
-            if (this.mComposingTracker.isComposing() || this.mTouchHighlightTracker.isHighlightActive()) {
-                this.mRichInputConnection.finishComposingText();
-                this.mTouchHighlightTracker.clear();
-                this.mComposingTracker.clearAll();
-            }
+            finishComposingForPaste();
             this.mRichInputConnection.commitText(charSequence, 1);
             this.mComposingTracker.clearAll();
             this.mRichInputConnection.endBatchEdit();
             this.mIme.suggestionUpdater.requestDelayedLocaleAware(SuggestionUpdater.Reason.AFTER_KEYSTROKE);
+        }
+    }
+
+    /** Finishes any composing text, then gives the field {@code content}. Returns whether the field took it. */
+    public boolean pasteContent(InputContentInfo content) {
+        InputConnection connection = this.mIme.getCurrentInputConnection();
+        if (connection == null) {
+            return false;
+        }
+        finishComposingForPaste();
+        return connection.commitContent(content, InputConnection.INPUT_CONTENT_GRANT_READ_URI_PERMISSION, null);
+    }
+
+    private void finishComposingForPaste() {
+        if (this.mComposingTracker.isComposing() || this.mTouchHighlightTracker.isHighlightActive()) {
+            this.mRichInputConnection.finishComposingText();
+            this.mTouchHighlightTracker.clear();
+            this.mComposingTracker.clearAll();
         }
     }
 

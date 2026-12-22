@@ -379,6 +379,10 @@
     <string name="clipboard_empty_user_hint">Lisää leikepöydälle sisältöä kopioimalla</string>
     <string name="clipboard_history_summary">Säilytä kopioimasi, jotta voit liittää sen uudelleen</string>
     <string name="clipboard_history_title">Leikepöydän historia</string>
+    <string name="clipboard_image_not_accepted">Tämä kenttä ei hyväksy kuvia. Kuva kopioitu leikepöydälle.</string>
+    <string name="clipboard_image_row">Kuva</string>
+    <string name="clipboard_images_summary">Tallenna kopioidut kuvat leikepöydälle</string>
+    <string name="clipboard_images_title">Leikepöydän kuvat</string>
     <string name="clipboard_link_previews_summary">Näytä kopioitujen verkkolinkkien otsikko ja kuva. Käyttää internetiä.</string>
     <string name="clipboard_link_previews_title">Linkkien esikatselut</string>
     <string name="clipboard_menu_copy">Kopioi</string>

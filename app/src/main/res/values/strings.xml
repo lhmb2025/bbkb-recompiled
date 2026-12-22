@@ -423,6 +423,10 @@
     <string name="clipboard_empty_user_hint">Copy content to add it to the clipboard</string>
     <string name="clipboard_history_summary">Keep what you copy so you can paste it again</string>
     <string name="clipboard_history_title">Clipboard history</string>
+    <string name="clipboard_image_not_accepted">This field doesn\'t accept images. Image copied to the clipboard.</string>
+    <string name="clipboard_image_row">Image</string>
+    <string name="clipboard_images_summary">Store copied images in the clipboard</string>
+    <string name="clipboard_images_title">Clipboard images</string>
     <string name="clipboard_link_previews_summary">Show a title and image for copied web links. Uses the internet.</string>
     <string name="clipboard_link_previews_title">Link previews</string>
     <string name="clipboard_menu_copy">Copy</string>

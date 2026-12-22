@@ -379,6 +379,10 @@
     <string name="clipboard_empty_user_hint">Zkopírujte obsah, který chcete přidat do schránky.</string>
     <string name="clipboard_history_summary">Uchovávat zkopírovaný obsah, abyste ho mohli znovu vložit</string>
     <string name="clipboard_history_title">Historie schránky</string>
+    <string name="clipboard_image_not_accepted">Toto pole nepřijímá obrázky. Obrázek byl zkopírován do schránky.</string>
+    <string name="clipboard_image_row">Obrázek</string>
+    <string name="clipboard_images_summary">Ukládat zkopírované obrázky do schránky</string>
+    <string name="clipboard_images_title">Obrázky ve schránce</string>
     <string name="clipboard_link_previews_summary">Zobrazit název a obrázek u zkopírovaných webových odkazů. Používá internet.</string>
     <string name="clipboard_link_previews_title">Náhledy odkazů</string>
     <string name="clipboard_menu_copy">Kopírovat</string>

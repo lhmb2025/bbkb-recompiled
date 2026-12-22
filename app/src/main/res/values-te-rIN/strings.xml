@@ -379,6 +379,10 @@
     <string name="clipboard_empty_user_hint">క్లిప్‌బోర్డ్‌కు జోడించడానికి కంటెంట్‌ను కాపీ చేయండి</string>
     <string name="clipboard_history_summary">మీరు కాపీ చేసినవాటిని మళ్లీ పేస్ట్ చేయడానికి ఉంచండి</string>
     <string name="clipboard_history_title">క్లిప్‌బోర్డ్ చరిత్ర</string>
+    <string name="clipboard_image_not_accepted">ఈ ఫీల్డ్ చిత్రాలను అంగీకరించదు. చిత్రం క్లిప్‌బోర్డ్‌కు కాపీ చేయబడింది.</string>
+    <string name="clipboard_image_row">చిత్రం</string>
+    <string name="clipboard_images_summary">కాపీ చేసిన చిత్రాలను క్లిప్‌బోర్డ్‌లో నిల్వ చేయండి</string>
+    <string name="clipboard_images_title">క్లిప్‌బోర్డ్ చిత్రాలు</string>
     <string name="clipboard_link_previews_summary">కాపీ చేసిన వెబ్ లింక్‌లకు శీర్షిక, చిత్రం చూపండి. ఇంటర్నెట్‌ను ఉపయోగిస్తుంది.</string>
     <string name="clipboard_link_previews_title">లింక్ ప్రివ్యూలు</string>
     <string name="clipboard_menu_copy">కాపీ చేయి</string>

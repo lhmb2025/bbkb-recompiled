@@ -379,6 +379,10 @@
     <string name="clipboard_empty_user_hint">Түр санах ойд нэмэхийн тулд агуулгыг хуулна уу</string>
     <string name="clipboard_history_summary">Хуулсан зүйлээ дахин буулгахын тулд хадгална</string>
     <string name="clipboard_history_title">Түр санах ойн түүх</string>
+    <string name="clipboard_image_not_accepted">Энэ талбар зураг хүлээн авахгүй. Зургийг түр санах ойд хуулсан.</string>
+    <string name="clipboard_image_row">Зураг</string>
+    <string name="clipboard_images_summary">Хуулсан зургийг түр санах ойд хадгална</string>
+    <string name="clipboard_images_title">Түр санах ойн зураг</string>
     <string name="clipboard_link_previews_summary">Хуулсан вэб холбоосын гарчиг, зургийг харуулна. Интернэт ашиглана.</string>
     <string name="clipboard_link_previews_title">Холбоосын урьдчилсан харагдац</string>
     <string name="clipboard_menu_copy">Хуулах</string>

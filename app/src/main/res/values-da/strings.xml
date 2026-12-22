@@ -379,6 +379,10 @@
     <string name="clipboard_empty_user_hint">Kopiér indhold for at tilføje det i udklipsholderen</string>
     <string name="clipboard_history_summary">Gem det, du kopierer, så du kan indsætte det igen</string>
     <string name="clipboard_history_title">Historik for udklipsholder</string>
+    <string name="clipboard_image_not_accepted">Dette felt accepterer ikke billeder. Billedet er kopieret til udklipsholderen.</string>
+    <string name="clipboard_image_row">Billede</string>
+    <string name="clipboard_images_summary">Gem kopierede billeder i udklipsholderen</string>
+    <string name="clipboard_images_title">Billeder i udklipsholderen</string>
     <string name="clipboard_link_previews_summary">Vis en titel og et billede for kopierede weblinks. Bruger internettet.</string>
     <string name="clipboard_link_previews_title">Linkeksempler</string>
     <string name="clipboard_menu_copy">Kopiér</string>

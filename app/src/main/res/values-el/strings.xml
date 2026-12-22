@@ -379,6 +379,10 @@
     <string name="clipboard_empty_user_hint">Αντιγραφή περιεχομένου για προσθήκη στο πρόχειρο</string>
     <string name="clipboard_history_summary">Διατήρηση όσων αντιγράφετε, για να τα επικολλήσετε ξανά</string>
     <string name="clipboard_history_title">Ιστορικό προχείρου</string>
+    <string name="clipboard_image_not_accepted">Αυτό το πεδίο δεν δέχεται εικόνες. Η εικόνα αντιγράφηκε στο πρόχειρο.</string>
+    <string name="clipboard_image_row">Εικόνα</string>
+    <string name="clipboard_images_summary">Αποθήκευση των εικόνων που αντιγράφετε στο πρόχειρο</string>
+    <string name="clipboard_images_title">Εικόνες προχείρου</string>
     <string name="clipboard_link_previews_summary">Εμφάνιση τίτλου και εικόνας για αντιγραμμένους συνδέσμους. Χρησιμοποιεί το διαδίκτυο.</string>
     <string name="clipboard_link_previews_title">Προεπισκοπήσεις συνδέσμων</string>
     <string name="clipboard_menu_copy">Αντιγραφή</string>

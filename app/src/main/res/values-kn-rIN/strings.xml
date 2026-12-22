@@ -379,6 +379,10 @@
     <string name="clipboard_empty_user_hint">ಕ್ಲಿಪ್‌ಬೋರ್ಡ್‌ಗೆ ಸೇರಿಸಲು ವಿಷಯವನ್ನು ನಕಲಿಸಿ</string>
     <string name="clipboard_history_summary">ನೀವು ನಕಲಿಸಿದ್ದನ್ನು ಮತ್ತೆ ಅಂಟಿಸಲು ಇಟ್ಟುಕೊಳ್ಳಿ</string>
     <string name="clipboard_history_title">ಕ್ಲಿಪ್‌ಬೋರ್ಡ್ ಇತಿಹಾಸ</string>
+    <string name="clipboard_image_not_accepted">ಈ ಕ್ಷೇತ್ರವು ಚಿತ್ರಗಳನ್ನು ಸ್ವೀಕರಿಸುವುದಿಲ್ಲ. ಚಿತ್ರವನ್ನು ಕ್ಲಿಪ್‌ಬೋರ್ಡ್‌ಗೆ ನಕಲಿಸಲಾಗಿದೆ.</string>
+    <string name="clipboard_image_row">ಚಿತ್ರ</string>
+    <string name="clipboard_images_summary">ನಕಲಿಸಿದ ಚಿತ್ರಗಳನ್ನು ಕ್ಲಿಪ್‌ಬೋರ್ಡ್‌ನಲ್ಲಿ ಸಂಗ್ರಹಿಸಿ</string>
+    <string name="clipboard_images_title">ಕ್ಲಿಪ್‌ಬೋರ್ಡ್ ಚಿತ್ರಗಳು</string>
     <string name="clipboard_link_previews_summary">ನಕಲಿಸಿದ ವೆಬ್ ಲಿಂಕ್‌ಗಳಿಗೆ ಶೀರ್ಷಿಕೆ ಮತ್ತು ಚಿತ್ರ ತೋರಿಸಿ. ಇಂಟರ್ನೆಟ್ ಬಳಸುತ್ತದೆ.</string>
     <string name="clipboard_link_previews_title">ಲಿಂಕ್ ಪೂರ್ವವೀಕ್ಷಣೆಗಳು</string>
     <string name="clipboard_menu_copy">ನಕಲಿಸು</string>

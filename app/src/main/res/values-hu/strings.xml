@@ -379,6 +379,10 @@
     <string name="clipboard_empty_user_hint">Tartalom másolása vágólaphoz adás céljából</string>
     <string name="clipboard_history_summary">A másolt tartalom megőrzése, hogy újra beilleszthesse</string>
     <string name="clipboard_history_title">Vágólap-előzmények</string>
+    <string name="clipboard_image_not_accepted">Ez a mező nem fogad képeket. A kép a vágólapra másolva.</string>
+    <string name="clipboard_image_row">Kép</string>
+    <string name="clipboard_images_summary">A másolt képek tárolása a vágólapon</string>
+    <string name="clipboard_images_title">Vágólapon lévő képek</string>
     <string name="clipboard_link_previews_summary">Cím és kép megjelenítése a másolt webes linkekhez. Internetet használ.</string>
     <string name="clipboard_link_previews_title">Linkelőnézetek</string>
     <string name="clipboard_menu_copy">Másolás</string>

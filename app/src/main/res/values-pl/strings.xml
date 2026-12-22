@@ -379,6 +379,10 @@
     <string name="clipboard_empty_user_hint">Skopiuj treść, by dodać ją do schowka</string>
     <string name="clipboard_history_summary">Zachowuj skopiowane treści, aby można je było ponownie wkleić</string>
     <string name="clipboard_history_title">Historia schowka</string>
+    <string name="clipboard_image_not_accepted">To pole nie przyjmuje obrazów. Obraz skopiowano do schowka.</string>
+    <string name="clipboard_image_row">Obraz</string>
+    <string name="clipboard_images_summary">Przechowuj skopiowane obrazy w schowku</string>
+    <string name="clipboard_images_title">Obrazy w schowku</string>
     <string name="clipboard_link_previews_summary">Pokazuj tytuł i obraz skopiowanych linków. Korzysta z internetu.</string>
     <string name="clipboard_link_previews_title">Podgląd linków</string>
     <string name="clipboard_menu_copy">Kopiuj</string>

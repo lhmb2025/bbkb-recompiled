@@ -379,6 +379,10 @@
     <string name="clipboard_empty_user_hint">கிளிப்போர்டில் சேர்க்க உள்ளடக்கத்தை நகலெடுக்கவும்</string>
     <string name="clipboard_history_summary">நீங்கள் நகலெடுத்தவற்றை மீண்டும் ஒட்ட வைத்திருக்கும்</string>
     <string name="clipboard_history_title">கிளிப்போர்டு வரலாறு</string>
+    <string name="clipboard_image_not_accepted">இந்தப் புலம் படங்களை ஏற்காது. படம் கிளிப்போர்டுக்கு நகலெடுக்கப்பட்டது.</string>
+    <string name="clipboard_image_row">படம்</string>
+    <string name="clipboard_images_summary">நகலெடுத்த படங்களைக் கிளிப்போர்டில் சேமிக்கும்</string>
+    <string name="clipboard_images_title">கிளிப்போர்டு படங்கள்</string>
     <string name="clipboard_link_previews_summary">நகலெடுத்த இணைய இணைப்புகளுக்குத் தலைப்பையும் படத்தையும் காட்டும். இணையத்தைப் பயன்படுத்தும்.</string>
     <string name="clipboard_link_previews_title">இணைப்பு மாதிரிக்காட்சிகள்</string>
     <string name="clipboard_menu_copy">நகலெடு</string>

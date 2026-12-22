@@ -109,7 +109,12 @@ class ClipboardHistoryStore private constructor(
                 for (entry in entries) {
                     w.beginObject()
                     w.name("id").value(entry.id)
-                    w.name("text").value(entry.text)
+                    // An image row has no "text", so a version without image rows drops it.
+                    if (entry.imageFile != null) {
+                        w.name("image").value(entry.imageFile)
+                    } else {
+                        w.name("text").value(entry.text)
+                    }
                     if (entry.label != null) w.name("label").value(entry.label)
                     w.name("mime").value(entry.mime)
                     w.name("createdAt").value(entry.createdAtMs)
@@ -145,7 +150,9 @@ class ClipboardHistoryStore private constructor(
 
         private fun JSONObject.toEntry(): ClipEntry? {
             val id = longOrNull("id") ?: return null
-            val text = stringOrNull("text") ?: return null
+            val image = stringOrNull("image")
+            if (image != null && !ClipboardImageStore.isValidName(image)) return null
+            val text = if (image != null) "" else stringOrNull("text") ?: return null
             val createdAt = longOrNull("createdAt") ?: return null
             val pinned = booleanOrNull("pinned") ?: false
             return ClipEntry(
@@ -156,6 +163,7 @@ class ClipboardHistoryStore private constructor(
                 createdAtMs = createdAt,
                 isPinned = pinned,
                 pinnedAtMs = if (pinned) longOrNull("pinnedAt") ?: createdAt else 0L,
+                imageFile = image,
             )
         }
 

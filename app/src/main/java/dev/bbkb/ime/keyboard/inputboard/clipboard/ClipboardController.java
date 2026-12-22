@@ -1,7 +1,13 @@
 package dev.bbkb.ime.keyboard.inputboard.clipboard;
 
+import android.content.ClipDescription;
 import android.content.Context;
 import android.view.View;
+import android.view.inputmethod.EditorInfo;
+import android.view.inputmethod.InputContentInfo;
+
+import androidx.annotation.Nullable;
+import androidx.core.view.inputmethod.EditorInfoCompat;
 
 import dev.bbkb.ime.R;
 import dev.bbkb.ime.core.BlackBerryIME;
@@ -128,6 +134,28 @@ public class ClipboardController extends AbstractBoardController<ClipboardContro
         if (this.ime != null) {
             this.ime.getInputLogic().pasteText(text);
         }
+    }
+
+    @Override
+    public boolean onPasteImage(ClipEntry entry) {
+        if (this.ime == null || !acceptsImage(this.ime.getCurrentInputEditorInfo(), entry.getMime())) {
+            return false;
+        }
+        return this.ime.getInputLogic().pasteContent(new InputContentInfo(
+                this.mHistoryManager.handOutImage(entry), ClipboardHistoryManager.imageDescription(entry)));
+    }
+
+    /** Whether the field listed a type (wildcards allowed) that covers {@code mime}. */
+    static boolean acceptsImage(@Nullable EditorInfo editorInfo, String mime) {
+        if (editorInfo == null) {
+            return false;
+        }
+        for (String accepted : EditorInfoCompat.getContentMimeTypes(editorInfo)) {
+            if (ClipDescription.compareMimeTypes(mime, accepted)) {
+                return true;
+            }
+        }
+        return false;
     }
 
     @Override

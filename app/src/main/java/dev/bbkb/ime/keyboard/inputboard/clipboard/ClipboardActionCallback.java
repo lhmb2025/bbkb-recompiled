@@ -5,7 +5,7 @@ package dev.bbkb.ime.keyboard.inputboard.clipboard;
  * row menu ("Show full text" stays in the list). Main thread.
  */
 interface ClipboardActionCallback {
-    /** Insert the row's text into the field; the system clipboard is left as it is. */
+    /** Insert the row's text or image into the field; the system clipboard is left as it is. */
     void onPasteClip(ClipEntry entry);
 
     void onCopyClip(ClipEntry entry);

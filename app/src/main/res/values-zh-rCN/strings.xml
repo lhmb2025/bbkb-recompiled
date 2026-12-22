@@ -379,6 +379,10 @@
     <string name="clipboard_empty_user_hint">复制内容以添加到剪贴板</string>
     <string name="clipboard_history_summary">保留您复制的内容，以便再次粘贴</string>
     <string name="clipboard_history_title">剪贴板历史记录</string>
+    <string name="clipboard_image_not_accepted">此输入框不接受图片。图片已复制到剪贴板。</string>
+    <string name="clipboard_image_row">图片</string>
+    <string name="clipboard_images_summary">将复制的图片存储在剪贴板中</string>
+    <string name="clipboard_images_title">剪贴板图片</string>
     <string name="clipboard_link_previews_summary">为复制的网页链接显示标题和图片。会使用互联网。</string>
     <string name="clipboard_link_previews_title">链接预览</string>
     <string name="clipboard_menu_copy">复制</string>

@@ -379,6 +379,10 @@
     <string name="clipboard_empty_user_hint">Cóipeáil ábhar chun é a chur leis an ngearrthaisce</string>
     <string name="clipboard_history_summary">Coinnigh a gcóipeálann tú ionas gur féidir leat é a ghreamú arís</string>
     <string name="clipboard_history_title">Stair na gearrthaisce</string>
+    <string name="clipboard_image_not_accepted">Ní ghlacann an réimse seo le híomhánna. Cóipeáladh an íomhá chuig an ngearrthaisce.</string>
+    <string name="clipboard_image_row">Íomhá</string>
+    <string name="clipboard_images_summary">Stóráil íomhánna cóipeáilte sa ghearrthaisce</string>
+    <string name="clipboard_images_title">Íomhánna na gearrthaisce</string>
     <string name="clipboard_link_previews_summary">Taispeáin teideal agus pictiúr do naisc ghréasáin chóipeáilte. Úsáideann sé an t-idirlíon.</string>
     <string name="clipboard_link_previews_title">Réamhamhairc nasc</string>
     <string name="clipboard_menu_copy">Cóipeáil</string>

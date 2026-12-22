@@ -237,6 +237,7 @@ object SettingsSearchIndex {
         // Typing & input: Clipboard (rows live on Auxiliary input)
         SearchableSetting(R.string.clipboard_history_title, "clipboard history copy paste clips keep save remember", SettingsRoute.AuxiliaryInput.route, TYPING, "pref_clipboard_history_enabled"),
         SearchableSetting(R.string.clipboard_retention_title, "clipboard retention expire delete keep clips hour day week time", SettingsRoute.AuxiliaryInput.route, TYPING, "pref_clipboard_retention"),
+        SearchableSetting(R.string.clipboard_images_title, "clipboard images pictures photos screenshots copy paste", SettingsRoute.AuxiliaryInput.route, TYPING, "pref_clipboard_images"),
         SearchableSetting(R.string.clipboard_link_previews_title, "clipboard link preview url web page thumbnail title network", SettingsRoute.AuxiliaryInput.route, TYPING, "pref_clipboard_link_previews"),
 
         // Suggestion & correction: Suggestions

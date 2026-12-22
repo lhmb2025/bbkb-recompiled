@@ -1,7 +1,9 @@
 package dev.bbkb.ime.keyboard.inputboard.clipboard;
 
+import android.content.ClipData;
 import android.content.Context;
 import android.content.Intent;
+import android.net.Uri;
 import android.os.Build;
 import android.util.AttributeSet;
 import android.view.LayoutInflater;
@@ -43,10 +45,15 @@ public class ClipboardView extends RelativeLayout implements ClipboardHistoryMan
 
     private ClipboardAdapter adapter;
 
+    private ClipboardThumbnails thumbnails;
+
 
     public interface OnPasteListener {
         /** Insert {@code text} into the focused field. */
         void onPaste(CharSequence text);
+
+        /** Insert an image row into the focused field; false if the field takes no such image. */
+        boolean onPasteImage(ClipEntry entry);
     }
 
     public ClipboardView(Context context, AttributeSet attributeSet) {
@@ -219,12 +226,17 @@ public class ClipboardView extends RelativeLayout implements ClipboardHistoryMan
         this.adapter.submitList(items);
         // Drop previews of rows that are gone.
         Set<Long> ids = new HashSet<>();
+        Set<String> images = new HashSet<>();
         for (ClipboardItem item : items) {
             if (item.entry != null) {
                 ids.add(item.entry.getId());
+                if (item.entry.isImage()) {
+                    images.add(item.entry.getImageFile());
+                }
             }
         }
         this.adapter.getImageProvider().retainOnly(ids);
+        this.thumbnails.retainOnly(images);
         updateEmptyState();
     }
 
@@ -232,6 +244,9 @@ public class ClipboardView extends RelativeLayout implements ClipboardHistoryMan
         this.clipboardHistoryManager = historyManager;
         this.adapter = new ClipboardAdapter(context, ClipboardWebImageProvider.create(context));
         this.adapter.setActionCallback(this);
+        this.thumbnails = ClipboardThumbnails.create(historyManager.getImageStore(),
+                Math.round(ClipboardAdapter.IMAGE_SIZE_DP * getResources().getDisplayMetrics().density));
+        this.adapter.setThumbnails(this.thumbnails);
         this.recyclerView.setAdapter(this.adapter);
         this.clipboardHistoryManager.addHistoryChangedListener(this);
         onHistoryChanged();
@@ -244,7 +259,13 @@ public class ClipboardView extends RelativeLayout implements ClipboardHistoryMan
     @Override
     public void onPasteClip(ClipEntry entry) {
         if (this.keyboardDelegate != null) {
-            this.keyboardDelegate.onPaste(entry.getText());
+            if (!entry.isImage()) {
+                this.keyboardDelegate.onPaste(entry.getText());
+            } else if (!this.keyboardDelegate.onPasteImage(entry)) {
+                // The app may still take it from its own Paste command.
+                this.clipboardHistoryManager.copyToSystemClipboard(entry);
+                this.adapter.showImageNotAccepted(entry.getId());
+            }
         }
         AudioAndHapticFeedbackManager.getInstance().performAudioAndHapticFeedback(-1, this);
     }
@@ -272,8 +293,17 @@ public class ClipboardView extends RelativeLayout implements ClipboardHistoryMan
     public void onShareClip(ClipEntry entry) {
         Intent intent = new Intent();
         intent.setAction(Intent.ACTION_SEND);
-        intent.putExtra(Intent.EXTRA_TEXT, entry.getText());
-        intent.setType("text/plain");
+        if (entry.isImage()) {
+            Uri uri = this.clipboardHistoryManager.handOutImage(entry);
+            intent.putExtra(Intent.EXTRA_STREAM, uri);
+            intent.setType(entry.getMime());
+            // The read grant covers what is in the ClipData, not the extra.
+            intent.setClipData(new ClipData(ClipboardHistoryManager.imageDescription(entry), new ClipData.Item(uri)));
+            intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+        } else {
+            intent.putExtra(Intent.EXTRA_TEXT, entry.getText());
+            intent.setType("text/plain");
+        }
         intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
         this.context.startActivity(Intent.createChooser(intent, getResources().getText(R.string.send_to)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
     }
@@ -288,10 +318,11 @@ public class ClipboardView extends RelativeLayout implements ClipboardHistoryMan
                 this.clipboardHistoryManager.getHistory().isEmpty() ? View.VISIBLE : View.GONE);
     }
 
-    /** Cancels link-preview fetches; call when this view is replaced or destroyed. */
+    /** Cancels link-preview fetches and thumbnail decodes; call when this view is replaced or destroyed. */
     public void release() {
         if (this.adapter != null) {
             this.adapter.getImageProvider().release();
+            this.thumbnails.release();
         }
     }
 }

@@ -379,6 +379,10 @@
     <string name="clipboard_empty_user_hint">Salin kandungan untuk menambahkannya ke papan keratan</string>
     <string name="clipboard_history_summary">Simpan perkara yang anda salin supaya boleh ditampal semula</string>
     <string name="clipboard_history_title">Sejarah papan keratan</string>
+    <string name="clipboard_image_not_accepted">Medan ini tidak menerima imej. Imej disalin ke papan keratan.</string>
+    <string name="clipboard_image_row">Imej</string>
+    <string name="clipboard_images_summary">Simpan imej yang disalin dalam papan keratan</string>
+    <string name="clipboard_images_title">Imej papan keratan</string>
     <string name="clipboard_link_previews_summary">Tunjukkan tajuk dan gambar bagi pautan web yang disalin. Menggunakan Internet.</string>
     <string name="clipboard_link_previews_title">Pratonton pautan</string>
     <string name="clipboard_menu_copy">Salin</string>

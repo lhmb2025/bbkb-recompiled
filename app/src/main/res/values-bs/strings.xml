@@ -379,6 +379,10 @@
     <string name="clipboard_empty_user_hint">Kopirajte sadržaj da biste ga dodali u međuspremnik</string>
     <string name="clipboard_history_summary">Čuvajte ono što kopirate kako biste to ponovo mogli zalijepiti</string>
     <string name="clipboard_history_title">Historija međuspremnika</string>
+    <string name="clipboard_image_not_accepted">Ovo polje ne prihvata slike. Slika je kopirana u međuspremnik.</string>
+    <string name="clipboard_image_row">Slika</string>
+    <string name="clipboard_images_summary">Pohranite kopirane slike u međuspremnik</string>
+    <string name="clipboard_images_title">Slike u međuspremniku</string>
     <string name="clipboard_link_previews_summary">Prikaži naslov i sliku za kopirane web linkove. Koristi internet.</string>
     <string name="clipboard_link_previews_title">Pregledi linkova</string>
     <string name="clipboard_menu_copy">Kopiraj</string>

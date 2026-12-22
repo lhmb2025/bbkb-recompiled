@@ -379,6 +379,10 @@
     <string name="clipboard_empty_user_hint">نسخ المحتوى لإضافته في الحافظة</string>
     <string name="clipboard_history_summary">الاحتفاظ بما تنسخه لتتمكن من لصقه مجددًا</string>
     <string name="clipboard_history_title">سجل الحافظة</string>
+    <string name="clipboard_image_not_accepted">لا يقبل هذا الحقل الصور. تم نسخ الصورة إلى الحافظة.</string>
+    <string name="clipboard_image_row">صورة</string>
+    <string name="clipboard_images_summary">تخزين الصور المنسوخة في الحافظة</string>
+    <string name="clipboard_images_title">صور الحافظة</string>
     <string name="clipboard_link_previews_summary">عرض عنوان وصورة لروابط الويب المنسوخة. يستخدم الإنترنت.</string>
     <string name="clipboard_link_previews_title">معاينات الروابط</string>
     <string name="clipboard_menu_copy">نسخ</string>

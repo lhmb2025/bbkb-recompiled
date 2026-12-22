@@ -379,6 +379,10 @@
     <string name="clipboard_empty_user_hint">ចម្លងមាតិកាដើម្បីបន្ថែមវាទៅក្ដារតម្បៀតខ្ទាស់</string>
     <string name="clipboard_history_summary">រក្សាទុកអ្វីដែលអ្នកចម្លង ដើម្បីអាចបិទភ្ជាប់ម្ដងទៀត</string>
     <string name="clipboard_history_title">ប្រវត្តិក្ដារតម្បៀតខ្ទាស់</string>
+    <string name="clipboard_image_not_accepted">ប្រអប់នេះមិនទទួលរូបភាពទេ។ បានចម្លងរូបភាពទៅក្ដារតម្បៀតខ្ទាស់។</string>
+    <string name="clipboard_image_row">រូបភាព</string>
+    <string name="clipboard_images_summary">រក្សាទុករូបភាពដែលបានចម្លងក្នុងក្ដារតម្បៀតខ្ទាស់</string>
+    <string name="clipboard_images_title">រូបភាពក្នុងក្ដារតម្បៀតខ្ទាស់</string>
     <string name="clipboard_link_previews_summary">បង្ហាញចំណងជើង និងរូបភាពសម្រាប់តំណបណ្ដាញដែលបានចម្លង។ ប្រើអ៊ីនធឺណិត។</string>
     <string name="clipboard_link_previews_title">ការមើលតំណជាមុន</string>
     <string name="clipboard_menu_copy">ចម្លង</string>

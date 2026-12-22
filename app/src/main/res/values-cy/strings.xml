@@ -379,6 +379,10 @@
     <string name="clipboard_empty_user_hint">Copïwch gynnwys i\'w ychwanegu at y clipfwrdd</string>
     <string name="clipboard_history_summary">Cadw\'r hyn rydych chi\'n ei gopïo er mwyn ei ludo eto</string>
     <string name="clipboard_history_title">Hanes y clipfwrdd</string>
+    <string name="clipboard_image_not_accepted">Nid yw\'r maes hwn yn derbyn delweddau. Copïwyd y ddelwedd i\'r clipfwrdd.</string>
+    <string name="clipboard_image_row">Delwedd</string>
+    <string name="clipboard_images_summary">Storio delweddau wedi\'u copïo yn y clipfwrdd</string>
+    <string name="clipboard_images_title">Delweddau\'r clipfwrdd</string>
     <string name="clipboard_link_previews_summary">Dangos teitl a llun ar gyfer dolenni gwe wedi\'u copïo. Mae\'n defnyddio\'r rhyngrwyd.</string>
     <string name="clipboard_link_previews_title">Rhagolwg dolenni</string>
     <string name="clipboard_menu_copy">Copïo</string>

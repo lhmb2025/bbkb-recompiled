@@ -379,6 +379,10 @@
     <string name="clipboard_empty_user_hint">Salin konten untuk ditambahkan ke clipboard</string>
     <string name="clipboard_history_summary">Simpan yang Anda salin agar dapat ditempel lagi</string>
     <string name="clipboard_history_title">Histori clipboard</string>
+    <string name="clipboard_image_not_accepted">Kolom ini tidak menerima gambar. Gambar disalin ke clipboard.</string>
+    <string name="clipboard_image_row">Gambar</string>
+    <string name="clipboard_images_summary">Simpan gambar yang disalin di clipboard</string>
+    <string name="clipboard_images_title">Gambar clipboard</string>
     <string name="clipboard_link_previews_summary">Tampilkan judul dan gambar untuk link web yang disalin. Menggunakan internet.</string>
     <string name="clipboard_link_previews_title">Pratinjau link</string>
     <string name="clipboard_menu_copy">Salin</string>

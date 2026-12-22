@@ -379,6 +379,10 @@
     <string name="clipboard_empty_user_hint">Копирайте съдържание, за да го добавите в клипборда</string>
     <string name="clipboard_history_summary">Запазване на копираното, за да можете да го поставите отново</string>
     <string name="clipboard_history_title">История на клипборда</string>
+    <string name="clipboard_image_not_accepted">Това поле не приема изображения. Изображението е копирано в клипборда.</string>
+    <string name="clipboard_image_row">Изображение</string>
+    <string name="clipboard_images_summary">Съхраняване на копираните изображения в клипборда</string>
+    <string name="clipboard_images_title">Изображения в клипборда</string>
     <string name="clipboard_link_previews_summary">Показване на заглавие и изображение за копирани уеб връзки. Използва интернет.</string>
     <string name="clipboard_link_previews_title">Визуализации на връзки</string>
     <string name="clipboard_menu_copy">Копиране</string>

@@ -1,6 +1,7 @@
 package dev.bbkb.ime.keyboard.inputboard.clipboard
 
 import android.content.Context
+import android.os.Looper
 import android.view.ContextThemeWrapper
 import android.view.View
 import android.widget.TextView
@@ -18,7 +19,9 @@ import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
+import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
+import java.time.Duration
 
 /**
  * The clipboard list: a tap pastes; long-press and the overflow button open the same menu, whose actions reach
@@ -89,6 +92,22 @@ class ClipboardRowMenuTest {
         (0 until menu.menu.size()).map { menu.menu.getItem(it).title.toString() }
 
     private fun str(id: Int) = context.getString(id)
+
+    @Test
+    fun anImageRowSaysForAMomentThatTheFieldDidNotTakeIt() {
+        val board = board(recent = listOf(ClipEntry(1, "", null, "image/png", 1_000L, imageFile = "x")))
+        fun text(): String {
+            board.relayout()
+            return board.row(0).dataTextView.text.toString()
+        }
+        assertEquals(str(R.string.clipboard_image_row), text())
+
+        board.adapter.showImageNotAccepted(1)
+        assertEquals(str(R.string.clipboard_image_not_accepted), text())
+
+        shadowOf(Looper.getMainLooper()).idleFor(Duration.ofSeconds(5))
+        assertEquals(str(R.string.clipboard_image_row), text())
+    }
 
     @Test
     fun theActionsFollowTheRowsState() {

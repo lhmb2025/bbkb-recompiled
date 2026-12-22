@@ -379,6 +379,10 @@
     <string name="clipboard_empty_user_hint">क्लिपबोर्डमध्ये जोडण्यासाठी आशय कॉपी करा</string>
     <string name="clipboard_history_summary">तुम्ही कॉपी केलेले पुन्हा पेस्ट करण्यासाठी ठेवा</string>
     <string name="clipboard_history_title">क्लिपबोर्ड इतिहास</string>
+    <string name="clipboard_image_not_accepted">हे फील्ड चित्रे स्वीकारत नाही. चित्र क्लिपबोर्डवर कॉपी केले.</string>
+    <string name="clipboard_image_row">चित्र</string>
+    <string name="clipboard_images_summary">कॉपी केलेली चित्रे क्लिपबोर्डवर स्टोअर करा</string>
+    <string name="clipboard_images_title">क्लिपबोर्डवरील चित्रे</string>
     <string name="clipboard_link_previews_summary">कॉपी केलेल्या वेब लिंकचे शीर्षक आणि चित्र दाखवा. इंटरनेट वापरते.</string>
     <string name="clipboard_link_previews_title">लिंक पूर्वावलोकने</string>
     <string name="clipboard_menu_copy">कॉपी</string>

@@ -379,6 +379,10 @@
     <string name="clipboard_empty_user_hint">ສຳເນົາເນື້ອຫາເພື່ອເພີ່ມເຂົ້າໃນຄລິບບອດ</string>
     <string name="clipboard_history_summary">ເກັບສິ່ງທີ່ທ່ານສຳເນົາໄວ້ ເພື່ອໃຫ້ວາງໄດ້ອີກ</string>
     <string name="clipboard_history_title">ປະຫວັດຄລິບບອດ</string>
+    <string name="clipboard_image_not_accepted">ຊ່ອງນີ້ບໍ່ຮັບຮູບພາບ. ສຳເນົາຮູບພາບໃສ່ຄລິບບອດແລ້ວ.</string>
+    <string name="clipboard_image_row">ຮູບພາບ</string>
+    <string name="clipboard_images_summary">ເກັບຮູບພາບທີ່ສຳເນົາໄວ້ໃນຄລິບບອດ</string>
+    <string name="clipboard_images_title">ຮູບພາບໃນຄລິບບອດ</string>
     <string name="clipboard_link_previews_summary">ສະແດງຫົວຂໍ້ ແລະ ຮູບພາບສຳລັບລິ້ງເວັບທີ່ສຳເນົາ. ໃຊ້ອິນເຕີເນັດ.</string>
     <string name="clipboard_link_previews_title">ຕົວຢ່າງລິ້ງ</string>
     <string name="clipboard_menu_copy">ສຳເນົາ</string>

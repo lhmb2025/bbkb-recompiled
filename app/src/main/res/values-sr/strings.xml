@@ -379,6 +379,10 @@
     <string name="clipboard_empty_user_hint">Копирајте садржај да бисте га додали у привремену меморију</string>
     <string name="clipboard_history_summary">Чување копираног садржаја ради поновног лепљења</string>
     <string name="clipboard_history_title">Историја привремене меморије</string>
+    <string name="clipboard_image_not_accepted">Ово поље не прихвата слике. Слика је копирана у привремену меморију.</string>
+    <string name="clipboard_image_row">Слика</string>
+    <string name="clipboard_images_summary">Чување копираних слика у привременој меморији</string>
+    <string name="clipboard_images_title">Слике у привременој меморији</string>
     <string name="clipboard_link_previews_summary">Прикажи наслов и слику за копиране веб-линкове. Користи интернет.</string>
     <string name="clipboard_link_previews_title">Прегледи линкова</string>
     <string name="clipboard_menu_copy">Копирај</string>

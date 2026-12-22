@@ -379,6 +379,10 @@
     <string name="clipboard_empty_user_hint">Copia contido para engadilo ao portapapeis</string>
     <string name="clipboard_history_summary">Garda o que copias para poder pegalo de novo</string>
     <string name="clipboard_history_title">Historial do portapapeis</string>
+    <string name="clipboard_image_not_accepted">Este campo non admite imaxes. A imaxe copiouse no portapapeis.</string>
+    <string name="clipboard_image_row">Imaxe</string>
+    <string name="clipboard_images_summary">Garda as imaxes copiadas no portapapeis</string>
+    <string name="clipboard_images_title">Imaxes do portapapeis</string>
     <string name="clipboard_link_previews_summary">Mostra un título e unha imaxe das ligazóns web copiadas. Usa Internet.</string>
     <string name="clipboard_link_previews_title">Vistas previas de ligazóns</string>
     <string name="clipboard_menu_copy">Copiar</string>

@@ -379,6 +379,10 @@
     <string name="clipboard_empty_user_hint">Sao chép nội dung để thêm vào vùng đệm</string>
     <string name="clipboard_history_summary">Lưu nội dung bạn sao chép để có thể dán lại</string>
     <string name="clipboard_history_title">Lịch sử bộ nhớ đệm</string>
+    <string name="clipboard_image_not_accepted">Trường này không nhận hình ảnh. Đã sao chép hình ảnh vào bảng nhớ tạm.</string>
+    <string name="clipboard_image_row">Hình ảnh</string>
+    <string name="clipboard_images_summary">Lưu trữ hình ảnh đã sao chép trong bảng nhớ tạm</string>
+    <string name="clipboard_images_title">Hình ảnh trong bảng nhớ tạm</string>
     <string name="clipboard_link_previews_summary">Hiển thị tiêu đề và hình ảnh cho các đường liên kết web đã sao chép. Sử dụng Internet.</string>
     <string name="clipboard_link_previews_title">Xem trước đường liên kết</string>
     <string name="clipboard_menu_copy">Sao chép</string>

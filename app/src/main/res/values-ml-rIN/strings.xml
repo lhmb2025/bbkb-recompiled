@@ -379,6 +379,10 @@
     <string name="clipboard_empty_user_hint">ക്ലിപ്പ്ബോർഡിൽ ചേർക്കാൻ ഉള്ളടക്കം പകർത്തുക</string>
     <string name="clipboard_history_summary">നിങ്ങൾ പകർത്തുന്നത് വീണ്ടും ഒട്ടിക്കാൻ സൂക്ഷിക്കുക</string>
     <string name="clipboard_history_title">ക്ലിപ്പ്ബോർഡ് ചരിത്രം</string>
+    <string name="clipboard_image_not_accepted">ഈ ഫീൽഡ് ചിത്രങ്ങൾ സ്വീകരിക്കില്ല. ചിത്രം ക്ലിപ്പ്ബോർഡിലേക്ക് പകർത്തി.</string>
+    <string name="clipboard_image_row">ചിത്രം</string>
+    <string name="clipboard_images_summary">പകർത്തിയ ചിത്രങ്ങൾ ക്ലിപ്പ്ബോർഡിൽ സൂക്ഷിക്കുക</string>
+    <string name="clipboard_images_title">ക്ലിപ്പ്ബോർഡ് ചിത്രങ്ങൾ</string>
     <string name="clipboard_link_previews_summary">പകർത്തിയ വെബ് ലിങ്കുകൾക്ക് ശീർഷകവും ചിത്രവും കാണിക്കുക. ഇന്റർനെറ്റ് ഉപയോഗിക്കുന്നു.</string>
     <string name="clipboard_link_previews_title">ലിങ്ക് പ്രിവ്യൂകൾ</string>
     <string name="clipboard_menu_copy">പകർത്തുക</string>
