@@ -909,7 +909,11 @@ public final class KeyboardSwitcher implements SymbolPageProvider, KeyboardLayou
         // The bar is left as it is: the Sym board comes up under whichever bar is showing.
         transitions().apply(KeyboardTransition.switchLayout(KeyboardTransition.Layout.SYMBOL));
         if (this.slideboardManager != null) {
-            this.slideboardManager.showNumericPanel();
+            if (ThreeRowKeypad.isThisPhone()) {
+                this.slideboardManager.show();
+            } else {
+                this.slideboardManager.showNumericPanel();
+            }
         }
         if (isCustomPage) {
             this.keyboardBuilder.setCustomSymbolPage(customSymbolPage);
@@ -1183,6 +1187,12 @@ public final class KeyboardSwitcher implements SymbolPageProvider, KeyboardLayou
     public boolean shouldCapitalizeAfterSpace() {
         MainKeyboardView mainKeyboardViewM6790T = getMainKeyboardView();
         return mainKeyboardViewM6790T != null && mainKeyboardViewM6790T.isInDoubleTapShiftKeyTimeout();
+    }
+
+    @Override
+    public boolean isThreeRowKeypadShowing() {
+        final Keyboard keyboard = getCurrentKeyboard();
+        return keyboard != null && ThreeRowKeypad.draws(keyboard.mId.mElementId);
     }
 
     /**
@@ -1632,9 +1642,6 @@ public final class KeyboardSwitcher implements SymbolPageProvider, KeyboardLayou
 
     @Override // KeyCharacterInterpreter
     public KeyCharacterResult.Interpretation interpretKeyCharacter(KeyEvent keyEvent, int metaState) {
-        int iM6232c;
-        String strM7448e;
-        int iM6596a;
         if (!dev.bbkb.ime.core.device.detection.KeyEventDeviceClassifier.getInstance().isPhysicalKeyboardEvent(keyEvent)) {
             return null;
         }
@@ -1650,31 +1657,24 @@ public final class KeyboardSwitcher implements SymbolPageProvider, KeyboardLayou
                     + " key=" + (keyM6798a == null ? "null" : ("code=" + keyM6798a.getCode() + " active=" + keyM6798a.isActive() + " label=" + keyM6798a.getLabel())));
         }
         if (keyM6798a != null && keyM6798a.isActive()) {
-            MoreKeySpec c1065xM6228b = keyM6798a.getKeySpec();
-            if (c1065xM6228b != null && c1065xM6228b.getOutputText() != null) {
-                iM6232c = -4;
-                strM7448e = c1065xM6228b.getOutputText();
-            } else {
-                iM6232c = keyM6798a.getCode();
-                strM7448e = null;
-            }
-        } else {
-            Keyboard c0965eM6834l = getCurrentKeyboard();
-            if (c0965eM6834l == null || !this.keyboardState.wasSymbolEnteredFromAlphabet() || (iM6596a = c0965eM6834l.getNumberForKeyEvent(keyEvent)) == 0) {
-                iM6232c = keyCode;
-                strM7448e = null;
-            } else {
-                iM6232c = iM6596a;
-                strM7448e = null;
-            }
+            return symbolOn(keyM6798a);
         }
-        if (strM7448e != null) {
-            return new KeyCharacterResult.Interpretation(strM7448e);
+        Keyboard keyboard = getCurrentKeyboard();
+        if (keyboard == null || !this.keyboardState.wasSymbolEnteredFromAlphabet()) {
+            return null;
         }
-        if (iM6232c != keyCode) {
-            return new KeyCharacterResult.Interpretation(iM6232c);
+        int number = keyboard.getNumberForKeyEvent(keyEvent);
+        return number == 0 ? null : new KeyCharacterResult.Interpretation(number);
+    }
+
+    /** What a physical key types for the on-screen {@code key} it is matched to. */
+    static KeyCharacterResult.Interpretation symbolOn(Key key) {
+        MoreKeySpec spec = key.getKeySpec();
+        if (spec != null && spec.getOutputText() != null) {
+            return new KeyCharacterResult.Interpretation(spec.getOutputText());
         }
-        return null;
+        // Never compare the code with the key event's key code: '&' and KEYCODE_J are both 38.
+        return new KeyCharacterResult.Interpretation(key.getCode());
     }
 
     public KeyCharacterInterpreter.MetaMask getKeyCharacterMap() {

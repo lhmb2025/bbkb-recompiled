@@ -5,7 +5,7 @@
         <include latin:keyboardLayout="@xml/rowkeys_arabic_functional"/>
         <include latin:keyboardLayout="@xml/rowkeys_supplementalbar_arabic_pkb_3row"/>
         <Key
-            latin:keyStyle="toAlphaKeyStyle"
+            latin:keyStyle="closeSymbolsKeyStyle"
             latin:keyWidth="20%p"/>
     </Row>
 </merge>

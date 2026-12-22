@@ -51,6 +51,9 @@ public final class KeyboardState {
 
     private int switchState = 0;
 
+    /** Symbols opened by ?123 on a three-row keypad: hints and physical keys stay on until ABC. */
+    private static final int ENTRY_THREE_ROW = 4;
+
     private int symbolEntryMethod = 1;
 
     private int vkbSymbolShiftState = 0;
@@ -119,6 +122,9 @@ public final class KeyboardState {
         boolean shouldCapitalizeAfterSpace();
 
         boolean isManualTemporaryUppercase();
+
+        /** Whether a three-row keypad's own layout is up, not the full on-screen keyboard. */
+        boolean isThreeRowKeypadShowing();
 
         /**
          * @param symbolPage the symbol page index
@@ -457,7 +463,27 @@ public final class KeyboardState {
         this.wasShiftLockedBeforeSymbol = false;
     }
 
+    /**
+     * ?123 and ABC on a three-row keypad's own layouts: its symbol pages, typed by touch or by the
+     * matching physical key until ABC, then its punctuation row again.
+     */
+    private void toggleThreeRowSymbols(int autoCapsFlags, int recapitalizeMode) {
+        if (this.currentMode == KeyboardModeState.SYMBOL) {
+            switchToAlphabetFromSymbol(autoCapsFlags, recapitalizeMode);
+            this.switcherCallbacks.onReturnToAlphabetFromSymbol();
+            return;
+        }
+        this.symbolEntryMethod = ENTRY_THREE_ROW;
+        this.wasShiftLockedBeforeSymbol = this.shiftModeTracker.isShiftLocked();
+        setPkbSymbolShiftState(getSymbolShiftStateFromOrder());
+        setPkbSymbolsKeyboard(this.savedSymbolPageIndex, true, isPkbCustomSymbolPage(this.savedSymbolPageIndex));
+    }
+
     private void switchToSymbolFromAlphabet(int autoCapsFlags, int recapitalizeMode) {
+        if (this.switcherCallbacks.isThreeRowKeypadShowing()) {
+            toggleThreeRowSymbols(autoCapsFlags, recapitalizeMode);
+            return;
+        }
         this.symbolEntryMethod = 0;
         if (this.currentMode == KeyboardModeState.SYMBOL) {
             this.savedSymbolPageIndex = this.currentSymbolPageIndex;

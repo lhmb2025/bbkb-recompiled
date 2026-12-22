@@ -36,6 +36,7 @@
         <item name="iconArrowLeftKey">@drawable/ic_auxbar_arrow_left</item>
         <item name="iconArrowRightKey">@drawable/ic_auxbar_arrow_right</item>
         <item name="iconArrowUpKey">@drawable/ic_auxbar_arrow_up</item>
+        <item name="iconCloseSymbolsKey">@drawable/ic_suggestions_arrow_down</item>
         <item name="iconDedicatedShowIbKey">@drawable/ic_key_show_inputboard</item>
         <item name="iconHideKeyboardBigKey">@drawable/ic_key_hide_keyboard</item>
     </style>

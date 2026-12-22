@@ -141,6 +141,8 @@ public class Keyboard {
     }
 
     public boolean isSlideboardEligible() {
+        // The panels are as tall as the full keyboard and would stick out below these rows.
+        if (ThreeRowKeypad.draws(this.mId.mElementId)) return false;
         return (this.mId.passwordInput() || this.mId.isNumberLayout() || this.mId.isPhoneLayout() || this.mId.isDateTimeLayout()) ? false : true;
     }
 

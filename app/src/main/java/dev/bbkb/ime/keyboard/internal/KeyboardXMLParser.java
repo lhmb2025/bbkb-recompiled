@@ -19,6 +19,7 @@ import dev.bbkb.ime.core.locale.SubtypeDisplayNameHelper;
 import dev.bbkb.ime.core.shared.XmlParseUtils;
 import dev.bbkb.ime.keyboard.Key;
 import dev.bbkb.ime.keyboard.Keyboard;
+import dev.bbkb.ime.keyboard.ThreeRowKeypad;
 
 import org.xmlpull.v1.XmlPullParser;
 import org.xmlpull.v1.XmlPullParserException;
@@ -146,6 +147,9 @@ public class KeyboardXMLParser<KP extends KeyboardParams> {
             int i4 = ((kp.mOccupiedHeight - kp.mTopPadding) - kp.mBottomPadding) + kp.mVerticalGap;
             kp.mBaseHeight = i4;
             kp.mDefaultRowHeight = (int) ResourceConfigManager.getFractionOrDimensionOrDefault(typedArrayObtainStyledAttributes, R.styleable.Keyboard_rowHeight, i4, i4 / 4);
+            if (ThreeRowKeypad.draws(kp.mId.mElementId)) {
+                kp.mDefaultRowHeight = ThreeRowKeypad.rowHeight(this.mContext);
+            }
             kp.mMoreKeySpec = KeyVisualAttributes.createIfHasStyleAttributes(typedArrayObtainAttributes);
             kp.mMoreKeysTemplate = typedArrayObtainStyledAttributes.getResourceId(R.styleable.Keyboard_moreKeysTemplate, 0);
             kp.mMaxMoreKeysKeyboardColumn = typedArrayObtainAttributes.getInt(R.styleable.Keyboard_Key_maxMoreKeysColumn, 5);

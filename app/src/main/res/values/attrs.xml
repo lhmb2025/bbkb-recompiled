@@ -244,6 +244,8 @@
     </attr>
     <attr name="iconNumberPadKeyDisabled" format="reference">
     </attr>
+    <attr name="iconCloseSymbolsKey" format="reference">
+    </attr>
     <attr name="iconHideKeyboardBigKey" format="reference">
     </attr>
     <attr name="iconSlideboardSettingsKey" format="reference">
@@ -738,6 +740,7 @@
         <attr name="iconEmojiKey" />
         <attr name="iconEmojiKeyDisabled" />
         <attr name="iconGoKey" />
+        <attr name="iconCloseSymbolsKey" />
         <attr name="iconHideKeyboardBigKey" />
         <attr name="iconSlideboardSettingsKey" />
         <attr name="iconLanguageQuickSwitchKey" />

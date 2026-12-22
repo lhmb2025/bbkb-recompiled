@@ -26,6 +26,8 @@
     <fraction name="config_keyboard_top_padding_holo">1.6%p</fraction>
     <fraction name="config_max_keyboard_height">46%p</fraction>
     <fraction name="config_min_keyboard_height">-55.6%p</fraction>
+    <!-- Of the screen, not the keyboard: each row on a three-row keypad phone -->
+    <fraction name="config_three_row_keypad_row_height">9%p</fraction>
     <fraction name="config_spacer_width_3_column">0%p</fraction>
     <fraction name="config_spacer_width_4_column">0%p</fraction>
     <fraction name="config_spacer_width_9_column">0%p</fraction>

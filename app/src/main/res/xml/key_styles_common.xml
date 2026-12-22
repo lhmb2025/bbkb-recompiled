@@ -126,6 +126,11 @@
         latin:keySpec="!text/keylabel_to_alpha|!code/key_switch_alpha_symbol"
         latin:parentStyle="baseForLayoutSwitchKeyStyle"
         latin:styleName="toAlphaKeyStyle"/>
+    <!-- Three-row keypads: the letters are on the keypad, so this only closes the symbols. -->
+    <key-style
+        latin:keySpec="!icon/close_symbols_key|!code/key_switch_alpha_symbol"
+        latin:parentStyle="baseForLayoutSwitchKeyStyle"
+        latin:styleName="closeSymbolsKeyStyle"/>
     <key-style
         latin:keySpec="!text/keylabel_to_more_symbol|!code/key_symbols_page_switch"
         latin:parentStyle="baseForLayoutSwitchKeyStyle"

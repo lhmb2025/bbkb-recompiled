@@ -157,7 +157,48 @@ class PkbSymbolHoldTest {
         assertFalse(state.isInSymbolMode)
     }
 
+    /** The on-screen ?123 / ABC key, in soft-key order. */
+    private fun tapSwitchKey() {
+        state.onCodeInput(ABC_KEY, false, 0, NO_RECAPITALIZE)
+        state.onInputCodeChanged(ABC_KEY, 0, NO_RECAPITALIZE)
+        state.onSoftwareSymbolCommitted(ABC_KEY, 0, NO_RECAPITALIZE)
+        state.onCodeRelease(ABC_KEY, false, 0, NO_RECAPITALIZE)
+    }
+
+    @Test
+    fun onAThreeRowKeypad_symbolsStayUpForPhysicalKeysOnBothPagesUntilAbc() {
+        fake.threeRowKeypad = true
+        fake.manualTemporaryUppercase = true
+
+        tapSwitchKey()
+        fake.assertCalls(
+            FakeSwitcherCallbacks.Call.OnKeyRelease,
+            FakeSwitcherCallbacks.Call.SetPkbSymbolsKeyboard(0, true, false, 0),
+        )
+        typeSymbol()
+        assertTrue("still typing symbols", state.isInSymbolMode && state.wasSymbolEnteredFromAlphabet())
+
+        fake.clear()
+        state.onCodeInput(PAGE_KEY, false, 0, NO_RECAPITALIZE)
+        state.onCodeRelease(PAGE_KEY, false, 0, NO_RECAPITALIZE)
+        fake.assertCalls(
+            FakeSwitcherCallbacks.Call.OnKeyRelease,
+            FakeSwitcherCallbacks.Call.SetPkbSymbolsKeyboard(1, true, false, 0),
+        )
+        typeSymbol()
+        assertTrue("and on page 2", state.isInSymbolMode && state.wasSymbolEnteredFromAlphabet())
+
+        fake.clear()
+        tapSwitchKey()
+        assertFalse(state.isInSymbolMode)
+        assertFalse("ABC must not bring up the full on-screen keyboard",
+            FakeSwitcherCallbacks.Call.RequestManualShiftOff in fake.calls)
+    }
+
     private companion object {
+        /** `key_symbols_page_switch`: the two-dot key. */
+        const val PAGE_KEY = -15
+
         /** `key_switch_alpha_symbol`: the on-screen ABC / ?123 key. */
         const val ABC_KEY = -3
         const val KEYCODE_A = 29

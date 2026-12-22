@@ -144,6 +144,9 @@ class FakeSwitcherCallbacks : KeyboardState.SwitcherCallbacks {
      */
     var shouldCapitalizeAfterSpace: Boolean = false
 
+    /** Whether a three-row keypad's own layout is up. */
+    var threeRowKeypad: Boolean = false
+
     /** `DeviceProfile.current().hasShiftedSymbolKeyboard()` in production. */
     var manualTemporaryUppercase: Boolean = false
 
@@ -227,6 +230,8 @@ class FakeSwitcherCallbacks : KeyboardState.SwitcherCallbacks {
     }
 
     override fun shouldCapitalizeAfterSpace(): Boolean = shouldCapitalizeAfterSpace
+
+    override fun isThreeRowKeypadShowing(): Boolean = threeRowKeypad
 
     override fun isManualTemporaryUppercase(): Boolean = manualTemporaryUppercase
 

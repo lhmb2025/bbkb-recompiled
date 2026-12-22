@@ -12,7 +12,7 @@
                 <Key
                     latin:keyHintLabel="Z"
                     latin:keyMapScanCode="17"
-                    latin:keySpec="｀"/>
+                    latin:keySpec="`"/>
             </case>
             <default>
                 <Key
@@ -22,51 +22,51 @@
                 <Key
                     latin:keyHintLabel="W"
                     latin:keyMapScanCode="17"
-                    latin:keySpec="｀"/>
+                    latin:keySpec="`"/>
             </default>
         </switch>
         <Key
             latin:keyHintLabel="E"
             latin:keyMapScanCode="18"
-            latin:keySpec=","/>
+            latin:keySpec="["/>
         <Key
             latin:keyHintLabel="R"
             latin:keyMapScanCode="19"
-            latin:keySpec="¤"/>
+            latin:keySpec="]"/>
         <Key
             latin:keyHintLabel="T"
             latin:keyMapScanCode="20"
-            latin:keySpec="["/>
+            latin:keySpec="{"/>
         <switch>
             <case latin:physicalKeypadVariant="qwertz">
                 <Key
                     latin:keyHintLabel="Z"
                     latin:keyMapScanCode="21"
-                    latin:keySpec="]"/>
+                    latin:keySpec="}"/>
             </case>
             <default>
                 <Key
                     latin:keyHintLabel="Y"
                     latin:keyMapScanCode="21"
-                    latin:keySpec="]"/>
+                    latin:keySpec="}"/>
             </default>
         </switch>
         <Key
             latin:keyHintLabel="U"
             latin:keyMapScanCode="22"
-            latin:keySpec="{"/>
+            latin:keySpec="&lt;"/>
         <Key
             latin:keyHintLabel="I"
             latin:keyMapScanCode="23"
-            latin:keySpec="}"/>
+            latin:keySpec="&gt;"/>
         <Key
             latin:keyHintLabel="O"
             latin:keyMapScanCode="24"
-            latin:keySpec="&lt;"/>
+            latin:keySpec="^"/>
         <Key
             latin:keyHintLabel="P"
             latin:keyMapScanCode="25"
-            latin:keySpec="&gt;"/>
+            latin:keySpec="%"/>
     </Row>
     <Row>
         <switch>
@@ -74,47 +74,47 @@
                 <Key
                     latin:keyHintLabel="Q"
                     latin:keyMapScanCode="30"
-                    latin:keySpec="÷"/>
+                    latin:keySpec="_"/>
             </case>
             <default>
                 <Key
                     latin:keyHintLabel="A"
                     latin:keyMapScanCode="30"
-                    latin:keySpec="÷"/>
+                    latin:keySpec="_"/>
             </default>
         </switch>
         <Key
             latin:keyHintLabel="S"
             latin:keyMapScanCode="31"
-            latin:keySpec="±"/>
+            latin:keySpec="÷"/>
         <Key
             latin:keyHintLabel="D"
             latin:keyMapScanCode="32"
-            latin:keySpec="^"/>
+            latin:keySpec="±"/>
         <Key
             latin:keyHintLabel="F"
             latin:keyMapScanCode="33"
-            latin:keySpec="\\"/>
+            latin:keySpec="•"/>
         <Key
             latin:keyHintLabel="G"
             latin:keyMapScanCode="34"
-            latin:keySpec="|"/>
+            latin:keySpec="\\"/>
         <Key
             latin:keyHintLabel="H"
             latin:keyMapScanCode="35"
-            latin:keySpec="•"/>
+            latin:keySpec="|"/>
         <Key
             latin:keyHintLabel="J"
             latin:keyMapScanCode="36"
-            latin:keySpec="¡"/>
+            latin:keySpec="¤"/>
         <Key
             latin:keyHintLabel="K"
             latin:keyMapScanCode="37"
-            latin:keySpec="¿"/>
+            latin:keySpec="«"/>
         <Key
             latin:keyHintLabel="L"
             latin:keyMapScanCode="38"
-            latin:keySpec="؛"/>
+            latin:keySpec="»"/>
         <Key
             latin:keyHeight="200%p"
             latin:keyStyle="backFromMoreSymbolKeyStyle"/>
@@ -151,22 +151,22 @@
         <Key
             latin:keyHintLabel="V"
             latin:keyMapScanCode="47"
-            latin:keySpec=":"/>
+            latin:keySpec="$"/>
         <Key
             latin:keyStyle="spaceKeyStyle"
             latin:keyWidth="20%p"/>
         <Key
             latin:keyHintLabel="B"
             latin:keyMapScanCode="48"
-            latin:keySpec="!"/>
+            latin:keySpec="¡"/>
         <Key
             latin:keyHintLabel="N"
             latin:keyMapScanCode="49"
-            latin:keySpec="?"/>
+            latin:keySpec="¿"/>
         <Key
             latin:keyHintLabel="M"
             latin:keyMapScanCode="50"
-            latin:keySpec="."
+            latin:keySpec="·"
             latin:moreKeys="…"/>
     </Row>
 </merge>
