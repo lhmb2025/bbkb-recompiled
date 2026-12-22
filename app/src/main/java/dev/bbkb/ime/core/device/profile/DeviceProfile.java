@@ -18,6 +18,7 @@ import dev.bbkb.ime.core.device.config.model.DeviceQuirk;
 import dev.bbkb.ime.core.device.config.model.TouchKeypadConfig;
 import dev.bbkb.ime.core.device.config.resolver.DeviceInputResolver;
 import dev.bbkb.ime.core.device.config.model.DeviceSettingOverride;
+import dev.bbkb.ime.core.device.detection.HardwareProbe;
 import dev.bbkb.ime.core.device.detection.KeyboardDeviceInfo;
 import dev.bbkb.ime.core.device.detection.KeyboardDeviceScanner;
 import dev.bbkb.ime.core.device.detection.TouchKeypadInfo;
@@ -538,11 +539,11 @@ public final class DeviceProfile {
         return DeviceCapabilities.detect(deviceMapping).getKeypadLayout();
     }
 
+    /** The profile's keypad type, else the firmware's, always in the app's spelling ("3row"). */
     public String getKeypadVariant() {
-        if (deviceMapping != null && deviceMapping.keypadType != null) {
-            return deviceMapping.keypadType;
-        }
-        return capabilities.getKeypadVariant();
+        return HardwareProbe.normalizeKeypadType(
+                deviceMapping != null && deviceMapping.keypadType != null
+                        ? deviceMapping.keypadType : capabilities.getKeypadVariant());
     }
 
     public String getEffectiveKeypadType() {

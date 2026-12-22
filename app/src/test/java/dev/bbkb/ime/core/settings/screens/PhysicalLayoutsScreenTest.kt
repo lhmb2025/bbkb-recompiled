@@ -152,7 +152,6 @@ class PhysicalLayoutsScreenTest {
     fun aThreeRowLayoutSaysWhetherThisPhoneHasThreeRows() {
         val threeRow = layout("ru3", languages = "ru", keypadType = "3row")
         assertEquals("Russian · three-row keypad · 2 keys", summary(threeRow, phoneKeypadType = "3row"))
-        assertEquals("Russian · three-row keypad · 2 keys", summary(threeRow, phoneKeypadType = "3"))
         assertEquals(
             "Russian · three-row keypad · 2 keys\nDoes nothing on this phone's keypad",
             summary(threeRow, phoneKeypadType = "4row"),

@@ -12,7 +12,6 @@ import android.util.Xml;
 
 import dev.bbkb.ime.R;
 import dev.bbkb.ime.core.device.profile.DeviceProfile;
-import dev.bbkb.ime.core.layout.LetterLayout;
 import dev.bbkb.ime.core.locale.LocaleUtils;
 import dev.bbkb.ime.core.locale.ResourceLocaleUtils;
 import dev.bbkb.ime.core.device.ResourceConfigManager;
@@ -411,7 +410,7 @@ public class KeyboardXMLParser<KP extends KeyboardParams> {
                     && matchString(typedArrayObtainAttributes, R.styleable.Keyboard_Case_languageCode, LocaleUtils.languageCode(c0977g.mLocale))
                     && matchString(typedArrayObtainAttributes, R.styleable.Keyboard_Case_countryCode, c0977g.mLocale.getCountry())
                     && matchString(typedArrayObtainAttributes, R.styleable.Keyboard_Case_physicalKeypadVariant, DeviceProfile.current().getKeypadLayout())
-                    && matchKeypadType(typedArrayObtainAttributes, DeviceProfile.current().getEffectiveKeypadType());
+                    && matchString(typedArrayObtainAttributes, R.styleable.Keyboard_Case_physicalKeypadType, DeviceProfile.current().getEffectiveKeypadType());
         } finally {
             typedArrayObtainAttributes.recycle();
         }
@@ -428,13 +427,6 @@ public class KeyboardXMLParser<KP extends KeyboardParams> {
     /** Matches a "|"-separated attribute value; an absent attribute matches. */
     private static boolean matchString(TypedArray typedArray, int index, String value) {
         return !typedArray.hasValue(index) || splitContains(typedArray.getString(index), value);
-    }
-
-    /** The layouts say "3 3row", BlackBerry's own value; device profiles say "3row". */
-    private static boolean matchKeypadType(TypedArray typedArray, String keypadType) {
-        final int index = R.styleable.Keyboard_Case_physicalKeypadType;
-        return matchString(typedArray, index, keypadType)
-                || (LetterLayout.isThreeRow(keypadType) && LetterLayout.isThreeRow(typedArray.getString(index)));
     }
 
     /** Null-safe: a non-string attribute value makes {@code getString} return null. */

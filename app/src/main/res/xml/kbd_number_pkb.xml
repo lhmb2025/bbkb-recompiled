@@ -4,7 +4,7 @@
     latin:rowHeight="48dp"
     latin:touchPositionCorrectionData="@array/touch_position_correction_data_default">
     <switch>
-        <case latin:physicalKeypadType="3 3row">
+        <case latin:physicalKeypadType="3row">
             <include latin:keyboardLayout="@xml/rows_number_pkb_3row"/>
         </case>
     </switch>

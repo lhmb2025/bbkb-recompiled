@@ -79,11 +79,8 @@ class LetterLayout internal constructor(
             }
         }
 
-        fun keypadTypeMatches(keypadType: String?): Boolean = when (this.keypadType) {
-            ANY -> true
-            KEYPAD_TYPE_THREE_ROW -> isThreeRow(keypadType)
-            else -> false
-        }
+        fun keypadTypeMatches(keypadType: String?): Boolean =
+            this.keypadType == ANY || this.keypadType.equals(keypadType, ignoreCase = true)
 
         fun layoutSetMatches(layoutSet: String?): Boolean =
             this.layoutSet == ANY || this.layoutSet.equals(layoutSet, ignoreCase = true)
@@ -204,12 +201,6 @@ class LetterLayout internal constructor(
         /** A fresh id for a document without one; saved, so stable from then on. */
         @JvmStatic
         fun newId(): String = "layout-" + UUID.randomUUID().toString().replace("-", "").take(12)
-
-        /** Whether a keypad type is three-row: "3row" in device profiles, "3 3row" (or just "3") on BlackBerry phones. */
-        @JvmStatic
-        fun isThreeRow(keypadType: String?): Boolean =
-            keypadType.equals(KEYPAD_TYPE_THREE_ROW, ignoreCase = true) ||
-                keypadType == "3" || keypadType == "3 3row"
 
         /** "iw_IL" → ("iw", "IL"); either spelling of Hebrew, Indonesian and Yiddish comes out as the app's. */
         private fun languageAndRegion(tag: String): Pair<String, String> {

@@ -37,6 +37,14 @@ public final class HardwareProbe {
         return val != null ? val.toLowerCase(java.util.Locale.ROOT) : "none";
     }
 
+    /** The app's spelling of a keypad type: BlackBerry firmware says "3 3row" (or "3") for "3row". */
+    @Nullable
+    public static String normalizeKeypadType(@Nullable String keypadType) {
+        if (keypadType == null) return null;
+        final String type = keypadType.trim().toLowerCase(java.util.Locale.ROOT);
+        return type.equals("3 3row") || type.equals("3") ? "3row" : type;
+    }
+
     public static boolean isBlackBerryDevice() {
         return "blackberry".equalsIgnoreCase(Build.BRAND);
     }

@@ -7,10 +7,10 @@
     <switch>
         <case
             latin:keyboardLayoutSet="arabic"
-            latin:physicalKeypadType="3 3row">
+            latin:physicalKeypadType="3row">
             <include latin:keyboardLayout="@xml/rows_symbols_arabic_pkb_3row"/>
         </case>
-        <case latin:physicalKeypadType="3 3row">
+        <case latin:physicalKeypadType="3row">
             <include latin:keyboardLayout="@xml/rows_symbols_pkb_3row"/>
         </case>
         <default>

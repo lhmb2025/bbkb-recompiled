@@ -60,8 +60,8 @@ class ThreeRowKeypadBarTest {
         keyboard.keys.filter { it.code > 32 }.sortedBy { it.x }.joinToString("") { it.code.toChar().toString() }
 
     @Test
-    fun aThreeRowKeypadHasThePassportRow_inEitherSpelling() {
-        for (type in listOf("3row", "3 3row")) {
+    fun aThreeRowKeypadHasThePassportRow_inEverySpelling() {
+        for (type in listOf("3row", "3 3row", "3")) {
             val keyboard = bar(type)
             assertEquals(type, ",':!?.", punctuation(keyboard))
             assertEquals("$type: one row", 1, keyboard.keys.filter { it.code > 32 }.map { it.y }.distinct().size)

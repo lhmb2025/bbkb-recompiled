@@ -5,10 +5,10 @@
     <switch>
         <case
             latin:keyboardLayoutSet="arabic"
-            latin:physicalKeypadType="3 3row">
+            latin:physicalKeypadType="3row">
             <include latin:keyboardLayout="@xml/row_supplementaluri_arabic_pkb_3row"/>
         </case>
-        <case latin:physicalKeypadType="3 3row">
+        <case latin:physicalKeypadType="3row">
             <include latin:keyboardLayout="@xml/row_supplementaluri_pkb_3row"/>
         </case>
     </switch>

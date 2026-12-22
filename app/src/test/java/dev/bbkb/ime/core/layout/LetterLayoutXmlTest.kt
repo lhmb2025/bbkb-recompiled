@@ -334,7 +334,6 @@ class LetterLayoutXmlTest {
     fun aKeypadTypeBindingMatchesOnlyThreeRowKeypads() {
         val layout = parse(edited("""keypad="qwerty"/>""", """keypadType="3row"/>"""))
         assertTrue(layout.appliesTo("en", "qwerty", "3row", null))
-        assertTrue("the keyboard XML's other spelling", layout.appliesTo("en", "qwerty", "3", null))
         assertFalse(layout.appliesTo("en", "qwerty", "4row", null))
         assertTrue("an unknown keypad type is not held against it", layout.appliesTo("en", "qwerty", null, null))
     }
