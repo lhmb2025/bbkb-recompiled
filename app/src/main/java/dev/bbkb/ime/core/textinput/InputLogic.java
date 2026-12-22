@@ -1507,6 +1507,11 @@ public final class InputLogic implements NuanceSDK.AutoCommitCallback {
         return iM4490d != 0 ? 5 : 0;
     }
 
+    /** Whether {@link #autoCapitalize} would capitalize the next typed letter. */
+    public boolean capitalizesNextLetter(SettingsValues settingsValues) {
+        return settingsValues.isAutoCapsEnabled && getShiftState(settingsValues, 0) == 5;
+    }
+
     /**
      * {@link android.text.TextUtils} caps-mode flags, or 0 when auto-caps is off, unsupported or no editor.
      * @param settingsValues current settings values

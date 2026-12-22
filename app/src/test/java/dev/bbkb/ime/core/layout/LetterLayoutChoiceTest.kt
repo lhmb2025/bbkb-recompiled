@@ -295,6 +295,13 @@ class LetterLayoutChoiceTest {
             ids(LetterLayoutChoice.options(builtIns, custom, "th", Target.PKB, latin = false, drawsOnScreen = draws, ownLayoutSet = "thai")),
         )
         assertNull("not a Thai keyboard's default", registry.builtIn("th", "qwerty", "3row", "thai"))
+        val german = registry.builtIn("de", "qwertz", "3row", "qwertz")!!
+        assertEquals("German's own document stays its default", "de", german.id)
+        assertEquals(
+            "the double-tap umlauts are offered to German",
+            listOf("de", "de-umlaut", "b-everywhere", "zz-german"),
+            ids(LetterLayoutChoice.options(builtIns, custom, "de", Target.PKB, latin = true, drawsOnScreen = draws, ownLayoutSet = "qwertz", languageDocument = german)),
+        )
         assertEquals(
             "the Zhuyin keypad's layout only on the Zhuyin keyboard",
             listOf(LetterLayoutChoice.KEYPAD_LETTERS, "zhuyin-keypad", "b-everywhere"),

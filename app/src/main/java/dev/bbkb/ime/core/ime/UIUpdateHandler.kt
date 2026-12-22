@@ -52,6 +52,7 @@ class UIUpdateHandler(blackBerryIME: BlackBerryIME) : WeakOwnerHandler<BlackBerr
     private var shiftStateUpdateDelay: Int = 0
     private var gestureInputSuggestionDelay: Int = 0
     private var multitapDuration: Long = 0L
+    private var chosenLayoutMultitapDuration: Long = 0L
     private var lastPackageName: String? = null
     private var needsOrientationChange: Boolean = false
     private var shouldDelayInputStart: Boolean = false
@@ -78,6 +79,7 @@ class UIUpdateHandler(blackBerryIME: BlackBerryIME) : WeakOwnerHandler<BlackBerr
         shiftStateUpdateDelay = resources.getInteger(R.integer.config_delay_in_msec_to_update_shift_state)
         gestureInputSuggestionDelay = resources.getInteger(R.integer.config_delay_in_msec_to_update_suggestions_after_gesture_input)
         multitapDuration = resources.getInteger(R.integer.config_multitap_duration).toLong()
+        chosenLayoutMultitapDuration = resources.getInteger(R.integer.config_multitap_duration_chosen_layout).toLong()
     }
 
     @Throws(Resources.NotFoundException::class)
@@ -312,9 +314,12 @@ class UIUpdateHandler(blackBerryIME: BlackBerryIME) : WeakOwnerHandler<BlackBerr
         return hasMessages(MSG_DICTIONARY_LOAD_TIMEOUT)
     }
 
-    fun postMultitapTimeout() {
+    /** @param chosenLayout true for a sequence of a letter layout the user chose, which has a shorter window */
+    @JvmOverloads
+    fun postMultitapTimeout(chosenLayout: Boolean = false) {
         removeMessages(MSG_MULTITAP_TIMEOUT)
-        sendMessageDelayed(obtainMessage(MSG_MULTITAP_TIMEOUT), multitapDuration)
+        val duration = if (chosenLayout) chosenLayoutMultitapDuration else multitapDuration
+        sendMessageDelayed(obtainMessage(MSG_MULTITAP_TIMEOUT), duration)
     }
 
     fun postDictionaryLoaded() {

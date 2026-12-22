@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- German umlauts and ß on a double tap: a twice types ä. A source document, kept by hand.
+
+     It names only the four keys it changes, each with the letter the key already types, so QWERTY,
+     QWERTZ and AZERTY keypads keep their own letters and the hold lists stay those of de.xml.
+     Shift+S does not cycle: the capital of ß is two letters.
+
+     Opt-in: offered for German keyboards under Physical keyboard on the Language screen, never
+     applied by itself. -->
+<letter-layout version="1" id="de-umlaut" name="German (double-tap umlauts)" targets="pkb" optIn="true">
+    <bind languages="de" keypad="any" keypadType="any" layoutSet="any"/>
+    <key code="KEYCODE_U" keySpec="u" multitapKeys="ü"/>
+    <key code="KEYCODE_O" keySpec="o" multitapKeys="ö"/>
+    <key code="KEYCODE_A" keySpec="a" multitapKeys="ä"/>
+    <key code="KEYCODE_S" keySpec="s" multitapKeys="ß"/>
+</letter-layout>

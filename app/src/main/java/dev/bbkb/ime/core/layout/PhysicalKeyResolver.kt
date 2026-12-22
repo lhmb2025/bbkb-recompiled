@@ -341,6 +341,18 @@ object PhysicalKeyResolver {
     }
 
     /**
+     * The double-tap sequence the layout the user chose gives [letter], or null when it gives none.
+     * Only single characters, since a double tap replaces one letter: empty for S when s gives ß,
+     * whose capital is "SS".
+     */
+    @JvmStatic
+    fun chosenMultitap(letter: String?): Array<String>? {
+        if (!isOneCodePoint(letter)) return null
+        val list = listFor(userLayout() ?: return null, letter!!, locale()) { it.multitap } ?: return null
+        return list.filter(::isOneCodePoint).toTypedArray()
+    }
+
+    /**
      * Hold list for [letter]: user `moreKeys`, else built-in joined with each extra language's list on a
      * multi-language keyboard, else the currency list for a currency symbol.
      */

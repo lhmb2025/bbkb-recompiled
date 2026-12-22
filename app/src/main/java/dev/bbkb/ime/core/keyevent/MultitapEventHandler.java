@@ -1,12 +1,18 @@
 package dev.bbkb.ime.core.keyevent;
 
+import android.view.KeyCharacterMap;
 import android.view.KeyEvent;
 
 import dev.bbkb.ime.core.shared.WeakOwnerHandler;
+import dev.bbkb.ime.core.device.detection.KeyEventDeviceClassifier;
 import dev.bbkb.ime.core.device.profile.DeviceProfile;
 import dev.bbkb.ime.core.BlackBerryIME;
 import dev.bbkb.ime.core.KeyboardLayoutCallback;
 import dev.bbkb.ime.core.layout.PhysicalKeyResolver;
+import dev.bbkb.ime.core.settings.util.SettingsValues;
+import dev.bbkb.ime.core.textinput.InputLogic;
+
+import java.util.Locale;
 
 public final class MultitapEventHandler extends WeakOwnerHandler<BlackBerryIME> implements KeyCharacterInterpreter {
 
@@ -19,6 +25,9 @@ public final class MultitapEventHandler extends WeakOwnerHandler<BlackBerryIME> 
     private boolean multitapInProgress;
 
     private boolean altMultitapSupported;
+
+    /** The current sequence is one of the layout the user chose, see {@link #interpretChosenLayout}. */
+    private boolean fromChosenLayout;
 
     private final KeyboardLayoutCallback keyboardLayoutCallback;
 
@@ -45,7 +54,7 @@ public final class MultitapEventHandler extends WeakOwnerHandler<BlackBerryIME> 
         if (this.multitapKeyCode == i) {
             this.multitapIndex++;
             // Null when the keyboard is gone or the base character is unmapped.
-            String[] moreKeys = this.keyboardLayoutCallback.getMoreKeysForKeyByStyle(this.multitapBaseChar);
+            String[] moreKeys = sequenceFor(this.multitapBaseChar);
             if (moreKeys == null || this.multitapIndex >= moreKeys.length) {
                 this.multitapIndex = -1;
             }
@@ -54,7 +63,7 @@ public final class MultitapEventHandler extends WeakOwnerHandler<BlackBerryIME> 
             this.multitapBaseChar = String.valueOf(Character.toChars(event.mCodePoint));
             this.multitapKeyCode = i;
         }
-        getOwner().uiUpdateHandler.postMultitapTimeout();
+        getOwner().uiUpdateHandler.postMultitapTimeout(this.fromChosenLayout);
     }
 
     public void commitMultitapIfActive() {
@@ -93,11 +102,17 @@ public final class MultitapEventHandler extends WeakOwnerHandler<BlackBerryIME> 
      * @param index index into its more-keys, or -1 for the base itself
      */
     private String getMultitapCandidate(String baseChar, int index) {
-        String[] moreKeys = this.keyboardLayoutCallback.getMoreKeysForKeyByStyle(baseChar);
+        String[] moreKeys = sequenceFor(baseChar);
         if (moreKeys == null || index >= moreKeys.length) {
             index = -1;
         }
         return index == -1 ? baseChar : moreKeys[index];
+    }
+
+    private String[] sequenceFor(String baseChar) {
+        return this.fromChosenLayout
+                ? PhysicalKeyResolver.chosenMultitap(baseChar)
+                : this.keyboardLayoutCallback.getMoreKeysForKeyByStyle(baseChar);
     }
 
     public void refreshAltMultitapSupport() {
@@ -115,49 +130,113 @@ public final class MultitapEventHandler extends WeakOwnerHandler<BlackBerryIME> 
     /** @param metaState the meta state to interpret the key under */
     @Override
     public KeyCharacterResult.Interpretation interpretKeyCharacter(KeyEvent keyEvent, int metaState) {
-        int i2;
-        String strValueOf;
-        boolean z;
-        boolean z2;
-        if (!isAltMultitapSupported() || !dev.bbkb.ime.core.device.detection.KeyEventDeviceClassifier.getInstance().isPhysicalKeyboardEvent(keyEvent)) {
+        if (!KeyEventDeviceClassifier.getInstance().isPhysicalKeyboardEvent(keyEvent)) {
             return null;
         }
         int keyCode = keyEvent.getKeyCode();
+        // Only what the layout itself types: 0 with Alt, Ctrl or Sym, whose character is not a tap.
+        int layoutLetter = PhysicalKeyResolver.letter(keyEvent, metaState);
+        if (layoutLetter != 0) {
+            String letter = String.valueOf(Character.toChars(layoutLetter));
+            String[] chosen = PhysicalKeyResolver.chosenMultitap(letter);
+            if (chosen != null) {
+                return interpretChosenLayout(keyEvent, letter, chosen);
+            }
+        }
+        if (this.fromChosenLayout) {
+            // The same key typing something else, such as its Alt character.
+            endSequenceOf(keyCode);
+            this.fromChosenLayout = false;
+        }
+        if (!isAltMultitapSupported()) {
+            return null;
+        }
         if (keyCode != 0 && this.multitapKeyCode == keyCode) {
-            int i3 = this.multitapIndex + 1;
-            strValueOf = this.multitapBaseChar;
-            i2 = i3;
-            z = true;
-            z2 = true;
-        } else {
-            i2 = -1;
-            // Letter layouts first (the multitap base is the script letter), then their Alt character,
-            // then the KCM. Strip COMBINING_ACCENT from dead keys to get the real character.
-            int rawUnicode = PhysicalKeyResolver.letter(keyEvent, metaState);
-            if (rawUnicode == 0) {
-                rawUnicode = PhysicalKeyResolver.altFor(keyEvent, metaState);
-            }
-            if (rawUnicode == 0) {
-                rawUnicode = keyEvent.getUnicodeChar(metaState);
-            }
-            if ((rawUnicode & android.view.KeyCharacterMap.COMBINING_ACCENT) != 0) {
-                rawUnicode = rawUnicode & android.view.KeyCharacterMap.COMBINING_ACCENT_MASK;
-            }
-            if (rawUnicode <= 0 || !Character.isValidCodePoint(rawUnicode)) {
-                return null;
-            }
-            strValueOf = String.valueOf(Character.toChars(rawUnicode));
-            if (this.keyboardLayoutCallback.getMoreKeysForKeyByStyle(strValueOf) != null) {
-                z = true;
-                z2 = false;
-            } else {
-                z = false;
-                z2 = false;
-            }
+            return interpretation(getMultitapCandidate(this.multitapBaseChar, this.multitapIndex + 1), true);
         }
-        if (z) {
-            return new KeyCharacterResult.Interpretation(getMultitapCandidate(strValueOf, i2).codePointAt(0), z2, true);
+        String typed = typedCharacter(keyEvent, metaState, layoutLetter);
+        if (typed == null || PhysicalKeyResolver.chosenMultitap(typed) != null || sequenceFor(typed) == null) {
+            return null;
         }
-        return null;
+        return interpretation(typed, false);
+    }
+
+    /**
+     * A key of the layout the user chose, on every phone. Stricter than the built-in sequences: these
+     * are common letters, so a tap only cycles while it can replace the letter in the composing word.
+     *
+     * @param typed the character the key types
+     * @param sequence what further taps give; empty when nothing fits
+     */
+    private KeyCharacterResult.Interpretation interpretChosenLayout(KeyEvent keyEvent, String typed, String[] sequence) {
+        int keyCode = keyEvent.getKeyCode();
+        InputLogic logic = getOwner().getInputLogic();
+        SettingsValues settings = getOwner().getSettingsManager().getSettingsValues();
+        if (sequence.length == 0 || keyEvent.getRepeatCount() != 0 || !composesHere(logic, settings)) {
+            endSequenceOf(keyCode);
+            this.fromChosenLayout = false;
+            return null;
+        }
+        boolean continues = this.fromChosenLayout && isMultitapInProgress() && this.multitapKeyCode == keyCode
+                && typed.equalsIgnoreCase(this.multitapBaseChar)
+                && logic.mComposingTracker.isComposing() && logic.mTouchHighlightTracker.isHighlightActive();
+        if (continues) {
+            // The first tap decides the case.
+            return interpretation(getMultitapCandidate(this.multitapBaseChar, this.multitapIndex + 1), true);
+        }
+        endSequenceOf(keyCode);
+        this.fromChosenLayout = true;
+        return interpretation(autoCapitalized(typed, logic, settings), false);
+    }
+
+    /**
+     * Whether a typed letter joins a composing word at its end. Elsewhere (passwords, addresses, inside
+     * a word) the letter before the cursor is not ours to replace.
+     */
+    private static boolean composesHere(InputLogic logic, SettingsValues settings) {
+        return settings.shouldShowLxxButton && !logic.isAnyPasswordField()
+                && !(logic.mComposingTracker.isComposing() && logic.mComposingTracker.isCursorMoved());
+    }
+
+    /** InputLogic leaves multitap events out of its auto-capitalization, so the first tap gets it here. */
+    private static String autoCapitalized(String typed, InputLogic logic, SettingsValues settings) {
+        if (!logic.capitalizesNextLetter(settings)) {
+            return typed;
+        }
+        String upper = typed.toUpperCase(settings.locale != null ? settings.locale : Locale.ROOT);
+        return upper.codePointCount(0, upper.length()) == 1 ? upper : typed;
+    }
+
+    /** Ends the sequence in progress when it is {@code keyCode}'s, so its next tap starts anew. */
+    private void endSequenceOf(int keyCode) {
+        if (isMultitapInProgress() && this.multitapKeyCode == keyCode) {
+            commitMultitap();
+        }
+    }
+
+    /**
+     * The character the key types: letter layouts first (the multitap base is the script letter), then
+     * their Alt character, then the KCM, dead keys as their accent; null for none.
+     */
+    private static String typedCharacter(KeyEvent keyEvent, int metaState, int layoutLetter) {
+        int codePoint = layoutLetter;
+        if (codePoint == 0) {
+            codePoint = PhysicalKeyResolver.altFor(keyEvent, metaState);
+        }
+        if (codePoint == 0) {
+            codePoint = keyEvent.getUnicodeChar(metaState);
+        }
+        if ((codePoint & KeyCharacterMap.COMBINING_ACCENT) != 0) {
+            codePoint = codePoint & KeyCharacterMap.COMBINING_ACCENT_MASK;
+        }
+        if (codePoint <= 0 || !Character.isValidCodePoint(codePoint)) {
+            return null;
+        }
+        return String.valueOf(Character.toChars(codePoint));
+    }
+
+    /** @param replaces true to replace the letter of the tap before */
+    private static KeyCharacterResult.Interpretation interpretation(String text, boolean replaces) {
+        return new KeyCharacterResult.Interpretation(text.codePointAt(0), replaces, true);
     }
 }

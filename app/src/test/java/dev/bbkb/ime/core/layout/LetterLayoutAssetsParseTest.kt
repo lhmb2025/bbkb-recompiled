@@ -109,8 +109,8 @@ class LetterLayoutAssetsParseTest {
                 // The on-screen layouts (QWERTY, AZERTY, QWERTZ, Colemak, Dvorak) are not keypad layouts.
                 assertEquals("$id.xml: for the on-screen keyboard only", setOf(LetterLayout.Target.VKB), layout.targets)
             } else if (id in KEYPAD_SOURCE_DOCUMENTS) {
-                // The etched keypad editions, transcribed by hand: for the physical keys, offered
-                // to their languages as a choice and never applied by themselves.
+                // Opt-in keypad layouts, kept by hand: for the physical keys, offered to their
+                // languages as a choice and never applied by themselves.
                 assertTrue("$id.xml: a source document, with a declaration", head.startsWith("<?xml"))
                 assertTrue("$id.xml: never generated", !head.contains("<!-- GENERATED"))
                 assertEquals("$id.xml: for the physical keys", setOf(LetterLayout.Target.PKB), layout.targets)
@@ -209,7 +209,7 @@ class LetterLayoutAssetsParseTest {
         /** The documents kept by hand rather than generated: the on-screen keyboard's sources. */
         val SOURCE_DOCUMENTS = setOf("azerty", "colemak", "dvorak", "qwerty", "qwertz")
 
-        /** The etched keypad editions' layouts, transcribed by hand. */
-        val KEYPAD_SOURCE_DOCUMENTS = setOf("thai-keypad", "zhuyin-keypad")
+        /** The opt-in keypad layouts kept by hand: the etched editions, and German's double-tap umlauts. */
+        val KEYPAD_SOURCE_DOCUMENTS = setOf("de-umlaut", "thai-keypad", "zhuyin-keypad")
     }
 }
