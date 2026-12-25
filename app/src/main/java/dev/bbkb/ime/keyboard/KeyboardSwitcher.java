@@ -28,6 +28,7 @@ import dev.bbkb.ime.core.KeyboardLayoutCallback;
 import dev.bbkb.ime.core.engine.NuanceSDKManager;
 import dev.bbkb.ime.core.engine.EngineThreads;
 import dev.bbkb.ime.core.locale.SubtypeManager;
+import dev.bbkb.ime.core.layout.DrawnKeyboard;
 import dev.bbkb.ime.core.layout.PhysicalKeyResolver;
 import dev.bbkb.ime.core.keyevent.KeyCharacterInterpreter;
 import dev.bbkb.ime.core.keyevent.KeyCharacterResult;
@@ -629,6 +630,7 @@ public final class KeyboardSwitcher implements SymbolPageProvider, KeyboardLayou
             // The Gesture Lab key-grid capture rides the same op; needsCapture() is a cost guard
             // only (repeated getKeys() reads do not perturb the engine; the shim at 0x20fc0 is pure).
             final LayoutSync sync = new LayoutSync(vkbSync, localeStr, width, height,
+                    vkbSync ? readDrawnKeyboard() : null,
                     isTouchKb && dev.bbkb.ime.core.gesture.arbiter.CkbKeyGridCapture.INSTANCE.needsCapture(width, height)
                             ? this.blackberryIme : null);
             sLastLayoutSync = sync;
@@ -636,6 +638,29 @@ public final class KeyboardSwitcher implements SymbolPageProvider, KeyboardLayou
             updateCangjieKey();
         } else {
             if (InputPathDebug.on()) android.util.Log.w("CKB_SWIPE_TYPE_DEBUG", "KeyboardSwitcher.syncKeyboardLayout: getCurrentKeyboard() returned NULL — layout NOT synced to NuanceSDK");
+        }
+    }
+
+    /**
+     * The on-screen keyboard's letters as drawn (alphabet and Shift layer), or null when it cannot be
+     * read. Main thread only, so each {@link LayoutSync} carries its own to the engine thread.
+     */
+    @Nullable
+    private DrawnKeyboard readDrawnKeyboard() {
+        final KeyboardBuilder builder = this.keyboardBuilder;
+        if (builder == null) return null;
+        try {
+            final Keyboard alphabet = builder.getKeyboardForShift(0, false);
+            Keyboard shifted = null;
+            try {
+                shifted = builder.getKeyboardForShift(1, false);
+            } catch (RuntimeException e) {
+                // No Shift layer: the alphabet alone is enough.
+            }
+            return DrawnKeyboards.read(alphabet, shifted);
+        } catch (RuntimeException e) {
+            Log.w(TAG, "could not read the drawn on-screen keyboard", e);
+            return null;
         }
     }
 
@@ -673,28 +698,31 @@ public final class KeyboardSwitcher implements SymbolPageProvider, KeyboardLayou
         final String localeStr;
         final int width;
         final int height;
+        /** The on-screen keyboard this sync is for; null for the touch keypad or when it could not be read. */
+        final DrawnKeyboard drawn;
         /** Non-null when the Gesture Lab key grid should be captured after the sync. */
         final android.content.Context captureContext;
 
         LayoutSync(boolean vkbSync, String localeStr, int width, int height,
-                android.content.Context captureContext) {
+                DrawnKeyboard drawn, android.content.Context captureContext) {
             this.vkbSync = vkbSync;
             this.localeStr = localeStr;
             this.width = width;
             this.height = height;
+            this.drawn = drawn;
             this.captureContext = captureContext;
         }
 
         LayoutSync withoutGridCapture() {
             return captureContext == null ? this
-                    : new LayoutSync(vkbSync, localeStr, width, height, null);
+                    : new LayoutSync(vkbSync, localeStr, width, height, drawn, null);
         }
 
         void apply() {
             // Null when the engine failed to load; the keyboard must still come up.
             com.blackberry.nuanceshim.NuanceSDK engine = NuanceSDKManager.getInstance();
             if (engine == null) return;
-            engine.syncKeyboardLayout(vkbSync, localeStr, width, height);
+            engine.syncKeyboardLayout(vkbSync, localeStr, width, height, drawn);
             if (captureContext != null) {
                 try {
                     dev.bbkb.ime.core.gesture.arbiter.CkbKeyGridCapture.INSTANCE.capture(

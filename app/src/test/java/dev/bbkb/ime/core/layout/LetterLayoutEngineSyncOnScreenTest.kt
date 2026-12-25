@@ -93,7 +93,7 @@ class LetterLayoutEngineSyncOnScreenTest {
 
     private fun vkb(name: String) = File(kdbDir(), "${name}_vkb.xml").readText(Charsets.UTF_8)
 
-    private fun newSync(onScreenSource: (() -> DrawnKeyboard?)? = { onScreen }, kdbStore: KdbStore? = store) = LetterLayoutEngineSync(
+    private fun newSync(kdbStore: KdbStore? = store) = LetterLayoutEngineSync(
         engine = engine,
         kdbFiles = DiskKdbFiles(kdbDir()),
         currentLanguage = { language },
@@ -104,7 +104,6 @@ class LetterLayoutEngineSyncOnScreenTest {
         // [active] stands for a layout chosen for every language that has no choice of its own.
         chosenId = { lang -> (chosen[lang] ?: active)?.id ?: "" },
         chosenLayout = { lang -> chosen[lang] ?: active },
-        onScreenKeyboard = onScreenSource,
         shippedLayout = KeypadKdbs.shippedLetters(registry),
         store = kdbStore,
     )
@@ -163,7 +162,7 @@ class LetterLayoutEngineSyncOnScreenTest {
     }
 
     private fun sync(pkb: Boolean) {
-        LetterLayoutEngineSync.beforeEngineLayoutSync(pkb)
+        LetterLayoutEngineSync.beforeEngineLayoutSync(pkb, onScreen.takeUnless { pkb })
         settle()
     }
 
@@ -280,13 +279,25 @@ class LetterLayoutEngineSyncOnScreenTest {
     }
 
     @Test
-    fun withoutAnOnScreenSource_onScreenSyncsAreNotFollowed() {
-        LetterLayoutEngineSync.setInstanceForTest(newSync(onScreenSource = null))
+    fun anOnScreenSyncWithoutADrawnKeyboard_fallsBackToTheDeviceVariant() {
         deviceVariant("athena")
-        val before = submits
+        onScreen = colemakDrawn
         sync(pkb = false)
-        assertEquals(before, submits)
-        assertEquals("athena", Xt9KdbVariant.applied())
+        onScreen = null
+        sync(pkb = false)
+        assertEquals("not the previous keyboard's letters", "athena", Xt9KdbVariant.applied())
+    }
+
+    @Test
+    fun aSettingsChangeWhileOnScreen_isLeftToTheNextSync() {
+        deviceVariant("athena")
+        onScreen = colemakDrawn
+        sync(pkb = false)
+        val before = submits
+        changed()
+        assertEquals("the old keyboard is still drawn", before, submits)
+        sync(pkb = false)
+        assertEquals("decided again even for the same keyboard", before + 1, submits)
     }
 
     @Test

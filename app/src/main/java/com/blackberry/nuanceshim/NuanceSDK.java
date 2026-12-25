@@ -1226,12 +1226,14 @@ public class NuanceSDK {
      * @param locale locale string of the layout
      * @param width keyboard width
      * @param height keyboard height
+     * @param drawn the on-screen keyboard as drawn, or null for the touch keypad or when it could not be read
      */
-    public boolean syncKeyboardLayout(boolean isOnScreenKeyboard, String locale, int width, int height) {
+    public boolean syncKeyboardLayout(boolean isOnScreenKeyboard, String locale, int width, int height,
+            dev.bbkb.ime.core.layout.DrawnKeyboard drawn) {
         enter("syncKeyboardLayout");
         final boolean isPkb = !isOnScreenKeyboard;   // engine wants isPkb; callers hand us isTouchKb
         // May queue a letter-layout KDB switch on the registration thread, awaited below.
-        dev.bbkb.ime.core.layout.LetterLayoutEngineSync.beforeEngineLayoutSync(isPkb);
+        dev.bbkb.ime.core.layout.LetterLayoutEngineSync.beforeEngineLayoutSync(isPkb, drawn);
         sDbgKbZ = isOnScreenKeyboard; sDbgKbStr = locale;   // remember for the debug re-parse trigger
         // Runs on the engine thread, so input posted after it uses the new layout by FIFO order.
         // The KDB registry must be populated before the engine's first SetKdbNum.
@@ -1250,6 +1252,8 @@ public class NuanceSDK {
         boolean loadResult = dbgFirstLoad(this.mNativeHandle, isPkb, locale);
         if (InputPathDebug.on()) android.util.Log.i("CKB_SWIPE_TYPE_DEBUG", "NuanceSDK.syncKeyboardLayout: loadKeyboardLayout returned " + loadResult);
         if (!loadResult) {
+            // The engine keeps the layout it had, so swipes decode against the wrong keys.
+            if (!isPkb) android.util.Log.w("XT9KDB", "layout: the engine has no on-screen KDB for '" + locale + "'");
             return false;
         }
         boolean sizeResult = setKeyboardSize(isPkb, (short) width, (short) height);

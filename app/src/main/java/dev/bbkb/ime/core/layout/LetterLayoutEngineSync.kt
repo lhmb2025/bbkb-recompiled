@@ -2,7 +2,6 @@ package dev.bbkb.ime.core.layout
 
 import android.content.Context
 import android.content.res.AssetManager
-import android.os.Looper
 import android.util.Log
 import androidx.annotation.VisibleForTesting
 import com.blackberry.nuanceshim.Xt9KdbVariant
@@ -12,8 +11,6 @@ import dev.bbkb.ime.core.locale.LocaleUtils
 import dev.bbkb.ime.core.locale.ResourceLocaleUtils
 import dev.bbkb.ime.core.locale.SubtypeManager
 import dev.bbkb.ime.core.settings.PrefsManager
-import dev.bbkb.ime.keyboard.DrawnKeyboards
-import dev.bbkb.ime.keyboard.KeyboardSwitcher
 import java.io.IOException
 import java.util.concurrent.ConcurrentHashMap
 
@@ -44,8 +41,6 @@ class LetterLayoutEngineSync @VisibleForTesting internal constructor(
     private val chosenId: (language: String?) -> String = { "" },
     /** The layout chosen for a language's physical keys, whatever it is for. */
     private val chosenLayout: (language: String?) -> LetterLayout? = { null },
-    /** The on-screen keyboard as drawn, asked on the sync's thread; null source means on-screen syncs are ignored. */
-    private val onScreenKeyboard: (() -> DrawnKeyboard?)? = null,
     /**
      * The built-in document a language's keyboard types on the physical keys (the keypad shape's Latin one
      * when the keypad's letters were chosen), or null. Null source keeps the shipped KDB files.
@@ -113,19 +108,24 @@ class LetterLayoutEngineSync @VisibleForTesting internal constructor(
     /** The on-screen variants registered so far; touched on the registration thread only. */
     private val builtOnScreen = HashSet<String>()
 
-    /** A layout sync of the physical keypad ([pkb]) or the on-screen keyboard is about to load a KDB. */
-    fun onLayoutSync(pkb: Boolean = true) {
-        if (!pkb && onScreenKeyboard == null) return
-        request(currentLanguageSafely(), pkb)
+    /**
+     * A layout sync of the physical keypad ([pkb]) or the on-screen keyboard is about to load a KDB.
+     * [drawn] is the on-screen keyboard the sync is for, or null when it could not be read.
+     */
+    fun onLayoutSync(pkb: Boolean = true, drawn: DrawnKeyboard? = null) {
+        request(currentLanguageSafely(), pkb, drawn)
     }
 
-    /** The active layout, a language's choice, or what one of them says, may have changed: decide again. */
+    /**
+     * The active layout, a language's choice, or what one of them says, may have changed: decide again.
+     * On screen the next sync decides: the keyboard drawn now is still the one from before the change.
+     */
     fun onLayoutsChanged() {
         val pkb = synchronized(lock) {
             changes++
             lastPkb
         }
-        request(currentLanguageSafely(), pkb)
+        if (pkb) request(currentLanguageSafely(), pkb = true)
     }
 
     /** Every physical-keypad variant came from the old variant's files. Runs on the registration thread. */
@@ -140,11 +140,10 @@ class LetterLayoutEngineSync @VisibleForTesting internal constructor(
         if (pkb) decide(language, pkb = true)
     }
 
-    private fun request(language: String?, pkb: Boolean) {
+    private fun request(language: String?, pkb: Boolean, drawnKeyboard: DrawnKeyboard? = null) {
         if (!engine.isAvailable) return
         val chosen = try { chosenId(language) } catch (e: Exception) { "" }
-        // Read on the caller's (keyboard's) thread, not the registration thread.
-        val drawn = if (pkb) null else try { onScreenKeyboard?.invoke() } catch (e: Exception) { null }
+        val drawn = drawnKeyboard.takeUnless { pkb }
         val set = try { layoutSet() } catch (e: Exception) { null }
         synchronized(lock) {
             lastPkb = pkb
@@ -209,6 +208,7 @@ class LetterLayoutEngineSync @VisibleForTesting internal constructor(
 
     /** The on-screen half of [decide]: [drawn]'s KDBs, built or read back, else the device variant. */
     private fun decideOnScreen(device: String, drawn: DrawnKeyboard?) {
+        if (drawn == null) Log.w(TAG, "layout: on-screen sync without a drawn keyboard, keeping '$device'")
         if (drawn == null || drawn.layoutSet in OnScreenKdbs.KEPT_LAYOUT_SETS) {
             engine.select(device)
             return
@@ -368,11 +368,11 @@ class LetterLayoutEngineSync @VisibleForTesting internal constructor(
 
         /**
          * From `NuanceSDK.syncKeyboardLayout`, before it waits and loads a KDB: where a language or keyboard
-         * change shows first. [isPkb] is false for an on-screen keyboard's load.
+         * change shows first. [isPkb] is false for an on-screen keyboard's load, which brings the [drawn] keyboard.
          */
         @JvmStatic
-        fun beforeEngineLayoutSync(isPkb: Boolean) {
-            instance?.onLayoutSync(isPkb)
+        fun beforeEngineLayoutSync(isPkb: Boolean, drawn: DrawnKeyboard?) {
+            instance?.onLayoutSync(isPkb, drawn)
         }
 
         /** Tests only; null removes the instance. */
@@ -403,7 +403,6 @@ class LetterLayoutEngineSync @VisibleForTesting internal constructor(
                 engineLetters = { language -> engineLettersFor(builtIns, language, keypad(), keypadType(), layoutSet()) },
                 chosenId = { language -> LetterLayoutChoice.chosenId(PrefsManager.getPrefs(app), language, LetterLayout.Target.PKB) },
                 chosenLayout = { language -> LetterLayoutChoice.forTyping(app, language) },
-                onScreenKeyboard = { drawnOnScreen() },
                 builtInLayout = { language ->
                     if (LetterLayoutChoice.keypadLettersChosen(app, language)) keypadLettersDocument(builtIns, keypad())
                     else builtIns.builtIn(language, keypad(), keypadType(), layoutSet())
@@ -411,26 +410,6 @@ class LetterLayoutEngineSync @VisibleForTesting internal constructor(
                 shippedLayout = { language, set -> KeypadKdbs.shippedLetters(builtIns)(language, set) },
                 store = KdbStore.forApp(app),
             )
-        }
-
-        /** The last keyboard read on the main thread, for decisions taken elsewhere. */
-        @Volatile
-        private var lastDrawn: DrawnKeyboard? = null
-
-        /** Alphabet and Shift layer off the switcher's builder; off the main thread, the last one read there. */
-        private fun drawnOnScreen(): DrawnKeyboard? {
-            if (Looper.myLooper() != Looper.getMainLooper()) return lastDrawn
-            val builder = KeyboardSwitcher.getInstance()?.keyboardBuilder ?: return lastDrawn
-            val drawn = try {
-                val alphabet = builder.getKeyboardForShift(0, false)
-                val shifted = try { builder.getKeyboardForShift(1, false) } catch (e: Exception) { null }
-                DrawnKeyboards.read(alphabet, shifted)
-            } catch (e: Exception) {
-                Log.w(TAG, "on-screen keyboard: could not read it: ${e.message}")
-                null
-            }
-            if (drawn != null) lastDrawn = drawn
-            return drawn ?: lastDrawn
         }
 
         /**

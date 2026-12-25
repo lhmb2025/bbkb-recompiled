@@ -141,7 +141,7 @@ class LetterLayoutEngineSyncTest {
 
     private fun keyboard(language: String?) {
         this.language = language
-        LetterLayoutEngineSync.beforeEngineLayoutSync(true)
+        LetterLayoutEngineSync.beforeEngineLayoutSync(true, null)
         settle()
     }
 
@@ -372,17 +372,6 @@ class LetterLayoutEngineSyncTest {
         assertEquals(before, submits)
         keyboard("de")
         assertEquals(before + 1, submits)
-    }
-
-    @Test
-    fun onScreenLayoutSyncs_changeNothing() {
-        deviceVariant("athena")
-        activate(swap)
-        val before = submits
-        language = "de"
-        LetterLayoutEngineSync.beforeEngineLayoutSync(false)
-        settle()
-        assertEquals(before, submits)
     }
 
     @Test
