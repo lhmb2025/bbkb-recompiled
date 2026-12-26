@@ -194,6 +194,18 @@ ET9STATUS xt9kdb_commit_candidates(void* ctx, float ax, float ay);
 int xt9kdb_point_to_candidates(const ET9KdbLoaded* m, float x, float y,
                                ET9SYMB* symbs, ET9U8* freqs, int max);
 
+/* 1 when the keyboard's letters are not a-z (Cyrillic, Greek, Arabic, ...): the letter tests above
+ * then take its regional keys, and the ranker works on symbols instead of ASCII. */
+int xt9kdb_model_is_nonlatin(const ET9KdbLoaded* m);
+/* Default samples in a key's cell before a swipe passing over it feeds that letter. Extra letters cost
+ * more on a non-Latin keyboard: the engine must match them all, and there is no owned recall to find
+ * the word it then misses. 12 was the best of 6, 9, 12, 16 on Russian and Ukrainian at three speeds. */
+#define XT9_CROSS_MIN_LATIN 6
+#define XT9_CROSS_MIN_NONLATIN 12
+ET9SYMB xt9kdb_symbol_lower(ET9SYMB c);
+/* Index of the key a letter is typed on, its long-press letters included; -1 if none. */
+int xt9kdb_key_for_symbol(const ET9KdbLoaded* m, ET9SYMB symb);
+
 /* Verified English qwerty_pkb layout (30 keys, 1080x324): differential-harness ground truth and
  * default model. */
 extern const ET9KdbLoaded XT9_QWERTY_PKB_EN;
@@ -254,6 +266,16 @@ typedef struct {
 void  xt9kdb_rank_prepare(Xt9RankPath* rp, const ET9KdbLoaded* m, const Xt9DecParams* p,
                           const Xt9DecPt* path, ET9U32 pathN);
 float xt9kdb_rank_score_prepared(const Xt9RankPath* rp, const char* word, int listIndex);
+float xt9kdb_rank_score_symbols(const Xt9RankPath* rp, const ET9SYMB* word, int len, int listIndex);
+/* Helpers of the deposit-time ranking on a non-Latin keyboard (kdb_trace.c); words as symbols. */
+int xt9kdb_symbols_equal(const ET9SYMB* a, int an, const ET9SYMB* b, int bn);          /* ignoring case */
+int xt9kdb_symbols_double_expansion(const ET9SYMB* cand, int cn, const ET9SYMB* echo, int en);
+int xt9kdb_symbols_dwell_support(const ET9KdbLoaded* m, const Xt9DecPt* sp, ET9U32 n,
+                                 const ET9SYMB* w, int wn, int thr_ms);
+/* UTF-8 of `n` BMP symbols, NUL-terminated and never cut inside a character; returns the length. */
+int xt9kdb_symbols_to_utf8(const ET9SYMB* w, int n, char* out, int outsz);
+/* Gesture word buffer: 63 symbols of up to 3 bytes each, plus the NUL. */
+#define XT9_GESTURE_WORD_MAX 192
 
 /* Recall-index selfcheck (kdb_trace.c): the live O(N) (first,last)-letter bucket builder must match
  * the reference O(26*26*N) builder byte for byte. corrupt != 0 flips one reference entry (negative

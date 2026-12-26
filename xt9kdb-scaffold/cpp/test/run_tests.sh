@@ -23,6 +23,7 @@ build() {  # build <out-name> [extra cc args...] <test source>
 build selftest test/owned_selftest.c
 build diff     test/diff_harness.c
 build decode   test/decode_drv.c
+build nonlatin test/nonlatin_selftest.c
 build nkl      test/kdb_nkl_selftest.c
 build band     test/kdb_band_selftest.c
 build recall   test/recall_index_selftest.c
@@ -88,6 +89,8 @@ stage "multi-code keyCodes (L13): Greek/Arabic NKL == committed dumps" multicode
 stage "athena uneven row bands (90/180/180)"                      "$OUT/band" ../../app/src/main/assets/kdb/keypad_pkb_athena_test.xml
 stage "owned-recall index (O(N) builder == reference; negative control)" "$OUT/recall"
 stage "gesture decoder (synthetic curved paths; shallow corners must resolve)" "$OUT/decode"
+stage "swipes on non-Latin keyboards (decode and ranking; Latin sets stay a-z)" \
+    "$OUT/nonlatin" ../../app/src/main/assets/kdb ../reference/kdb_vkb
 # Every corpus gesture x a slice of the recall table: prepared == one-shot == oracle, as bits.
 rank_prepare_stage() { "$OUT/rankprep" 2>/dev/null | tail -4; }
 stage "ranker path precompute (scores bit-identical to the original scorer)" rank_prepare_stage

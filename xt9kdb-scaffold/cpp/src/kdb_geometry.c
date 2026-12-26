@@ -148,6 +148,58 @@ int xt9kdb_point_to_key(const ET9KdbLoaded* m, float x, float y) {
     return best;
 }
 
+/* Letters of the alphabets beyond Latin that type one symbol per key: Greek to Khmer, Mongolian and
+ * Limbu. Left out: Hangul jamo and the CJK sets (the engine composes those), Latin Extended
+ * Additional, punctuation and presentation forms. */
+static int nonlatin_letter(ET9U16 c) {
+    if (c < 0x0370 || c >= 0x2000) return 0;
+    return !(c >= 0x1100 && c <= 0x11FF) && !(c >= 0x1E00 && c <= 0x1EFF);
+}
+/* 1 when the keyboard's letters are not a-z: its regional non-Latin keys outnumber its a-z keys. */
+int xt9kdb_model_is_nonlatin(const ET9KdbLoaded* m) {
+    int az = 0, other = 0;
+    if (!m || !m->keys) return 0;
+    for (ET9U16 i = 0; i < m->keyCount; i++) {
+        ET9U16 c = m->keys[i].keyCode;
+        if (c >= 'a' && c <= 'z') az++;
+        else if (m->keys[i].type == 1 && nonlatin_letter(c)) other++;
+    }
+    return other > az;
+}
+static int is_letter_key(const ET9KdbKey* k, int nonlatin) {
+    if (nonlatin) return k->type == 1 && nonlatin_letter(k->keyCode);
+    return k->keyCode >= 'a' && k->keyCode <= 'z';
+}
+
+/* Lower case of a symbol in the scripts with case that a key can carry: ASCII, Greek, Cyrillic,
+ * Armenian. Own table: the C library's towlower depends on the locale and the Android version. */
+ET9SYMB xt9kdb_symbol_lower(ET9SYMB c) {
+    if (c < 0x80) return (c >= 'A' && c <= 'Z') ? (ET9SYMB)(c + 32) : c;
+    if (c == 0x0386) return 0x03AC;
+    if (c >= 0x0388 && c <= 0x038A) return (ET9SYMB)(c + 37);
+    if (c == 0x038C) return 0x03CC;
+    if (c == 0x038E || c == 0x038F) return (ET9SYMB)(c + 63);
+    if (c >= 0x0391 && c <= 0x03AB && c != 0x03A2) return (ET9SYMB)(c + 32);
+    if (c >= 0x0400 && c <= 0x040F) return (ET9SYMB)(c + 80);
+    if (c >= 0x0410 && c <= 0x042F) return (ET9SYMB)(c + 32);
+    if (c == 0x04C0) return 0x04CF;
+    if (c >= 0x04C1 && c <= 0x04CE) return (ET9SYMB)(c + (c & 1));
+    if ((c >= 0x0460 && c <= 0x0481) || (c >= 0x048A && c <= 0x052F)) return (ET9SYMB)(c | 1);
+    if (c >= 0x0531 && c <= 0x0556) return (ET9SYMB)(c + 48);
+    return c;
+}
+
+/* The key a letter is typed on: the key whose own letter it is, else the first key that has it among
+ * its alternates (Russian yo on the ye key). -1 if the keyboard lacks it. */
+int xt9kdb_key_for_symbol(const ET9KdbLoaded* m, ET9SYMB symb) {
+    if (!m || !m->keys) return -1;
+    ET9SYMB c = xt9kdb_symbol_lower(symb);
+    for (ET9U16 i = 0; i < m->keyCount; i++) if (m->keys[i].keyCode == c) return (int)i;
+    for (ET9U16 i = 0; i < m->keyCount; i++)
+        for (int j = 1; j < m->keys[i].codeCount; j++) if (m->keys[i].codes[j] == c) return (int)i;
+    return -1;
+}
+
 /* Ambiguous candidate set for an authored point: nearest letter keys within ~1.5 key-widths,
  * nearest-first with descending byte freqs, fed to AW via ET9AddCustomSymbolSet.
  * Returns the count (<= max). */
@@ -156,9 +208,10 @@ int xt9kdb_point_to_candidates(const ET9KdbLoaded* m, float x, float y,
     if (!m || !m->keys || max <= 0) return 0;
     int cap = max < 12 ? max : 12;
     float bestd[12]; int besti[12]; int n = 0;
+    const int nonlatin = xt9kdb_model_is_nonlatin(m);
     for (ET9U16 i = 0; i < m->keyCount; i++) {
         const ET9KdbKey* k = &m->keys[i];
-        if (!(k->keyCode >= 'a' && k->keyCode <= 'z')) continue;   /* ambiguity is over letters */
+        if (!is_letter_key(k, nonlatin)) continue;   /* ambiguity is over letters */
         float dx = x - (float)(k->cx + k->biasX), dy = y - (float)(k->cy + k->biasY);
         float d = dx * dx + dy * dy;
         if (n < cap || d < bestd[n - 1]) {
@@ -174,12 +227,19 @@ int xt9kdb_point_to_candidates(const ET9KdbLoaded* m, float x, float y,
     float kw = (float)(p0->right - p0->left); if (kw < 1.0f) kw = 108.0f;
     float rad2 = (1.5f * kw) * (1.5f * kw);
     int out = 0;
-    for (int j = 0; j < n; j++) {
+    for (int j = 0; j < n && out < max; j++) {
         if (bestd[j] > rad2) break;
         symbs[out] = m->keys[besti[j]].keyCode;
         int f = 255 - 45 * j; if (f < 40) f = 40;   /* rank-weighted: nearest highest */
         freqs[out] = (ET9U8)f;
         out++;
+        /* The nearest key's long-press letters too (Ukrainian yi on the i key): the engine takes them
+         * as other letters, and never offers a word whose first letter is not in the first set. */
+        const ET9KdbKey* k = &m->keys[besti[j]];
+        for (int a = 1; nonlatin && j == 0 && a < k->codeCount && a <= 3 && out < max; a++)
+            if (nonlatin_letter(k->codes[a]) && k->codes[a] != k->keyCode) {
+                symbs[out] = k->codes[a]; freqs[out] = 230; out++;
+            }
     }
     return out;
 }

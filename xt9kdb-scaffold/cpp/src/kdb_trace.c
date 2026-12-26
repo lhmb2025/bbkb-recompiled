@@ -66,6 +66,49 @@ XT9_DEVICE_ONLY static int dbl_dwell_support(const ET9KdbLoaded* m, const Xt9Dec
     return 0;
 }
 
+/* The three tests above for a non-Latin keyboard, on symbols. */
+int xt9kdb_symbols_equal(const ET9SYMB* a, int an, const ET9SYMB* b, int bn) {
+    if (an != bn) return 0;
+    for (int i = 0; i < an; i++) if (xt9kdb_symbol_lower(a[i]) != xt9kdb_symbol_lower(b[i])) return 0;
+    return 1;
+}
+int xt9kdb_symbols_double_expansion(const ET9SYMB* cand, int cn, const ET9SYMB* echo, int en) {
+    if (en < 1 || cn != en + 1) return 0;
+    for (int i = 0; i < en; i++) {
+        if (xt9kdb_symbol_lower(cand[i]) != xt9kdb_symbol_lower(echo[i])) return 0;
+        if (xt9kdb_symbol_lower(cand[i + 1]) == xt9kdb_symbol_lower(cand[i])
+            && xt9kdb_symbols_equal(cand + i + 2, cn - i - 2, echo + i + 1, en - i - 1)) return 1;
+    }
+    return 0;
+}
+int xt9kdb_symbols_dwell_support(const ET9KdbLoaded* m, const Xt9DecPt* sp, ET9U32 n,
+                                 const ET9SYMB* w, int wn, int thr_ms) {
+    if (!m || !sp || n < 2) return 0;
+    for (int i = 1; i < wn; i++) {
+        if (xt9kdb_symbol_lower(w[i]) != xt9kdb_symbol_lower(w[i - 1])) continue;
+        int k = xt9kdb_key_for_symbol(m, w[i]);
+        if (k < 0) continue;
+        float r = 0.65f * (float)(m->keys[k].right - m->keys[k].left);
+        if (dwell_at_key(sp, n, (float)m->keys[k].cx, (float)m->keys[k].cy, r) >= (float)thr_ms) return 1;
+    }
+    return 0;
+}
+int xt9kdb_symbols_to_utf8(const ET9SYMB* w, int n, char* out, int outsz) {
+    int o = 0;
+    if (!out || outsz <= 0) return 0;
+    for (int i = 0; i < n; i++) {
+        unsigned c = w[i];
+        int need = c < 0x80 ? 1 : c < 0x800 ? 2 : 3;
+        if (o + need >= outsz) break;
+        if (need == 1) out[o++] = (char)c;
+        else if (need == 2) { out[o++] = (char)(0xC0 | (c >> 6)); out[o++] = (char)(0x80 | (c & 0x3F)); }
+        else { out[o++] = (char)(0xE0 | (c >> 12)); out[o++] = (char)(0x80 | ((c >> 6) & 0x3F));
+               out[o++] = (char)(0x80 | (c & 0x3F)); }
+    }
+    out[o] = 0;
+    return o;
+}
+
 /* Live LDB frequency of selection-list candidate `gi`: L = *(P)+0x8, ET9AWSelLstGetWord@0xef7e4
  * (L,&entry,gi) returns the 616-byte entry. foff picks the float32 field: 0x124 (default) is the
  * LDB+DLM frequency, 0x12c the context-scaled one (debug.et9.freqoff). Returns <0 if unavailable. */
@@ -369,7 +412,7 @@ static int foreign_contact(ET9U64 touchId) {
 
 /* Deposit-ranked gesture word, filled in owned_pst_v2 and taken once per seq. Outside the
  * CUTOVER guard because xt9kdb_variant_jni.c calls it in both modes (DIFF never fills it). */
-static char   g_gesture_word[80];
+static char   g_gesture_word[XT9_GESTURE_WORD_MAX];   /* UTF-8 */
 static ET9U32 g_gesture_word_seq;   /* rank-snapshot seq this word belongs to; 0 = none */
 
 int xt9kdb_take_gesture_word(ET9U32 seq, char* out, int outsz) {
@@ -802,7 +845,8 @@ static ET9STATUS owned_pst_v2(void* ctx) {
     if (wpdev < 0) wpdev = own_v2_prop("debug.et9.ownwpdev", 0);   /* centi key-units; 0 = default */
     /* Key-crossing recovery for collinear pass-through letters (coffee's f): min samples in a
      * distinct key cell to emit it. Lower values over-segment short words; 0 = off. */
-    if (xcross < 0) xcross = own_v2_prop("debug.et9.owncross", 6);
+    enum { CROSS_UNSET = 10 };   /* the property holds one digit */
+    if (xcross < 0) xcross = own_v2_prop("debug.et9.owncross", CROSS_UNSET);
     /* Length-adaptive feed (default off): the minimal feed under-segments long sloppy swipes,
      * the dense one over-segments short words, so adopt the dense decode when it yields
      * >= ownfeedlen positions. */
@@ -813,7 +857,8 @@ static ET9STATUS owned_pst_v2(void* ctx) {
     if (dwell > 0) p.dwell_min = dwell > 1 ? dwell : 7;    /* 1 = default threshold, N>1 = exact */
     p.feed_minimal = fmin;    /* recall wants clean minimal positions */
     if (wpdev > 0) p.wp_dev = wpdev / 100.0f;
-    if (xcross > 0) p.cross_min = xcross;   /* key-crossing recovery (debug.et9.owncross) */
+    p.cross_min = xcross != CROSS_UNSET ? xcross
+                : xt9kdb_model_is_nonlatin(g_kdb_model) ? XT9_CROSS_MIN_NONLATIN : XT9_CROSS_MIN_LATIN;
 
     int np = xt9kdb_decode_gesture(sp, g_n, g_kdb_model, &p, pos, 64);
     if (np <= 0) { XT9KDB_LOGE("ownV2: decode produced no positions — refusing feed"); return ET9STATUS_ERROR; }
@@ -830,6 +875,7 @@ static ET9STATUS owned_pst_v2(void* ctx) {
 
     ET9STATUS st = clear_all(wsi);
     char spell[65]; int spn = 0, fed = 0;
+    ET9SYMB echo[64]; int echon = 0;   /* the same spell as symbols, for a non-Latin keyboard */
     for (int i = 0; i < np; i++) {
         if (!pos[i].nsymb) continue;
         st = add_custom(wsi, pos[i].symbs, pos[i].freqs, pos[i].nsymb, 0, 0, 0);
@@ -837,6 +883,7 @@ static ET9STATUS owned_pst_v2(void* ctx) {
         else fed++;
         if (spn < 64) {
             ET9SYMB s = pos[i].symbs[0];
+            echo[echon++] = s;
             spell[spn++] = (s >= 32 && s < 127) ? (char)s : '?';
         }
     }
@@ -870,8 +917,8 @@ static ET9STATUS owned_pst_v2(void* ctx) {
             XT9KDB_LOGF("ownRankC: build ret=%d count=%u — bailing to Java path", (int)bst, count);
         } else {
             static unsigned char wi[WORDINFO_SIZE];
-            char cand[80];
-            char bestw[80]; float bestScore = 1e9f; int bestIdx = -1; int bestRank = 0x7fffffff;
+            char cand[XT9_GESTURE_WORD_MAX];
+            char bestw[XT9_GESTURE_WORD_MAX]; float bestScore = 1e9f; int bestIdx = -1; int bestRank = 0x7fffffff;
             static int rankmax = -1;
             if (rankmax < 0) { char v[PROP_VALUE_MAX];
                 rankmax = (__system_property_get("debug.et9.rankmax", v) > 0) ? atoi(v) : 350; }
@@ -916,7 +963,9 @@ static ET9STATUS owned_pst_v2(void* ctx) {
             if (langgate < 0) { char v[PROP_VALUE_MAX];
                 langgate = (__system_property_get("debug.et9.langgate", v) > 0) ? atoi(v) : 1; }
             const int langid = xt9_active_lang(base, P);
-            const int english = xt9kdb_lang_is_english(langgate, langid);
+            /* No English table word can be typed on a non-Latin keyboard, whatever the engine says. */
+            const int nonlatin = xt9kdb_model_is_nonlatin(g_kdb_model);
+            const int english = !nonlatin && xt9kdb_lang_is_english(langgate, langid);
             if (langid != last_langid) {
                 last_langid = langid;
                 XT9KDB_LOGD("ownRankC locale: langid=0x%x english=%d gate=%d", langid, english, langgate);
@@ -928,6 +977,8 @@ static ET9STATUS owned_pst_v2(void* ctx) {
             const int dwell_thr = xt9kdb_active_pkb() ? dwlp_ms : dwl_ms;
             const int dwell_w = xt9kdb_active_pkb() ? dwp_c : dw_c;
             const int dwell_on = dwell_thr > 0 && dwell_w > 0;
+            /* On a non-Latin keyboard the engine itself tells: a dictionary word has a nonzero 0x128. */
+            int echoUnknown = 0;
             float bestGeo = 1e9f;
             /* The path half of every score below, prepared once per gesture. */
             Xt9RankPath rpath;
@@ -940,11 +991,13 @@ static ET9STATUS owned_pst_v2(void* ctx) {
                 ET9U32 wlen = *(ET9U32*)(wi + WORDINFO_LEN_OFF);
                 if (wlen == 0 || wlen > 63) continue;
                 const ET9U16* wc = (const ET9U16*)(wi + WORDINFO_WORD_OFF);
-                int k = 0; for (; k < (int)wlen; k++) cand[k] = (wc[k] >= 32 && wc[k] < 127) ? (char)wc[k] : '?';
-                cand[k] = 0;
-                float geo = xt9kdb_rank_score_prepared(&rpath, cand, (int)gi);
+                if (nonlatin) xt9kdb_symbols_to_utf8(wc, (int)wlen, cand, (int)sizeof(cand));
+                else { int k = 0; for (; k < (int)wlen; k++) cand[k] = (wc[k] >= 32 && wc[k] < 127) ? (char)wc[k] : '?';
+                cand[k] = 0; }
+                float geo = nonlatin ? xt9kdb_rank_score_symbols(&rpath, wc, (int)wlen, (int)gi)
+                                     : xt9kdb_rank_score_prepared(&rpath, cand, (int)gi);
                 if (diag && pl < 1440) pl += snprintf(poollog + pl, sizeof(poollog) - pl, "%d:%s=%.2f ", gi, cand, (double)geo);
-                char lc[80]; { int j = 0; for (; cand[j] && j < 79; j++) lc[j] = (cand[j]>='A'&&cand[j]<='Z')?cand[j]+32:cand[j]; lc[j]=0; }
+                char lc[80]; { int j = 0; for (; !nonlatin && cand[j] && j < 79; j++) lc[j] = (cand[j]>='A'&&cand[j]<='Z')?cand[j]+32:cand[j]; lc[j]=0; }
                 /* Live engine frequency when available, else the table; log10 of the raw count
                  * matches the table's ~0..6 zipf scale. */
                 float lf = livefreq ? xt9_live_freq(base, P, (int)gi, g_freqoff) : -1.0f;
@@ -964,7 +1017,16 @@ static ET9STATUS owned_pst_v2(void* ctx) {
                 }
                 if (echoNonword && !strcmp(lc, lspell)) s += we_c / 100.0f;
                 if (wd_c > 0 && echoNonword && is_double_expansion(lc, lspell)) s -= wd_c / 100.0f;
-                if (dwell_on && dbl_dwell_support(g_kdb_model, sp, g_n, lc, dwell_thr)) s -= dwell_w / 100.0f;
+                if (nonlatin) {   /* lc is empty here: the ASCII tests above find nothing, the one below must not read it */
+                    const int isEcho = xt9kdb_symbols_equal(wc, (int)wlen, echo, echon);
+                    if (isEcho) echoUnknown = livefreq && !(xt9_live_freq(base, P, (int)gi, 0x128) > 0.0f);
+                    if (echoUnknown && isEcho) s += we_c / 100.0f;
+                    if (wd_c > 0 && echoUnknown && xt9kdb_symbols_double_expansion(wc, (int)wlen, echo, echon))
+                        s -= wd_c / 100.0f;
+                    if (dwell_on && xt9kdb_symbols_dwell_support(g_kdb_model, sp, g_n, wc, (int)wlen, dwell_thr))
+                        s -= dwell_w / 100.0f;
+                }
+                if (dwell_on && !nonlatin && dbl_dwell_support(g_kdb_model, sp, g_n, lc, dwell_thr)) s -= dwell_w / 100.0f;
                 int rk = freq_rank(lc);   /* tie-break toward the more-common word on identical scores */
                 if (s < bestScore - 1e-4f || (s < bestScore + 1e-4f && rk < bestRank)) {
                     bestScore = s; bestGeo = geo; bestIdx = gi; bestRank = rk; int j = 0;

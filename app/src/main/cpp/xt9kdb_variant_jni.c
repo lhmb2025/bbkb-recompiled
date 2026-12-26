@@ -125,7 +125,7 @@ Java_com_blackberry_nuanceshim_Xt9KdbVariant_nativeRecognizerFailures(JNIEnv* en
 JNIEXPORT jstring JNICALL
 Java_com_blackberry_nuanceshim_Xt9KdbVariant_nativeTakeGestureWord(JNIEnv* env, jclass cls, jint seq) {
     (void)cls;
-    char buf[80];
+    char buf[XT9_GESTURE_WORD_MAX];
     if (seq <= 0) return NULL;
     if (xt9kdb_take_gesture_word((ET9U32)seq, buf, (int)sizeof(buf)) <= 0) return NULL;
     return (*env)->NewStringUTF(env, buf);

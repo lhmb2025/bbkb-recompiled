@@ -96,6 +96,18 @@ static int word_ideal(const Xt9RankPath* rp, const char* word, RPt* out, int max
     return n;
 }
 
+/* Same for symbols of any script; letters the keyboard has no key for are skipped. */
+static int symbols_ideal(const Xt9RankPath* rp, const ET9SYMB* word, int len, RPt* out, int max) {
+    int n = 0;
+    for (int i = 0; i < len && n < max; i++) {
+        int k = xt9kdb_key_for_symbol(rp->m, word[i]);
+        if (k < 0) continue;
+        out[n].x = (float)rp->m->keys[k].cx; out[n].y = (float)rp->m->keys[k].cy;
+        n++;
+    }
+    return n;
+}
+
 /* Precomputes the gesture-only parts of a score (one swipe meets up to ~1,560 candidates). The
  * letter->key table is rebuilt from m each time so it cannot outlive an in-place KDB reload. */
 void xt9kdb_rank_prepare(Xt9RankPath* rp, const ET9KdbLoaded* m, const Xt9DecParams* p,
@@ -119,12 +131,10 @@ void xt9kdb_rank_prepare(Xt9RankPath* rp, const ET9KdbLoaded* m, const Xt9DecPar
     rp->ok = 1;
 }
 
-/* Scores one candidate against a prepared gesture. Lower is better; 1e9 if unscorable. */
-float xt9kdb_rank_score_prepared(const Xt9RankPath* rp, const char* word, int listIndex) {
-    RPt ideal[64], ri[RANK_N];
-    if (!rp || !rp->ok || !word || !word[0]) return 1e9f;
+/* Scores an ideal polyline against a prepared gesture. Lower is better; 1e9 if unscorable. */
+static float score_ideal(const Xt9RankPath* rp, const RPt* ideal, int in, int listIndex) {
+    RPt ri[RANK_N];
     const Xt9DecParams* p = rp->p;
-    int in = word_ideal(rp, word, ideal, 64);
     if (in == 0) return 1e9f;
     resample(ideal, sizeof *ideal, in, ri);
     float shape = 0.0f;
@@ -140,6 +150,20 @@ float xt9kdb_rank_score_prepared(const Xt9RankPath* rp, const char* word, int li
                                   : fabsf(plen - ilen);   /* near-zero ideal (single key): absolute */
     return shape + XT9_RANK_W_ANCHOR * anchors + XT9_RANK_W_LEN * lenMis
                  + XT9_RANK_W_LIST * (float)listIndex;
+}
+
+/* Scores one candidate against a prepared gesture. */
+float xt9kdb_rank_score_prepared(const Xt9RankPath* rp, const char* word, int listIndex) {
+    RPt ideal[64];
+    if (!rp || !rp->ok || !word || !word[0]) return 1e9f;
+    return score_ideal(rp, ideal, word_ideal(rp, word, ideal, 64), listIndex);
+}
+
+/* The same score for a word given as symbols, on a keyboard whose letters are not a-z. */
+float xt9kdb_rank_score_symbols(const Xt9RankPath* rp, const ET9SYMB* word, int len, int listIndex) {
+    RPt ideal[64];
+    if (!rp || !rp->ok || !word || len <= 0) return 1e9f;
+    return score_ideal(rp, ideal, symbols_ideal(rp, word, len, ideal, 64), listIndex);
 }
 
 /* One-shot form for scoring a few words per gesture. */
