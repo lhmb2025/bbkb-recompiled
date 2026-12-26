@@ -550,6 +550,9 @@ class BlackBerryIME : InputMethodService(),
         StartupTiming.end("ime.singletons.richInputMethodManager", t)
         t = StartupTiming.begin()
         SubtypeManager.initialize(applicationContext)
+        // Android reports only later language changes, and a physical keyboard skips the per-field
+        // reset, so the starting language's converter (Telex, Hangul, Romaji) is installed here.
+        inputLogic.mComposingTracker.setConverterByName(subtypeManager.getCurrentConverterDescriptor())
         StartupTiming.end("ime.singletons.subtypeManager", t)
         t = StartupTiming.begin()
         AudioAndHapticFeedbackManager.init(this)

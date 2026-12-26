@@ -147,6 +147,11 @@ public final class SuggestionEngine {
         final boolean typedWordIsValid = autoCorrectEnabled && composingTracker.isComposing
                 && composingText != null && composingText.length() > 1
                 && this.mDictionaryLoader.isWordValid(composingText, true);
+        if (typedWordIsValid && composingTracker.hasInputMethodConverter) {
+            // A lookup that finds the word empties the engine's buffer, and the bridge does not
+            // replay a converter composition (Telex, Hangul), so it is put back here.
+            this.mDictionaryLoader.restoreConverterComposition(composingTracker);
+        }
         SuggestionResult perfLogger = this.mDictionaryLoader.generateSuggestions(composingTracker, prevWordsInfo, proximityGrid, stripSettings, 0);
         dropLearnedOnlyWords(perfLogger.getSuggestions(), composingText, perfLogger.locale);
         ArrayList<SuggestedWords.SuggestedWordInfo> suggestions = applyCaseTransform(composingTracker, perfLogger, trailingApostrophes);

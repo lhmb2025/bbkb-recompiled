@@ -326,6 +326,14 @@ public class DictionaryLoader {
         return false;
     }
 
+    /** {@link Dictionary#restoreConverterComposition} on the main dictionary. */
+    public void restoreConverterComposition(ComposingSnapshot composing) {
+        Dictionary dict = this.mDictionaryGroup.mMainDictionary;
+        if (dict != null) {
+            dict.restoreConverterComposition(composing);
+        }
+    }
+
     /** Whether the language dictionaries alone know {@code word} as written, ignoring the learned model. */
     public boolean isDictionaryWord(String word) {
         if (TextUtils.isEmpty(word)) {

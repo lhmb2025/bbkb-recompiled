@@ -65,6 +65,10 @@ public abstract class Dictionary {
 
     public abstract boolean isWordValid(String word);
 
+    /** Puts back a converter composition that {@link #isWordValid} removed from the engine. */
+    public void restoreConverterComposition(ComposingSnapshot composing) {
+    }
+
     /** Forgets a learned word the user rejected; ignored without a learned model. */
     public boolean unlearnWord(String word) {
         return false;

@@ -89,11 +89,14 @@ class SuggestionEngineTypedWordGuardTest {
         `when`(loader.isWordValid(word, true)).thenReturn(true)
     }
 
-    private fun run(typed: String, autoCorrectEnabled: Boolean = true): SuggestedWords {
+    private fun run(typed: String, autoCorrectEnabled: Boolean = true): SuggestedWords =
+        run(tracker(typed), autoCorrectEnabled)
+
+    private fun run(tracker: ComposingTextTracker, autoCorrectEnabled: Boolean = true): SuggestedWords {
         var out: SuggestedWords? = null
         engine.getSuggestedWords(
             org.robolectric.RuntimeEnvironment.getApplication(),
-            tracker(typed),
+            tracker,
             PrevWordsInfo.EMPTY_PREV_WORDS_INFO,
             null,
             null,
@@ -177,6 +180,33 @@ class SuggestionEngineTypedWordGuardTest {
         run("about", autoCorrectEnabled = false)
 
         verify(loader, never()).isWordValid(anyString(), anyBoolean())
+    }
+
+    @Test
+    fun aConverterComposition_isPutBackAfterTheLookup() {
+        // Telex "ti" is a word: the lookup empties the engine's buffer, and without the restore
+        // "tie" types "e".
+        dictionaryKnows("ti")
+        engineReturns("ti" to KIND_TYPED, "tin" to KIND_COMPLETION)
+        val telex = tracker("ti")
+        `when`(telex.hasInputMethodConverter()).thenReturn(true)
+
+        run(telex)
+
+        val order = org.mockito.Mockito.inOrder(loader)
+        order.verify(loader).isWordValid("ti", true)
+        order.verify(loader).restoreConverterComposition(any(ComposingSnapshot::class.java))
+        order.verify(loader).generateSuggestions(any(ComposingSnapshot::class.java), any(), any(), any(), anyInt())
+    }
+
+    @Test
+    fun anOrdinaryComposition_isLeftToTheBridgesReplay() {
+        dictionaryKnows("about")
+        engineReturns("about" to KIND_TYPED, "bout" to KIND_CORRECTION)
+
+        run("about")
+
+        verify(loader, never()).restoreConverterComposition(any(ComposingSnapshot::class.java))
     }
 
     @Test

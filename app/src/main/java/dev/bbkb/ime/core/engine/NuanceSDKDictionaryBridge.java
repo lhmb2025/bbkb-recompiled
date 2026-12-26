@@ -6,6 +6,9 @@ import android.util.Log;
 
 import dev.bbkb.ime.BuildConfig;
 
+import dev.bbkb.ime.core.inputmethod.HangulInputProcessor;
+import dev.bbkb.ime.core.inputmethod.InputMethodCallback;
+import dev.bbkb.ime.core.inputmethod.TextComposer;
 import dev.bbkb.ime.core.textinput.composing.ComposingSnapshot;
 import dev.bbkb.ime.core.textinput.composing.ComposingTextTracker;
 import dev.bbkb.ime.personaldictionary.DictionaryManager;
@@ -35,6 +38,10 @@ import dev.bbkb.ime.core.shared.InputPathDebug;
 
 
 public class NuanceSDKDictionaryBridge extends Dictionary {
+
+    /** Stateless: only {@code processSymbols} is called on them. */
+    private static final InputMethodCallback TELEX_REPLAY = new TextComposer();
+    private static final InputMethodCallback HANGUL_REPLAY = new HangulInputProcessor();
 
     private Set<Locale> locales;
 
@@ -616,6 +623,23 @@ public class NuanceSDKDictionaryBridge extends Dictionary {
     @Override // dev.bbkb.ime.core.engine.Dictionary
     public boolean isDictionaryWord(String word) {
         return this.nuanceSdk.isSpellingCorrectWithoutLearnedWords(word);
+    }
+
+    /** The same feed as the tracker's rebuild after a mid-word edit; on the engine thread. */
+    @Override // dev.bbkb.ime.core.engine.Dictionary
+    public void restoreConverterComposition(ComposingSnapshot composing) {
+        final InputMethodCallback converter;
+        if (composing.converterType == InputMethodCallback.ConverterType.VIETNAMESE_TELEX) {
+            converter = TELEX_REPLAY;
+        } else if (composing.converterType == InputMethodCallback.ConverterType.HANGUL) {
+            converter = HANGUL_REPLAY;
+        } else {
+            return;
+        }
+        // Lower case: the converters know only small letters (a capital Đ would be fed as D), and
+        // the tracker re-applies the typed capitals to the engine's word.
+        this.nuanceSdk.clear();
+        converter.processSymbols(composing.text.toLowerCase(Locale.ROOT), this.nuanceSdk);
     }
 
     /**
