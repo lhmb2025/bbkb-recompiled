@@ -45,13 +45,19 @@ class ThreeRowKeypadBarTest {
         KeyboardBuilder.clearKeyboardCache()
     }
 
-    private fun bar(keypadType: String, element: Int = 0): Keyboard {
+    private fun bar(
+        keypadType: String,
+        element: Int = 0,
+        keypad: String = "qwerty",
+        locale: String = "en_US",
+        layoutSet: String = "qwerty",
+    ): Keyboard {
         DeviceProfile.installForTest(
-            DeviceCapabilities.forShape(DeviceCapabilities.DetectedDeviceType.PKB, true, false, false, "qwerty", keypadType),
+            DeviceCapabilities.forShape(DeviceCapabilities.DetectedDeviceType.PKB, true, false, false, keypad, keypadType),
         )
         KeyboardBuilder.clearKeyboardCache()
-        val subtype = InputMethodSubtype.InputMethodSubtypeBuilder().setSubtypeLocale("en_US")
-            .setSubtypeMode("keyboard").setSubtypeExtraValue("KeyboardLayoutSet=qwerty").build()
+        val subtype = InputMethodSubtype.InputMethodSubtypeBuilder().setSubtypeLocale(locale)
+            .setSubtypeMode("keyboard").setSubtypeExtraValue("KeyboardLayoutSet=$layoutSet").build()
         val editor = EditorInfo().apply { inputType = InputType.TYPE_CLASS_TEXT }
         return KeyboardBuilder.Builder(BoardKeyboardFactory.themedContext(app), editor)
             .setKeyboardGeometry(1080, 900).setSubtype(subtype).build().getKeyboardForShift(element, true)
@@ -81,8 +87,36 @@ class ThreeRowKeypadBarTest {
             val hinted = bar("3row", element).keys.filter { it.hintLabel != null && it.scanCode > 0 }
             assertEquals("page ${element - 4}", "QWERTYUIOPASDFGHJKLZXCVBNM",
                 hinted.sortedBy { it.scanCode }.joinToString("") { it.hintLabel!! })
-            // The J key's own key code is the code of '&'.
+            // K's own key code is the code of the apostrophe, O's the code of '+'.
             for (key in hinted) assertEquals(key.hintLabel, key.code, KeyboardSwitcher.symbolOn(key).codePoint)
+        }
+    }
+
+    private fun symbols(keyboard: Keyboard): String =
+        keyboard.keys.filter { it.scanCode > 0 }.sortedBy { it.scanCode }.joinToString("") { it.code.toChar().toString() }
+
+    @Test
+    fun pageOneKeepsEachSymbolInPlace_onEveryBaseLayout() {
+        val letters = mapOf(
+            "qwerty" to "QWERTYUIOPASDFGHJKLZXCVBNM",
+            "qwertz" to "QWERTZUIOPASDFGHJKLYXCVBNM",
+            "azerty" to "AZERTYUIOPQSDFGHJKLWXCVBNM",
+        )
+        for ((keypad, hints) in letters) {
+            val page = bar("3row", 5, keypad)
+            assertEquals(keypad, PAGE_ONE + "$", symbols(page))
+            assertEquals(keypad, hints, page.keys.filter { it.scanCode > 0 }.sortedBy { it.scanCode }
+                .joinToString("") { it.hintLabel.orEmpty() })
+        }
+        for ((locale, set) in listOf("en_US" to "colemak", "ar" to "arabic", "ru" to "east_slavic", "fr" to "azerty")) {
+            assertEquals("$locale $set", PAGE_ONE, symbols(bar("3row", 5, locale = locale, layoutSet = set)).dropLast(1))
+        }
+    }
+
+    @Test
+    fun theLastKeyOfPageOneTypesTheLocalCurrency() {
+        for ((locale, sign) in listOf("en_US" to '$', "en_GB" to '£', "de" to '€')) {
+            assertEquals(locale, sign, symbols(bar("3row", 5, locale = locale)).last())
         }
     }
 
@@ -115,5 +149,8 @@ class ThreeRowKeypadBarTest {
 
     private companion object {
         const val PROFILE_FIELD = "current"
+
+        /** Page one in keypad order, up to the currency key. */
+        const val PAGE_ONE = "0123()_-+=#456/:;'\"*789@&"
     }
 }

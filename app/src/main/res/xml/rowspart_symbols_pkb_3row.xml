@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Symbols go by key position: the keypad's base layout changes only the hint letters. -->
 <merge xmlns:latin="http://schemas.android.com/apk/res-auto">
     <include latin:keyboardLayout="@xml/key_styles_common"/>
+    <include latin:keyboardLayout="@xml/key_styles_currency"/>
     <include latin:keyboardLayout="@xml/key_styles_number"/>
     <Row>
         <switch>
@@ -8,78 +10,75 @@
                 <Key
                     latin:keyHintLabel="A"
                     latin:keyMapScanCode="16"
-                    latin:keySpec="1"
-                    latin:moreKeys="١,๑"/>
+                    latin:keySpec="0"
+                    latin:moreKeys="٠,๐"/>
                 <Key
                     latin:keyHintLabel="Z"
                     latin:keyMapScanCode="17"
-                    latin:keySpec="2"
-                    latin:moreKeys="٢,๒"/>
+                    latin:keySpec="1"
+                    latin:moreKeys="١,๑"/>
             </case>
             <default>
                 <Key
                     latin:keyHintLabel="Q"
                     latin:keyMapScanCode="16"
-                    latin:keySpec="1"
-                    latin:moreKeys="١,๑"/>
+                    latin:keySpec="0"
+                    latin:moreKeys="٠,๐"/>
                 <Key
                     latin:keyHintLabel="W"
                     latin:keyMapScanCode="17"
-                    latin:keySpec="2"
-                    latin:moreKeys="٢,๒"/>
+                    latin:keySpec="1"
+                    latin:moreKeys="١,๑"/>
             </default>
         </switch>
         <Key
             latin:keyHintLabel="E"
             latin:keyMapScanCode="18"
-            latin:keySpec="3"
-            latin:moreKeys="٣,๓"/>
+            latin:keySpec="2"
+            latin:moreKeys="٢,๒"/>
         <Key
             latin:keyHintLabel="R"
             latin:keyMapScanCode="19"
-            latin:keySpec="4"
-            latin:moreKeys="٤,๔"/>
+            latin:keySpec="3"
+            latin:moreKeys="٣,๓"/>
         <Key
             latin:keyHintLabel="T"
             latin:keyMapScanCode="20"
-            latin:keySpec="5"
-            latin:moreKeys="٥,๕"/>
+            latin:keySpec="("
+            latin:moreKeys="!text/morekeys_left_parenthesis"/>
         <switch>
             <case latin:physicalKeypadVariant="qwertz">
                 <Key
                     latin:keyHintLabel="Z"
                     latin:keyMapScanCode="21"
-                    latin:keySpec="6"
-                    latin:moreKeys="٦,๖"/>
+                    latin:keySpec=")"
+                    latin:moreKeys="!text/morekeys_right_parenthesis"/>
             </case>
             <default>
                 <Key
                     latin:keyHintLabel="Y"
                     latin:keyMapScanCode="21"
-                    latin:keySpec="6"
-                    latin:moreKeys="٦,๖"/>
+                    latin:keySpec=")"
+                    latin:moreKeys="!text/morekeys_right_parenthesis"/>
             </default>
         </switch>
         <Key
             latin:keyHintLabel="U"
             latin:keyMapScanCode="22"
-            latin:keySpec="7"
-            latin:moreKeys="٧,๗"/>
+            latin:keySpec="_"
+            latin:moreKeys="ー"/>
         <Key
             latin:keyHintLabel="I"
             latin:keyMapScanCode="23"
-            latin:keySpec="8"
-            latin:moreKeys="٨,๘"/>
+            latin:keySpec="-"/>
         <Key
             latin:keyHintLabel="O"
             latin:keyMapScanCode="24"
-            latin:keySpec="9"
-            latin:moreKeys="٩,๙"/>
+            latin:keySpec="+"/>
         <Key
             latin:keyHintLabel="P"
             latin:keyMapScanCode="25"
-            latin:keySpec="0"
-            latin:moreKeys="٠,๐"/>
+            latin:keySpec="="/>
     </Row>
     <Row>
         <switch>
@@ -87,51 +86,54 @@
                 <Key
                     latin:keyHintLabel="Q"
                     latin:keyMapScanCode="30"
-                    latin:keySpec="="/>
+                    latin:keySpec="#"/>
             </case>
             <default>
                 <Key
                     latin:keyHintLabel="A"
                     latin:keyMapScanCode="30"
-                    latin:keySpec="="/>
+                    latin:keySpec="#"/>
             </default>
         </switch>
         <Key
             latin:keyHintLabel="S"
             latin:keyMapScanCode="31"
-            latin:keySpec="+"/>
+            latin:keySpec="4"
+            latin:moreKeys="٤,๔"/>
         <Key
             latin:keyHintLabel="D"
             latin:keyMapScanCode="32"
-            latin:keySpec="*"/>
+            latin:keySpec="5"
+            latin:moreKeys="٥,๕"/>
         <Key
             latin:keyHintLabel="F"
             latin:keyMapScanCode="33"
-            latin:keySpec="/"
-            latin:moreKeys="\\\\,|"/>
+            latin:keySpec="6"
+            latin:moreKeys="٦,๖"/>
         <Key
             latin:keyHintLabel="G"
             latin:keyMapScanCode="34"
-            latin:keySpec="("
-            latin:moreKeys="!text/morekeys_left_parenthesis"/>
+            latin:keySpec="/"
+            latin:moreKeys="\\\\,|"/>
         <Key
             latin:keyHintLabel="H"
             latin:keyMapScanCode="35"
-            latin:keySpec=")"
-            latin:moreKeys="!text/morekeys_right_parenthesis"/>
+            latin:keySpec=":"/>
         <Key
             latin:keyHintLabel="J"
             latin:keyMapScanCode="36"
-            latin:keySpec="&amp;"/>
+            latin:keySpec=";"
+            latin:moreKeys="؛"/>
         <Key
             latin:keyHintLabel="K"
             latin:keyMapScanCode="37"
-            latin:keySpec="%"/>
+            latin:keySpec="&apos;"
+            latin:moreKeys="´"/>
         <Key
             latin:keyHintLabel="L"
             latin:keyMapScanCode="38"
-            latin:keySpec=";"
-            latin:moreKeys="؛"/>
+            latin:keySpec="&quot;"
+            latin:moreKeys="“,”"/>
         <Key
             latin:keyHeight="200%p"
             latin:keyStyle="toMoreSymbolKeyStyle"/>
@@ -142,35 +144,36 @@
                 <Key
                     latin:keyHintLabel="Y"
                     latin:keyMapScanCode="44"
-                    latin:keySpec="-"/>
+                    latin:keySpec="*"/>
             </case>
             <case latin:physicalKeypadVariant="azerty">
                 <Key
                     latin:keyHintLabel="W"
                     latin:keyMapScanCode="44"
-                    latin:keySpec="-"/>
+                    latin:keySpec="*"/>
             </case>
             <default>
                 <Key
                     latin:keyHintLabel="Z"
                     latin:keyMapScanCode="44"
-                    latin:keySpec="-"/>
+                    latin:keySpec="*"/>
             </default>
         </switch>
         <Key
             latin:keyHintLabel="X"
             latin:keyMapScanCode="45"
-            latin:keySpec="_"
-            latin:moreKeys="ー"/>
+            latin:keySpec="7"
+            latin:moreKeys="٧,๗"/>
         <Key
             latin:keyHintLabel="C"
             latin:keyMapScanCode="46"
-            latin:keySpec="&quot;"
-            latin:moreKeys="“,”"/>
+            latin:keySpec="8"
+            latin:moreKeys="٨,๘"/>
         <Key
             latin:keyHintLabel="V"
             latin:keyMapScanCode="47"
-            latin:keySpec="´"/>
+            latin:keySpec="9"
+            latin:moreKeys="٩,๙"/>
         <Key
             latin:keyStyle="spaceKeyStyle"
             latin:keyWidth="20%p"/>
@@ -181,11 +184,10 @@
         <Key
             latin:keyHintLabel="N"
             latin:keyMapScanCode="49"
-            latin:keySpec="#"/>
+            latin:keySpec="&amp;"/>
         <Key
             latin:keyHintLabel="M"
             latin:keyMapScanCode="50"
-            latin:keySpec="$"
-            latin:moreKeys="!text/morekeys_currency_generic"/>
+            latin:keyStyle="currencyExtendedKeyStyle"/>
     </Row>
 </merge>
