@@ -2,12 +2,15 @@ package dev.bbkb.ime.core.distribution
 
 import java.io.BufferedInputStream
 import java.io.OutputStream
+import java.net.InetAddress
 import java.net.ServerSocket
 import java.net.Socket
 import java.nio.charset.StandardCharsets
 import java.util.Collections
+import java.util.concurrent.CountDownLatch
 import java.util.concurrent.ExecutorService
 import java.util.concurrent.Executors
+import java.util.concurrent.TimeUnit
 import java.util.concurrent.atomic.AtomicInteger
 
 /**
@@ -17,8 +20,12 @@ import java.util.concurrent.atomic.AtomicInteger
  * `Connection: close`; requests and their headers are recorded for assertions.
  */
 class LocalHttpServer : AutoCloseable {
-    /** Bound to the wildcard address so both `127.0.0.1` and `localhost` work ([crossHostUrl]). */
-    private val socket = ServerSocket(0)
+    /**
+     * Bound to loopback only. An any-address socket can be handed a port that another program
+     * (the emulator, an editor) already listens on at `127.0.0.1`, and that program then gets
+     * the test's requests. `localhost` resolves to the same address ([crossHostUrl]).
+     */
+    private val socket = ServerSocket(0, 50, LOOPBACK)
     private val pool: ExecutorService = Executors.newCachedThreadPool()
     private val counter = AtomicInteger(0)
     private val paths = Collections.synchronizedList(ArrayList<String>())
@@ -158,6 +165,20 @@ class LocalHttpServer : AutoCloseable {
             out.flush()
         }
 
+        /**
+         * Sends half of [body], then the rest once [release] opens, so a test can look at a
+         * download that is still running. Gives up waiting after ten seconds.
+         */
+        fun replyHeld(body: ByteArray, release: CountDownLatch) {
+            writeHead(200, mapOf("Content-Length" to body.size.toString()))
+            val first = body.size / 2
+            out.write(body, 0, first)
+            out.flush()
+            release.await(10, TimeUnit.SECONDS)
+            out.write(body, first, body.size - first)
+            out.flush()
+        }
+
         /** Announces [total] bytes and sends them slowly enough for a test to cancel mid-stream. */
         fun replySlowly(total: Int, chunkSize: Int = 1024, pauseMs: Long = 40L) {
             writeHead(200, mapOf("Content-Length" to total.toString()))
@@ -194,7 +215,9 @@ class LocalHttpServer : AutoCloseable {
     }
 
     companion object {
+        private val LOOPBACK: InetAddress = InetAddress.getByName("127.0.0.1")
+
         /** A just-released port with nothing listening, for connection-refused tests. */
-        fun closedPort(): Int = ServerSocket(0).use { it.localPort }
+        fun closedPort(): Int = ServerSocket(0, 1, LOOPBACK).use { it.localPort }
     }
 }

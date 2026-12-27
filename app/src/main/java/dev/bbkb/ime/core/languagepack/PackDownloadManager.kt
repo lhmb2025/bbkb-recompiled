@@ -9,6 +9,7 @@ import dev.bbkb.ime.core.distribution.TransportException
 import dev.bbkb.ime.core.shared.Logger
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.Job
@@ -16,9 +17,11 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
+import kotlinx.coroutines.yield
 import java.io.File
 
 /**
@@ -58,15 +61,23 @@ class PackDownloadManager internal constructor(
             if (jobs.containsKey(entry.locale)) return
             // Show as queued at once, or the row reads as a button that did nothing.
             put(entry.locale, PackState.Downloading(0L, entry.size))
-            jobs[entry.locale] = scope.launch {
+            // Started on the pressing thread so it takes its place in the queue before the next
+            // press can; a plain launch lets a later press get there first. The yield then moves
+            // the work to the scope's own threads.
+            val job = scope.launch(start = CoroutineStart.UNDISPATCHED) {
                 try {
-                    queue.withLock { run(packs, entry, turnOn) }
+                    queue.withLock {
+                        yield()
+                        run(packs, entry, turnOn)
+                    }
                 } finally {
                     // Usually already gone (finish() drops it with the final state); only this
                     // job's own entry, never a newer request for the same locale.
                     synchronized(jobs) { jobs.remove(entry.locale, coroutineContext[Job]) }
                 }
             }
+            // Over already only when the scope was cancelled, and then its cleanup has run.
+            if (!job.isCompleted) jobs[entry.locale] = job
         }
     }
 
@@ -156,12 +167,14 @@ class PackDownloadManager internal constructor(
         }
     }
 
+    // update, not a read then a write: a press on the main thread and a download's own progress
+    // write this map at the same time, and the slower one would drop the other's row.
     private fun put(locale: String, state: PackState) {
-        _states.value = _states.value + (locale to state)
+        _states.update { it + (locale to state) }
     }
 
     private fun clear(locale: String) {
-        _states.value = _states.value - locale
+        _states.update { it - locale }
     }
 
     companion object {

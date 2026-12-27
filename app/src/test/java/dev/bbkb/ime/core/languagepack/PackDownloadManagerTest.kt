@@ -26,6 +26,7 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import java.io.File
+import java.util.concurrent.CountDownLatch
 
 /**
  * [PackDownloadManager] against a real loopback server ([LocalHttpServer]). Pins: installed means
@@ -92,10 +93,14 @@ class PackDownloadManagerTest {
     }
 
     /** The first state for [locale] that satisfies [predicate]. Fails the test on a timeout. */
-    private suspend fun awaitState(locale: String, predicate: (PackState?) -> Boolean): PackState? =
-        withTimeout(TIMEOUT_MS) {
-            manager.states.map { it[locale] }.first(predicate)
+    private suspend fun awaitState(locale: String, predicate: (PackState?) -> Boolean): PackState? {
+        // A failure ends the wait at once and is named, where a timeout would only say "late".
+        val seen = withTimeout(TIMEOUT_MS) {
+            manager.states.map { it[locale] }.first { predicate(it) || it is PackState.Failed }
         }
+        if (!predicate(seen)) throw AssertionError("$locale failed: ${(seen as PackState.Failed).error}")
+        return seen
+    }
 
     @Test
     fun downloadsVerifiesAndInstallsUnderTheManifestLocale() = runBlocking<Unit> {
@@ -125,7 +130,9 @@ class PackDownloadManagerTest {
 
     @Test
     fun progressIsReportedAgainstTheCatalogueSize() = runBlocking<Unit> {
-        server.respondWith { it.reply(200, welshBytes) }
+        // Held half way: a whole reply can install before anyone sees a byte count.
+        val release = CountDownLatch(1)
+        server.respondWith { it.replyHeld(welshBytes, release) }
 
         manager.download(packs(welsh()), welsh())
         val downloading = awaitState("cy") {
@@ -134,6 +141,7 @@ class PackDownloadManagerTest {
 
         assertEquals(welshBytes.size.toLong(), downloading.totalBytes)
         assertTrue(downloading.progress > 0f)
+        release.countDown()
         awaitState("cy") { it is PackState.Installed }
         Unit
     }
@@ -219,9 +227,11 @@ class PackDownloadManagerTest {
 
     @Test
     fun twoRequestsAreTwoDownloadsInOrderNotTwoAtOnce() = runBlocking<Unit> {
+        // The first reply is held so both rows are read while it is still downloading.
+        val release = CountDownLatch(1)
         server.respondWith { exchange ->
             when {
-                exchange.path.endsWith("welsh.ldb") -> exchange.reply(200, welshBytes)
+                exchange.path.endsWith("welsh.ldb") -> exchange.replyHeld(welshBytes, release)
                 exchange.path.endsWith("afrikaans.ldb") -> exchange.reply(200, afrikaansBytes)
                 else -> exchange.replyText(404, "?")
             }
@@ -234,6 +244,7 @@ class PackDownloadManagerTest {
         // Both read as requested from the press; a queued row reverting to Download would look dead.
         assertTrue(manager.states.value["cy"] is PackState.Downloading)
         assertTrue(manager.states.value["af"] is PackState.Downloading)
+        release.countDown()
 
         awaitState("cy") { it is PackState.Installed }
         awaitState("af") { it is PackState.Installed }
@@ -247,10 +258,13 @@ class PackDownloadManagerTest {
 
     @Test
     fun askingTwiceForTheSamePackDoesNotDownloadItTwice() = runBlocking<Unit> {
-        server.respondWith { it.reply(200, welshBytes) }
+        // Held until the second press: after an install a press is a new download, rightly.
+        val release = CountDownLatch(1)
+        server.respondWith { it.replyHeld(welshBytes, release) }
 
         manager.download(packs(welsh()), welsh())
         manager.download(packs(welsh()), welsh())
+        release.countDown()
         awaitState("cy") { it is PackState.Installed }
 
         assertEquals(1, server.requestCount)

@@ -141,9 +141,13 @@ class PersonalDictionaryLoadTest {
         )
     }
 
-    private fun load(locales: List<Locale>) {
+    /** [onLoaded] runs in the completion callback, before the built-ins are copied into AUD. */
+    private fun load(locales: List<Locale>, onLoaded: () -> Unit = {}) {
         val loaded = CountDownLatch(1)
-        pdu.load(locales, CompletionListener { loaded.countDown() }, false, false)
+        pdu.load(locales, CompletionListener { success ->
+            if (success) onLoaded()
+            loaded.countDown()
+        }, false, false)
         assertTrue("PDU load never completed", loaded.await(15, TimeUnit.SECONDS))
     }
 
@@ -161,15 +165,24 @@ class PersonalDictionaryLoadTest {
         provider.seed(FakeUserDictionaryProvider.Row("de_DE", "meinenummer", "%p"))
         provider.seed(FakeUserDictionaryProvider.Row("en_US", "omw", "on my way"))
         provider.seed(FakeUserDictionaryProvider.Row("en_US", "myphone", "%p"))
-        load(listOf(Locale.US))
 
-        assertEquals(3, pdu.removeRetiredDefaultsFromAud())
+        // Inside the callback: load() copies the current built-ins into AUD right after it, on its
+        // own thread, which would race a removal and read made from here.
+        var removed: Int? = null
+        var left: List<FakeUserDictionaryProvider.Row>? = null
+        var removedAgain: Int? = null
+        load(listOf(Locale.US)) {
+            removed = pdu.removeRetiredDefaultsFromAud()
+            left = provider.snapshot()
+            removedAgain = pdu.removeRetiredDefaultsFromAud()
+        }
 
+        assertEquals(3, removed)
         assertEquals(
             setOf("omw" to "on my way", "myphone" to "%p"),
-            provider.snapshot().map { it.shortcut to it.word }.toSet()
+            left?.map { it.shortcut to it.word }?.toSet()
         )
-        assertEquals(0, pdu.removeRetiredDefaultsFromAud())
+        assertEquals(0, removedAgain)
     }
 
     @Test
