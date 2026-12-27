@@ -26,6 +26,7 @@ import dev.bbkb.ime.core.locale.ResourceLocaleUtils
 import dev.bbkb.ime.core.locale.RichInputMethodManager
 import dev.bbkb.ime.core.locale.multilanguage.MultiLanguageRepository
 import dev.bbkb.ime.keyboard.inputboard.voice.VoiceLanguages
+import kotlinx.coroutines.test.StandardTestDispatcher
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -46,8 +47,11 @@ import org.robolectric.shadows.ShadowSpeechRecognizer
 @Config(sdk = [34], qualifiers = "w411dp-h891dp")
 class LanguagePacksVoiceChipTest {
 
+    // A standard dispatcher: with the default one, the screen carries on from each disk and
+    // network load on that load's worker thread and draws a frame there, while the test thread
+    // may be laying the screen out.
     @get:Rule
-    val composeRule = createComposeRule()
+    val composeRule = createComposeRule(effectContext = StandardTestDispatcher())
 
     private lateinit var context: Context
 
