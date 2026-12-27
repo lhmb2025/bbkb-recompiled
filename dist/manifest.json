@@ -1,15 +1,15 @@
 {
   "schema": 1,
-  "generated": "2026-11-16T04:16:39Z",
+  "generated": "2026-12-27T06:35:03Z",
   "app": {
     "release": {
-      "versionCode": 1442,
-      "versionName": "5.0.0-beta.29",
-      "url": "https://github.com/lhmb2025/bbkb-recompiled/releases/download/v5.0.0-beta.29/bbkb-5.0.0-beta.29-release.apk",
-      "sha256": "899f48d0a866be0b17a0d74ad365b9dd909f35bbcd6f5878e05568795302d217",
-      "size": 70211148,
+      "versionCode": 1443,
+      "versionName": "5.0.0-beta.30",
+      "url": "https://github.com/lhmb2025/bbkb-recompiled/releases/download/v5.0.0-beta.30/bbkb-5.0.0-beta.30-release.apk",
+      "sha256": "2fc56906a8196710eb6c8934dcac08d1171e6d508f191e87273917e9ebaffb5d",
+      "size": 70237845,
       "minSdk": 26,
-      "notes": "Assignable swipe gestures for on-screen keyboard; voice language downloads; UX improvements; miscellaneous bug fixes"
+      "notes": "Clipboard images; German double-tap umlauts; Zinwa P26 and three-row phone support; swipe typing and language fixes; miscellaneous bug fixes"
     }
   },
   "packs": {
