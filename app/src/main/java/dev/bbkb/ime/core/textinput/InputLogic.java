@@ -952,7 +952,9 @@ public final class InputLogic implements NuanceSDK.AutoCommitCallback {
                                             return;
                                         case -1 /* -1 */:
                                             inputEventContext.setUiUpdateMode(1);
-                                            if (this.mCurrentSuggestions.isValidInputStyle() && !this.mRichInputConnection.hasSelection()) {
+                                            // Next-word predictions follow Shift; theirs is not always a prediction style.
+                                            if ((this.mCurrentSuggestions.isValidInputStyle() || !this.mComposingTracker.isComposing())
+                                                    && !this.mRichInputConnection.hasSelection()) {
                                                 inputEventContext.setShouldUpdateSuggestions();
                                             }
                                             return;
@@ -1507,7 +1509,7 @@ public final class InputLogic implements NuanceSDK.AutoCommitCallback {
 
     /**
      * @param settingsValues current settings values
-     * @param keyboardShiftMode the symbol page order (unused, shift comes from caps mode)
+     * @param keyboardShiftMode the keyboard's shift mode (1 shift, 3 caps lock, 5 automatic)
      */
     int getShiftState(SettingsValues settingsValues, int keyboardShiftMode) {
         KeyboardSwitcher c0979iM4088ac = this.mIme.getKeyboardSwitcher();
@@ -1515,7 +1517,13 @@ public final class InputLogic implements NuanceSDK.AutoCommitCallback {
         if (c0979iM4088ac != null && c0979iM4088ac.isMainKeyboardShowing()) {
             return 0;
         }
-        // Always derive from caps mode: i is a symbol page order, not a shift state.
+        // Shift or caps lock set on the on-screen keyboard also capitalizes predictions and swiped
+        // words. A hardware keyboard's value is not used: it once capitalized predictions
+        // mid-sentence.
+        if ((keyboardShiftMode == 1 || keyboardShiftMode == 3)
+                && !DeviceProfile.current().hasShiftedSymbolKeyboard()) {
+            return keyboardShiftMode;
+        }
         int iM4490d = getCapsMode(settingsValues);
         if ((iM4490d & 4096) != 0) {
             return 7;
