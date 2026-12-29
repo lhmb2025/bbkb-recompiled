@@ -71,6 +71,10 @@ public final class PhysicalKeyboardStateTracker extends MetaKeyStateTracker impl
      */
     private boolean mShiftHeldForSelection = false;
 
+    private int mLastWordShiftMode = 0;
+
+    private Runnable mWordShiftListener;
+
     public PhysicalKeyboardStateTracker(ModifierStatusBarUpdater statusBarUpdater) {
         this.mModifierStateListener = statusBarUpdater;
     }
@@ -171,6 +175,48 @@ public final class PhysicalKeyboardStateTracker extends MetaKeyStateTracker impl
         if (listener != null) {
             listener.onModifierStateChanged(getModifierState(), force);
         }
+        int wordShiftMode = wordShiftMode();
+        if (wordShiftMode != this.mLastWordShiftMode) {
+            this.mLastWordShiftMode = wordShiftMode;
+            // A forced publish is a full reset: the session is ending, nothing to refresh.
+            if (!force && this.mWordShiftListener != null) {
+                this.mWordShiftListener.run();
+            }
+        }
+    }
+
+    /**
+     * What a word that is not typed on the keys takes its capitals from: 1 while Shift is held
+     * unused or tapped, 3 in caps lock, else 0. Only meaningful on the letter keyboard: on the
+     * symbol board Shift turns the page.
+     */
+    public int wordShiftMode() {
+        int order = getSymbolPageOrder();
+        return order == 1 || order == 3 ? order : 0;
+    }
+
+    /** Runs whenever {@link #wordShiftMode()} changes, except by a full reset. */
+    public void setWordShiftListener(Runnable listener) {
+        this.mWordShiftListener = listener;
+    }
+
+    /**
+     * A picked word uses Shift as a typed letter does: a tapped Shift ends, a held one counts as
+     * used and leaves nothing behind when let go. Caps lock stays.
+     */
+    public void spendShiftOnPickedWord() {
+        if (isShiftReleased()) {
+            resetModifiers(ModifierResetReason.MANUAL_SHIFT_SPENT);
+            return;
+        }
+        if (!isShiftKeyDown()) {
+            return;
+        }
+        clearPressedShift(this.mMetaKeyText);
+        super.cancelLongPressTimer();
+        super.cancelDoubleTapTimer();
+        markShiftConsumed();
+        publishModifierState(false);
     }
 
     /** Called by the Ctrl owner on change; Ctrl is not span state, so nothing here reports it. */

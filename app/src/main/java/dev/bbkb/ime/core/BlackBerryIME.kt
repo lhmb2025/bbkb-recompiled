@@ -1793,6 +1793,16 @@ class BlackBerryIME : InputMethodService(),
         }
     }
 
+    /**
+     * The hardware Shift or caps lock changed. With nothing typed the predictions on show take
+     * their capitals from it, so they are asked for again; this also covers the changes no Shift
+     * press announces (double-tap lock, a chord or a pick using the Shift up).
+     */
+    fun onHardwareWordShiftChanged() {
+        if (!isInputViewShown() || inputLogic.mComposingTracker.isComposing()) return
+        suggestionUpdater.requestDelayedLocaleAware(SuggestionUpdater.Reason.AFTER_KEYSTROKE)
+    }
+
     fun updatePhysicalKeyboardFilter() {
         physicalKeyboardStateTracker.updateFilterAndAltGr(getCurrentInputType(), keyboardSwitcher.getKeyCharacterMap())
     }

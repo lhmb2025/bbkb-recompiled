@@ -57,6 +57,7 @@ class HardwareKeyBridge(private val ime: BlackBerryIME) {
             override fun isCtrlActive(): Boolean = ime.getControlMode().isCtrlActive
             override fun isCtrlLocked(): Boolean = ime.getControlMode().isCtrlLocked
         })
+        tracker?.setWordShiftListener { ime.onHardwareWordShiftChanged() }
 
         altSymShortcutHandler.setCallback(object : AltSymShortcutHandler.ActionCallback {
             override fun openSymbolKeyboard() {

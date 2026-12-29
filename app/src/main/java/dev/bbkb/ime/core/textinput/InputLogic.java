@@ -57,6 +57,7 @@ import dev.bbkb.ime.core.settings.util.SpacingAndPunctuation;
 import dev.bbkb.ime.keyboard.auxbar.suggestions.SuggestionStripListener;
 import dev.bbkb.ime.keyboard.inputboard.clipboard.ClipboardUtil;
 import dev.bbkb.ime.core.device.profile.DeviceProfile;
+import dev.bbkb.ime.core.device.state.PhysicalKeyboardStateTracker;
 import dev.bbkb.ime.core.keyevent.InputSource;
 import dev.bbkb.ime.core.locale.LocaleUtils;
 import dev.bbkb.ime.core.shared.Logger;
@@ -434,6 +435,7 @@ public final class InputLogic implements NuanceSDK.AutoCommitCallback {
         }
         InputEventContext c0920g2 = new InputEventContext(settingsValues, InputEvent.createForSuggestion(suggestedWordInfo), SystemClock.uptimeMillis(), this.mCommitType, symbolPageProvider.getSymbolPageOrder());
         c0920g2.markKeyHandled();
+        boolean shiftAppliesToPick = getShiftState(settingsValues, 0) == 1;
         this.mRichInputConnection.beginBatchEdit();
         if (suggestedWordInfo.isKind(6)) {
             this.mCurrentSuggestions = SuggestedWords.EMPTY;
@@ -463,6 +465,10 @@ public final class InputLogic implements NuanceSDK.AutoCommitCallback {
         this.mRichInputConnection.endBatchEdit();
         this.mEventDispatcher.disableRevert();
         this.mCommitType = 0;
+        if (shiftAppliesToPick) {
+            // Before the next predictions are asked for, or they come back capitalized as well.
+            this.mIme.getPhysicalKeyboardStateTracker().spendShiftOnPickedWord();
+        }
         c0920g.setUiUpdateMode(1);
         if (zM4407a) {
             showAddWordHintOrUpdate(suggestedWordInfo.word, strM4471b, zM4410a);
@@ -953,7 +959,9 @@ public final class InputLogic implements NuanceSDK.AutoCommitCallback {
                                         case -1 /* -1 */:
                                             inputEventContext.setUiUpdateMode(1);
                                             // Next-word predictions follow Shift; theirs is not always a prediction style.
+                                            // A hardware Shift reports its changes itself (and auto-repeats here).
                                             if ((this.mCurrentSuggestions.isValidInputStyle() || !this.mComposingTracker.isComposing())
+                                                    && inputEventContext.getInputSource() != InputSource.HARDWARE
                                                     && !this.mRichInputConnection.hasSelection()) {
                                                 inputEventContext.setShouldUpdateSuggestions();
                                             }
@@ -1508,8 +1516,10 @@ public final class InputLogic implements NuanceSDK.AutoCommitCallback {
     }
 
     /**
+     * The shift state words take their capitals from: the user's Shift (1) or caps lock (3) on
+     * either keyboard, else automatic capitals (5, 7), else 0.
      * @param settingsValues current settings values
-     * @param keyboardShiftMode the keyboard's shift mode (1 shift, 3 caps lock, 5 automatic)
+     * @param keyboardShiftMode unused: both keyboards are read here
      */
     int getShiftState(SettingsValues settingsValues, int keyboardShiftMode) {
         KeyboardSwitcher c0979iM4088ac = this.mIme.getKeyboardSwitcher();
@@ -1517,18 +1527,38 @@ public final class InputLogic implements NuanceSDK.AutoCommitCallback {
         if (c0979iM4088ac != null && c0979iM4088ac.isMainKeyboardShowing()) {
             return 0;
         }
-        // Shift or caps lock set on the on-screen keyboard also capitalizes predictions and swiped
-        // words. A hardware keyboard's value is not used: it once capitalized predictions
-        // mid-sentence.
-        if ((keyboardShiftMode == 1 || keyboardShiftMode == 3)
-                && !DeviceProfile.current().hasShiftedSymbolKeyboard()) {
-            return keyboardShiftMode;
+        int userShift = userShiftMode(c0979iM4088ac);
+        if (userShift != 0) {
+            return userShift;
         }
         int iM4490d = getCapsMode(settingsValues);
         if ((iM4490d & 4096) != 0) {
             return 7;
         }
         return iM4490d != 0 ? 5 : 0;
+    }
+
+    /**
+     * Shift (1) or caps lock (3) the user set on the hardware or the on-screen keyboard, else 0.
+     * Predictions and picked or swiped words follow it; a pick must then spend the Shift
+     * ({@link #handleManualPick}) or every pick after it is capitalized too. Letter keyboard
+     * only: on a symbol board Shift turns the page.
+     */
+    private int userShiftMode(KeyboardSwitcher switcher) {
+        if (switcher == null || switcher.isInSymbolMode()) {
+            return 0;
+        }
+        Locale locale = SubtypeManager.getInstance().getCurrentSubtypeLocale();
+        if (!ScriptUtils.isUnsupportedScript(locale != null ? locale.getLanguage() : "")) {
+            return 0;
+        }
+        PhysicalKeyboardStateTracker hardware = this.mIme.getPhysicalKeyboardStateTracker();
+        int hardwareShift = hardware != null ? hardware.wordShiftMode() : 0;
+        int onScreenShift = DeviceProfile.isOnScreenTypingKeyboardVisible() ? switcher.getSymbolPageOrder() : 0;
+        if (hardwareShift == 3 || onScreenShift == 3) {
+            return 3;
+        }
+        return hardwareShift == 1 || onScreenShift == 1 ? 1 : 0;
     }
 
     /** Whether {@link #autoCapitalize} would capitalize the next typed letter. */

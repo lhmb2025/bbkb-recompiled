@@ -122,6 +122,11 @@ public abstract class MetaKeyStateTracker implements KeyRepeatHandler.Callback {
         clearPressedSpan(spannable, CTRL_SPAN);
     }
 
+    /** Shift alone, as {@link #clearPressedModifiers} does it: a held Shift becomes USED, a tapped one ends. */
+    protected void clearPressedShift(Spannable spannable) {
+        clearPressedSpan(spannable, SHIFT_SPAN);
+    }
+
     private static void clearPressedSpan(Spannable spannable, Object span) {
         int spanFlags = spannable.getSpanFlags(span);
         if (spanFlags == 16777233) {
