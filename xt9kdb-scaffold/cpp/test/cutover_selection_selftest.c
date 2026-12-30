@@ -145,6 +145,38 @@ int main(int argc, char** argv) {
     CHECK(ctx_flags(c) == keep_flags,
           "ctx+0x08 = 0x%04x after a failed select, want 0x%04x preserved", ctx_flags(c), keep_flags);
 
+    printf("[8] a second context loads its own layout from a variant the first already loaded\n");
+    /* The keyboard and the spell checker each have a context and share the variant registry. One
+     * "already loaded" marker for both made the second skip its load: no NKL there, so the blob
+     * dropped every typed symbol and the spell checker offered next-word predictions for any word. */
+    static FakeCtx f2;
+    ET9KDBInfoPtr c2 = make_ctx(&f2, &idx);
+    XT9KDB(Init)(c2);
+    xt9kdb_set_requested_variant("athena");
+    st = XT9KDB(SetKdbNum)(c, SEL_ATHENA, 0);            /* the keyboard loads the variant */
+    CHECK(st == ET9STATUS_NONE, "first context: SetKdbNum status=%d", st);
+    st = XT9KDB(SetKdbNum)(c2, SEL_ATHENA, 0);           /* the same variant, the other context */
+    CHECK(st == ET9STATUS_NONE, "second context: SetKdbNum status=%d", st);
+    const unsigned char* nkl2 = ctx_nkl(c2);
+    CHECK(nkl2 != 0, "second context has no NKL: its load was skipped");
+    CHECK(nkl2 && *(const ET9U32*)(nkl2 + 0x04) == ctx_selector(c2),
+          "second context: NKL+0x04=0x%04x ctx+0x04=0x%04x — every keystroke there would be dropped",
+          nkl2 ? *(const ET9U32*)(nkl2 + 0x04) : 0u, ctx_selector(c2));
+    CHECK(*(ET9U16*)((char*)c2 + 0x5a) == *(ET9U16*)((char*)c2 + ET9_OFF_MAGIC),
+          "second context lacks the \"KDB loaded\" stamp");
+    CHECK(ctx_nkl(c) && *(const ET9U32*)(ctx_nkl(c) + 0x04) == ctx_selector(c),
+          "first context lost its layout to the second's load");
+    CHECK(XT9KDB(GetKdbNum)(c) == SEL_ATHENA && XT9KDB(GetKdbNum)(c2) == SEL_ATHENA,
+          "GetKdbNum: first=0x%04x second=0x%04x, want 0x%04x for both",
+          XT9KDB(GetKdbNum)(c), XT9KDB(GetKdbNum)(c2), SEL_ATHENA);
+    static FakeCtx f3;
+    CHECK(XT9KDB(GetKdbNum)(make_ctx(&f3, &idx)) == 0, "a context that loaded nothing reports a selection");
+
+    printf("[9] a context whose layout was wiped reloads even when the source is unchanged\n");
+    *(void**)((char*)c2 + ET9_OFF_NKL) = 0;
+    st = XT9KDB(SetKdbNum)(c2, SEL_ATHENA, 0);
+    CHECK(st == ET9STATUS_NONE && ctx_nkl(c2) != 0, "the wiped context did not reload (status=%d)", st);
+
     printf("\n==== cutover selection self-test: %d passed, %d failed ====\n", g_pass, g_fail);
     free(xml);
     return g_fail ? 1 : 0;

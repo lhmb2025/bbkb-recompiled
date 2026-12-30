@@ -73,6 +73,11 @@ static inline void xt9kdb_check_selection_invariant(const void* ctx) {
     }
 }
 #define XT9KDB_ASSERT_SELECTION_MATCHES_NKL(ctx) xt9kdb_check_selection_invariant(ctx)
+/* The context holds a layout, and it is this selection's: what the blob's keystroke check needs. */
+static inline int xt9kdb_ctx_nkl_matches(const void* ctx, ET9U32 selector) {
+    const void* nkl = *(const void* const*)((const char*)ctx + ET9_OFF_NKL);
+    return nkl && *(const ET9U32*)((const char*)nkl + 0x04u) == selector;
+}
 #else
 static inline ET9U32 xt9kdb_ctx_get_selector(const void* ctx) { (void)ctx; return 0u; }
 static inline ET9U16 xt9kdb_ctx_get_flags(const void* ctx)    { (void)ctx; return 0u; }
@@ -86,6 +91,9 @@ static inline void   xt9kdb_ctx_set_scale(void* ctx, ET9U16 w, ET9U16 h) {
     (void)ctx; (void)w; (void)h;            /* DIFF: the blob's own SetKeyboardSize writes it */
 }
 #define XT9KDB_ASSERT_SELECTION_MATCHES_NKL(ctx) ((void)(ctx))
+static inline int    xt9kdb_ctx_nkl_matches(const void* ctx, ET9U32 selector) {
+    (void)ctx; (void)selector; return 1;    /* DIFF: the blob owns this context */
+}
 #endif
 
 /* Loaded key models are stored per engine context (IME and spellchecker both load KDBs here).

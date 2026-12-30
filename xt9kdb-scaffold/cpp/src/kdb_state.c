@@ -26,10 +26,35 @@ static Xt9VariantNode* g_variant_head;
 /* Requested device variant from the matched device config; empty = blob-index match. */
 static char g_req_variant[XT9KDB_VARIANT_NAME_MAX];
 
-/* g_active_src = the loaded node (registry or blob index); SetKdbNum reloads only when it changes. */
-static const void* g_active_src;
-static ET9U32      g_active_selector;
-static int         g_active_valid;
+/* What each engine context has loaded (a registry or blob-index node); SetKdbNum reloads a context
+ * only when its source changes. Per context: the keyboard and the spell checker each have one and
+ * share the variant registry. With one marker for both, the second context found "its" variant
+ * already loaded, skipped the load, and the blob then dropped every symbol typed there. */
+#define XT9KDB_MAX_CONTEXTS 4
+typedef struct { const void* ctx; const void* src; ET9U32 selector; } Xt9CtxLoad;
+static Xt9CtxLoad g_loaded[XT9KDB_MAX_CONTEXTS];
+static unsigned   g_loaded_next;       /* the slot a fifth context takes over */
+
+static Xt9CtxLoad* find_loaded(const void* ctx) {
+    for (int i = 0; i < XT9KDB_MAX_CONTEXTS; i++)
+        if (g_loaded[i].ctx == ctx) return &g_loaded[i];
+    return 0;
+}
+
+/* The context's slot, claimed on first use; a context pushed out just reloads on its next call. */
+static Xt9CtxLoad* loaded_slot(const void* ctx) {
+    Xt9CtxLoad* s = find_loaded(ctx);
+    if (!s) s = find_loaded(0);
+    if (!s) s = &g_loaded[g_loaded_next++ % XT9KDB_MAX_CONTEXTS];
+    if (s->ctx != ctx) { s->ctx = ctx; s->src = 0; s->selector = 0; }
+    return s;
+}
+
+/* Every context reloads on its next SetKdbNum (src 0 = all), or those that loaded `src`. */
+static void forget_loaded(const void* src) {
+    for (int i = 0; i < XT9KDB_MAX_CONTEXTS; i++)
+        if (!src || g_loaded[i].src == src) g_loaded[i].src = 0;
+}
 
 /* Guards the registry, requested variant and active marker: the shim re-registers variants
  * mid-session (freeing bytes) while the engine thread parses them in SetKdbNum. Never held across
@@ -42,8 +67,8 @@ void xt9kdb_set_requested_variant(const char* v) {
     pthread_mutex_lock(&g_variant_mu);
     if (strcmp(nv, g_req_variant) != 0) {
         memcpy(g_req_variant, nv, sizeof(nv));
-        /* Variant changed: force a re-pick + reload on the next SetKdbNum. */
-        g_active_src = 0; g_active_valid = 0;
+        /* Variant changed: force a re-pick + reload on each context's next SetKdbNum. */
+        forget_loaded(0);
     }
     pthread_mutex_unlock(&g_variant_mu);
 }
@@ -68,7 +93,7 @@ int xt9kdb_register_variant_kdb(const char* variant, const ET9U8* xml, ET9U32 le
         n->next = g_variant_head; g_variant_head = n;
     } else {
         free(n->contents);
-        if (g_active_src == n) { g_active_src = 0; g_active_valid = 0; }  /* content changed */
+        forget_loaded(n);                                                 /* content changed */
     }
     n->contents = copy; n->size = len;
     pthread_mutex_unlock(&g_variant_mu);
@@ -96,7 +121,7 @@ static ET9U8  g_mode_regional, g_mode_discrete, g_mode_ambig, g_mode_multitap;
 ET9STATUS XT9KDB(Init)(ET9KDBInfoPtr ctx) {
     if (!ctx) return ET9STATUS_INVALID_MEMORY;
     pthread_mutex_lock(&g_variant_mu);
-    g_active_src = 0; g_active_selector = 0; g_active_valid = 0;
+    forget_loaded(0);
     pthread_mutex_unlock(&g_variant_mu);
     g_page = 0; g_regionality = 0;
     g_mode_regional = g_mode_discrete = g_mode_ambig = g_mode_multitap = 0;
@@ -144,7 +169,9 @@ static ET9STATUS set_kdb_num_locked(ET9KDBInfoPtr ctx, ET9U32 selector, ET9U32 f
     xt9kdb_ctx_set_selection(ctx, selector, (ET9U16)flags);
 
     const void* src = vn ? (const void*)vn : (const void*)n;
-    if (src != g_active_src) {
+    Xt9CtxLoad* loaded = loaded_slot(ctx);
+    /* Also when the context's own layout is missing or is another selection's, whatever the slot says. */
+    if (src != loaded->src || !xt9kdb_ctx_nkl_matches(ctx, selector)) {
         const ET9U8* bytes = vn ? vn->contents : n->contents;
         ET9U32       size  = vn ? vn->size     : n->size;
         if (bytes && size) {
@@ -154,9 +181,8 @@ static ET9STATUS set_kdb_num_locked(ET9KDBInfoPtr ctx, ET9U32 selector, ET9U32 f
                 return st;
             }
         }
-        g_active_src      = src;
-        g_active_selector = selector;
-        g_active_valid    = 1;
+        loaded->src      = src;
+        loaded->selector = selector;
     }
 
     /* the invariant the blob checks on every keystroke (violation froze suggestions) */
@@ -165,9 +191,9 @@ static ET9STATUS set_kdb_num_locked(ET9KDBInfoPtr ctx, ET9U32 selector, ET9U32 f
 }
 
 ET9U32    XT9KDB(GetKdbNum)(ET9KDBInfoPtr ctx) {
-    (void)ctx;
     pthread_mutex_lock(&g_variant_mu);
-    ET9U32 num = g_active_valid ? g_active_selector : 0;
+    const Xt9CtxLoad* loaded = ctx ? find_loaded(ctx) : 0;
+    ET9U32 num = loaded && loaded->src ? loaded->selector : 0;
     pthread_mutex_unlock(&g_variant_mu);
     return num;
 }
@@ -175,7 +201,7 @@ ET9U32    XT9KDB(GetKdbNum)(ET9KDBInfoPtr ctx) {
 ET9STATUS XT9KDB(InvalidateLoadedKdbInfo)(ET9KDBInfoPtr ctx) {
     (void)ctx;
     pthread_mutex_lock(&g_variant_mu);
-    g_active_src = 0; g_active_valid = 0;
+    forget_loaded(0);
     pthread_mutex_unlock(&g_variant_mu);
     return ET9STATUS_NONE;
 }
